@@ -7,6 +7,7 @@ recommendation assistant.
 | File | What it is |
 |---|---|
 | [Final_Presentation.pptx](Final_Presentation.pptx) | The 14-slide deck, with speaker notes. Opens on the lookup-tool framing; slide 6 is **Addressing Mid-Sem Feedback**; slide 7 is the Ayurveda-efficacy reframe; slides 8–10 are the precision figure and the benchmark. |
+| [Final_Presentation.pdf](Final_Presentation.pdf) | PDF backup of the deck, for printing or if PowerPoint is unavailable. |
 | [QA_DEFENSE.md](QA_DEFENSE.md) | One-line answers to the four mid-sem questions, the evidence behind each, and likely follow-ups. Everyone should know these without a slide. |
 | [demo-walkthrough.webm](demo-walkthrough.webm) | Fallback screen recording of the live demo, in case the deployment is asleep or down. |
 | [build_deck.py](build_deck.py) | Rebuilds the deck. Every number is read from the API and the result files, so re-curation or a re-run updates the slides. |
@@ -43,6 +44,7 @@ the talk** so it is awake; if it is not, play the recording.
 - [x] Precision-by-trigger-group figure is ready, with recall explicitly stated as unmeasured (slide 8, docs/EVALUATION.md, How it works page)
 - [ ] Every team member can answer all four reviewer questions unprompted (rehearse with QA_DEFENSE.md — a team task)
 - [x] Fallback screen-recording of the demo exists (demo-walkthrough.webm)
+- [x] Exported backups: Final_Presentation.pdf alongside the .pptx
 - [ ] Full team dry run, with someone playing the panel (2–3 Dec — a team task)
 - [ ] Wake the live site 2–3 minutes before the talk
 
