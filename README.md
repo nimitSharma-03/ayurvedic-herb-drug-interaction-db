@@ -26,6 +26,9 @@ Measured, not asserted:
   PubMedBERT fine-tuned for interaction extraction) on a fixed 100-abstract
   sample. See [benchmark/BENCHMARK.md](benchmark/BENCHMARK.md).
 
+**Live app:** https://hdi-lookup-web.onrender.com (API: https://hdi-lookup-api.onrender.com).
+Free-plan services sleep after ~15 minutes idle; the first visit can take up to a minute.
+
 Final-presentation material: [docs/presentation/](docs/presentation/).
 
 ## Overview

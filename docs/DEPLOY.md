@@ -1,5 +1,17 @@
 # Deploying on Render
 
+**Current deployment** (branch `main`, region Singapore, free plan):
+
+| Service | URL | Notes |
+|---|---|---|
+| `hdi-lookup-web` | https://hdi-lookup-web.onrender.com | `NEXT_PUBLIC_API_URL=https://hdi-lookup-api.onrender.com` |
+| `hdi-lookup-api` | https://hdi-lookup-api.onrender.com | `ALLOWED_ORIGINS=https://hdi-lookup-web.onrender.com` |
+
+The older `hdi-web` / `hdi-api` services track the `hero-3d` branch and still
+show the mid-sem "describe a problem" framing until that branch is updated.
+The `keep-api-awake` workflow (on `main`) pings the old API; point it at
+`hdi-lookup-api` if the new pair is the one presented.
+
 Two services: the API (Python) and the web front end (Node). The API has to
 exist first, because the web service needs its URL; then the API has to be told
 the web service's URL, because a browser will not let one talk to the other
