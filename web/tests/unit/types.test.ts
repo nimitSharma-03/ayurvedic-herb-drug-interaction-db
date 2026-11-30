@@ -318,12 +318,15 @@ describe("the stats response", () => {
   it("has every block the pages read", () => {
     expect(keysOf(stats).sort()).toEqual(
       [
+        "benchmark",
         "classifier",
         "classifier_note",
         "database",
         "knowledge",
         "literature",
         "note",
+        "precision",
+        "precision_note",
         "scope",
       ].sort(),
     );

@@ -1,7 +1,32 @@
 # Ayurveda Herb–Drug Interaction Database
 
-A literature-grounded herb–drug interaction database for Ayurvedic herbs, built using
-NLP-assisted curation of PubMed abstracts.
+**A citation-backed lookup tool: check whether a specific Ayurvedic herb and a
+specific drug have a documented interaction, verified by a human curator, with
+the source always shown.**
+
+Built using NLP-assisted curation of PubMed abstracts. The NLP only proposes
+candidate sentences; nothing is shown as an interaction until a curator has
+recorded a verdict on it.
+
+## What this is, and what it is not
+
+| It is | It is not |
+|---|---|
+| A **lookup**: one herb + one drug → a verdict (confirmed / no documented interaction / uncertain), a confidence badge and the PubMed IDs behind it | A recommender. It never says what to take, stop, or how much |
+| A **drug-safety** question: does a herb compound affect, say, a liver enzyme that also clears the drug? | A claim that Ayurveda works. The project makes no efficacy claim at all |
+| Built on PubMed as an **index** of peer-reviewed literature, with a human verdict on every shown record | A system that treats a PubMed hit as a fact. The model triages; it never publishes |
+| Honest about absence: "no documented interaction" says what was searched | A safety certificate. No finding is never reported as "safe" |
+
+Measured, not asserted:
+
+* **Precision** of the extraction stage, from the curator's verdicts: 28 of 84
+  candidates confirmed (33%, 95% CI 24–44%), broken down by trigger group.
+  **Recall is not measured.** See [docs/EVALUATION.md](docs/EVALUATION.md).
+* **Benchmark** against pretrained biomedical transformers (BioBERT and
+  PubMedBERT fine-tuned for interaction extraction) on a fixed 100-abstract
+  sample. See [benchmark/BENCHMARK.md](benchmark/BENCHMARK.md).
+
+Final-presentation material: [docs/presentation/](docs/presentation/).
 
 ## Overview
 
@@ -30,7 +55,8 @@ The reference set is frozen at 40 Ayurvedic herbs, 3 conventional drug classes, 
 - `docs/` — curation guide and backend API reference
 - `tests/` — extraction, backend, reference-data, recommendation and classifier suites
 - `notes/` — working notes and curation logs
-- `web/` — the front end: browsing, lookup and the recommendation interface
+- `web/` — the front end: the pair checker (home page), Q&A, browsing and topic lookup
+- `benchmark/` — lexicon pipeline vs. pretrained transformer benchmark and results
 
 ## Setup
 
@@ -77,6 +103,8 @@ Provenance for everything else, including the rows deliberately left out, is in
 | Ingest verdicts | `python -m hdi.curate ingest` | `data/processed/verified_interactions.json` |
 | Fetch drug labels | `python scripts/fetch_drug_labels.py` | `data/raw/openfda_labels.json` |
 | Validate reference files | `python -m hdi.validate_reference` | exits non-zero on a problem |
+| Precision by trigger group | `python -m hdi.precision` | `data/processed/precision_by_trigger_group.json` |
+| Transformer benchmark (optional) | `python benchmark/run_benchmark.py` | `benchmark/results/` |
 | Build query database | `python -m hdi.seed` | `data/processed/hdi.db` |
 | Serve the API | `python -m hdi.api` | `http://127.0.0.1:8000` |
 | Serve the front end | `cd web && npm run dev` | `http://localhost:3000` |
@@ -106,12 +134,28 @@ python -m hdi.api           # serve on http://127.0.0.1:8000
 GET  /medicines/search?q=ashwagandha
 GET  /medicines/{id}
 GET  /medicines/{id}/interactions?category=allopathic
-GET  /interactions/check?medicine_a=Garlic&medicine_b=Warfarin
+GET  /interactions/check?medicine_a=Garlic&medicine_b=Warfarin   # includes a `verdict` block
 GET  /health-topics/lookup?topic=sugar
 GET  /conditions
 GET  /stats
+POST /qa
 POST /recommend
 ```
+
+Every pair check carries a `verdict` block: the verdict (`confirmed`,
+`not_documented`, `uncertain`), who stands behind it (`human_verified`,
+`curator_rejected`, `searched_no_finding`, ...), the PMIDs it rests on and the
+PMIDs that were searched for the pair.
+
+## Q&A layer
+
+`POST /qa` answers a plain-words question ("does garlic interact with
+warfarin?", "what interacts with metformin?") **only from stored records**.
+Medicine names are matched against the reference tables, every answer names the
+`record_id` it was built from and lists its PMIDs, and no generative model
+writes any part of it. Questions asking what to take, or whether something is
+safe, are flagged and the recommendation part is declined; a question no record
+covers is declined rather than guessed.
 
 Interaction checks are order-independent and resolve aliases, and they
 distinguish a documented interaction from "no documented interaction found in
@@ -121,13 +165,14 @@ rather than filled in.
 
 Full reference: [docs/BACKEND_API.md](docs/BACKEND_API.md).
 
-## Recommendation endpoint
+## Topic lookup (convenience layer)
 
-`POST /recommend` takes a health problem described in plain text (English or
-Hinglish) and returns Ayurvedic options from the 40 herbs, conventional options
-from the 13 drugs, the pros and cons of each, and the combinations that should
-not be taken together — both among the options offered and against anything the
-user says they already take.
+`POST /recommend` is a convenience layer over the same records, shown in the web
+app as **Topic lookup**, after the pair checker. It takes a health topic
+described in plain text (English or Hinglish) and lists which of the 40 herbs
+and 13 drugs the reference tables record a use for, and which pairs among them
+to check. It is not a recommender and the app says so on the page; the pair
+check is the primary interface.
 
 ```
 python -m hdi.seed
@@ -155,7 +200,9 @@ review: [docs/RECOMMEND_API.md](docs/RECOMMEND_API.md).
 
 ## Front end
 
-A browsing and lookup interface over the API, in `web/`. It holds no medical
+A lookup interface over the API, in `web/`. The home page opens on the pair
+checker; every answer shows its verdict, a confidence badge and its PubMed
+citations. It holds no medical
 content of its own: every medicine name, use, caution, interaction, count and
 score it shows was read out of an API response, and its tests fail the build if
 any of them is written into a source file.
@@ -199,6 +246,7 @@ Structure, design tokens, environment variables, decisions and limitations:
 ```
 python -m unittest tests.test_normalize tests.test_backend   # backend, ~1s
 python -m unittest tests.test_recommend                      # /recommend, ~2s
+python -m unittest tests.test_precision tests.test_qa_and_verdict  # evaluation, /qa, verdicts
 python -m unittest discover -s tests                         # everything, ~20s
 ```
 

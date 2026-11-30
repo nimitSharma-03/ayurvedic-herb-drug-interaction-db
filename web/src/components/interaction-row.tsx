@@ -1,7 +1,7 @@
 import Link from "next/link";
-import { BookOpenCheck, ChartNoAxesColumn, CircleHelp, SearchX } from "lucide-react";
+import { BookOpenCheck, ChartNoAxesColumn, CircleHelp, SearchX, UserCheck } from "lucide-react";
 
-import { PmidLink } from "@/components/pmid-link";
+import { PmidLink, SourceNotePmids } from "@/components/pmid-link";
 import { Badge } from "@/components/ui/badge";
 import { NOT_RECORDED, evidenceLabel, severityLabel } from "@/lib/text";
 import type { InteractionRecord } from "@/lib/types";
@@ -119,14 +119,30 @@ export function InteractionRow({
       </details>
     ) : null;
 
+  // Every documented row was confirmed by a curator (hdi.curate ingests only
+  // confirmed verdicts), so the row says who stands behind it.
+  const verifiedBadge = documented ? (
+    <Badge tone="neutral" data-testid="verified-badge">
+      <UserCheck aria-hidden="true" />
+      Verified by a curator
+    </Badge>
+  ) : null;
+
   if (compact) {
     return (
       <article data-testid="interaction-row" data-status={record.status} className="py-4">
         <div className="flex flex-wrap items-center gap-2">
           <h3 className="mr-auto text-base sm:text-lg">{title}</h3>
+          {verifiedBadge}
           {statusBadge}
         </div>
         <p className="mt-3 text-sm">{record.description}</p>
+        {documented ? (
+          <p className="mt-2 flex flex-wrap items-center gap-x-2 text-sm" data-testid="row-citations">
+            <span className="text-[var(--color-ink-2)]">Sources:</span>
+            <SourceNotePmids note={record.description} />
+          </p>
+        ) : null}
         <p className="mt-2 text-sm text-[var(--color-ink-2)]">
           Evidence: {evidenceLabel(record.evidence_level)}
           {record.evidence_basis ? ` · ${record.evidence_basis}` : ""}
@@ -142,7 +158,10 @@ export function InteractionRow({
       data-status={record.status}
       className="grid gap-4 border-y border-[var(--color-line)] py-6 md:grid-cols-[14rem_minmax(0,1fr)_auto] md:gap-8"
     >
-      <div>{statusBadge}</div>
+      <div className="flex flex-col items-start gap-2">
+        {statusBadge}
+        {verifiedBadge}
+      </div>
 
       <div className="min-w-0">
         <h3 className="text-lg">{title}</h3>

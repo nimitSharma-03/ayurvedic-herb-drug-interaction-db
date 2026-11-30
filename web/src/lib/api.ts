@@ -40,6 +40,7 @@ import type {
   MedicineInteractionsResponse,
   MedicineListResponse,
   MedicineNotFoundResponse,
+  QAResponse,
   RecommendRequest,
   RecommendResponse,
   SearchResponse,
@@ -383,6 +384,11 @@ export const api = {
       path: `/interactions/documented${query({ ...params })}`,
       ...options,
     });
+  },
+
+  /** POST /qa. Every status is HTTP 200 data; a 400 is a thrown ApiError. */
+  qa(body: { question: string }, options?: RequestOptions) {
+    return request<QAResponse>({ method: "POST", path: "/qa", body, ...options });
   },
 
   /**

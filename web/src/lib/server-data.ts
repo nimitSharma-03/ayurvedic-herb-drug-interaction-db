@@ -1,7 +1,7 @@
 import { cache } from "react";
 
 import { api, asApiError, type ApiError } from "./api";
-import type { ConditionsResponse, StatsResponse } from "./types";
+import type { ConditionsResponse, DocumentedInteractionsResponse, StatsResponse } from "./types";
 
 /**
  * Server-side loaders for the data several places on a page need.
@@ -33,4 +33,10 @@ export const loadStats = cache(
 
 export const loadConditions = cache(
   (): Promise<Loaded<ConditionsResponse>> => load(() => api.conditions()),
+);
+
+/** A few documented pairs, for the checker's "try a documented pair" links. */
+export const loadDocumented = cache(
+  (): Promise<Loaded<DocumentedInteractionsResponse>> =>
+    load(() => api.documentedInteractions({ pair_kind: "ayurvedic_allopathic" })),
 );

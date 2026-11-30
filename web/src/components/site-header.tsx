@@ -7,11 +7,16 @@ import { usePathname } from "next/navigation";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { cn } from "@/lib/utils";
 
+/**
+ * The pair check comes first: this is a lookup tool. The Q&A and the topic
+ * lookup are conveniences over the same records and sit after it.
+ */
 const LINKS = [
-  { href: "/ask", label: "Describe a problem" },
   { href: "/check", label: "Check a pair" },
+  { href: "/qa", label: "Ask a question" },
   { href: "/medicines", label: "Medicines" },
   { href: "/how-it-works", label: "How it works" },
+  { href: "/ask", label: "Topic lookup" },
 ];
 
 /**

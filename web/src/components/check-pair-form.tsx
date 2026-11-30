@@ -7,10 +7,12 @@ import { ArrowLeftRight, Loader2 } from "lucide-react";
 import { Disclaimer } from "@/components/disclaimer";
 import { InteractionRow } from "@/components/interaction-row";
 import { MedicineCombobox } from "@/components/medicine-combobox";
+import { VerdictCard } from "@/components/verdict-card";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import type { ApiError} from "@/lib/api";
 import { api, asApiError } from "@/lib/api";
+import type { ExamplePair } from "@/lib/examples";
 import { cn } from "@/lib/utils";
 import type { InteractionRecord, MedicineNotFoundResponse } from "@/lib/types";
 
@@ -51,7 +53,14 @@ function sameAnswer(left: Answer, right: Answer): boolean {
  * the database, so they always should; saying so out loud is how a reader can
  * see that for themselves rather than take it on trust.
  */
-export function CheckPairForm() {
+export function CheckPairForm({
+  examples = [],
+  headingLevel = "h2",
+}: {
+  /** Documented pairs read from the API, offered as one-click examples. */
+  examples?: ExamplePair[];
+  headingLevel?: "h2" | "h3";
+} = {}) {
   const params = useSearchParams();
   const [a, setA] = React.useState(params.get("a") ?? "");
   const [b, setB] = React.useState(params.get("b") ?? "");
@@ -63,6 +72,8 @@ export function CheckPairForm() {
   const [rotation, setRotation] = React.useState(0);
 
   const previous = React.useRef<{ asked: Asked; answer: Answer } | null>(null);
+
+  const Heading = headingLevel;
 
   const identical =
     a.trim().length > 0 && a.trim().toLowerCase() === b.trim().toLowerCase();
@@ -166,6 +177,26 @@ export function CheckPairForm() {
           </Button>
         </div>
 
+        {examples.length > 0 ? (
+          <div className="flex flex-wrap items-center gap-2 text-sm" data-testid="example-pairs">
+            <span className="text-[var(--color-ink-2)]">Try a documented pair:</span>
+            {examples.map((example) => (
+              <button
+                key={`${example.a}|${example.b}`}
+                type="button"
+                className="rounded-[var(--radius-pill)] border border-[var(--color-line)] px-3 py-1 hover:border-[var(--color-primary)]"
+                onClick={() => {
+                  setA(example.a);
+                  setB(example.b);
+                  void run(example.a, example.b);
+                }}
+              >
+                {example.a} + {example.b}
+              </button>
+            ))}
+          </div>
+        ) : null}
+
         {identical ? (
           <p
             role="status"
@@ -215,9 +246,10 @@ export function CheckPairForm() {
               </div>
             ) : (
               <>
-                <h2 className="text-2xl sm:text-[2rem]">
+                <Heading className="text-2xl sm:text-[2rem]">
                   {asked.a} and {asked.b}
-                </h2>
+                </Heading>
+                {answer.verdict ? <VerdictCard verdict={answer.verdict} /> : null}
                 <InteractionRow record={answer} />
                 {answer.status === "insufficient_evidence" ? (
                   <p

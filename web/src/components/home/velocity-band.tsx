@@ -2,7 +2,7 @@
 
 import * as React from "react";
 
-const PHRASE = "Herbs · Medicines · Evidence · Curated by hand ·";
+const PHRASE = "Verdict · Confidence · Citation · Checked by a curator ·";
 /** Copies of the phrase in one segment: enough to be wider than a 1920px screen. */
 const COPIES = 4;
 /** Drift with no scrolling, in px per second. */

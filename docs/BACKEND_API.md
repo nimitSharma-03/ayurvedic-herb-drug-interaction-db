@@ -417,6 +417,30 @@ Returns one of the four result states, with `medicine_a`/`medicine_b`,
 `severity`, `evidence_level`, `description`, the citation list, and the
 disclaimer.
 
+Every successful check also carries a `verdict` block (hdi/verdict.py), which
+restates the record as the three things the UI must always show together:
+
+```json
+"verdict": {
+  "verdict": "confirmed",                 // or "not_documented", "uncertain"
+  "label": "Confirmed interaction",
+  "confidence": "human_verified",         // curator_rejected, curator_unclear,
+                                          // searched_no_finding, no_abstracts, not_in_corpus
+  "confidence_label": "Human-verified by a curator",
+  "evidence_level": "moderate",
+  "citations": ["10675182", "15916450", "19719333", "21919844"],
+  "citations_role": "curator_confirmed",  // or "curator_reviewed"
+  "screened_count": 9,                    // PubMed abstracts harvested for the pair
+  "screened_pmids": ["10675182", "..."],  // first 25
+  "human_reviewed": true,
+  "not_a_safety_claim": false,
+  "note": null                            // "...This is not a safety claim." otherwise
+}
+```
+
+It adds nothing that is not already in the record; a `confirmed` verdict exists
+only where a curator recorded one.
+
 Errors: 400 `missing_parameter`, 400 `identical_medicine` (both sides resolve to
 one substance, including via alias), 404 `medicine_not_found` (with `side`
 naming which input failed), 409 `ambiguous_medicine` (a name matching more than
@@ -488,10 +512,41 @@ The two raw files it reads are a few megabytes between them, so they are parsed
 once and cached against their size and modification time. A file that is absent
 is reported as `null` rather than as a count of nothing.
 
+### `POST /qa`
+
+The Q&A layer (Objective 7). A plain-words question in; answers built only from
+stored records out (hdi/qa.py).
+
+```
+POST /qa  {"question": "Does garlic interact with warfarin?"}
+POST /qa  {"question": "What interacts with metformin?"}
+POST /qa  {"question": "haldi aur glycomet saath le sakte hain?"}   # aliases and brand names resolve
+```
+
+* Herbs and drugs are recognised by matching names and aliases from the
+  reference tables (longest match first, whole words). No generative model.
+* Two or more medicines → one `pair` answer per pair, each with the pair's
+  `record_id`, its `verdict` block, `citations` and up to two curator-confirmed
+  `quotes` (stored sentences, verbatim).
+* One medicine → a `medicine` answer listing its curator-confirmed documented
+  interactions, each with `record_id` and citations, plus the counts of
+  not-documented and uncertain pairs.
+* No medicine recognised → `status: "no_medicine_recognised"` and no answers:
+  the question is declined, not guessed.
+* Wording that asks what to take, what is best, whether something is safe, or
+  how much → `declined_recommendation: true` with `declined_note`; the
+  interaction facts for any named medicines are still returned.
+* Red-flag text → `status: "emergency"`, as for `/recommend`.
+
+Errors: 400 `invalid_body`, 400 `invalid_question` (missing, empty, not a
+string, or over 300 characters); 405 for anything but POST.
+
 ### `POST /recommend`
 
-Free-text health problem in; Ayurvedic and conventional options, pros and cons,
-and combination warnings out. Red-flag screening runs before anything else and
+Shown in the web app as **Topic lookup**, a convenience layer after the pair
+check; it is not a recommender. Free-text health topic in; the herbs and drugs
+the reference tables record a use for, their recorded pros and cons, and the
+combinations to check out. Red-flag screening runs before anything else and
 short-circuits to an emergency response.
 
 ```

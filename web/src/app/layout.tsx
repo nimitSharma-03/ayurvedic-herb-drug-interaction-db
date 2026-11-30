@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: "%s · Herb–Drug Interaction Database",
   },
   description:
-    "Describe a problem and see what curated PubMed literature records for it: Ayurvedic herbs, conventional medicines, and the pairs to watch. Information only, not clinical advice.",
+    "A citation-backed lookup tool: check whether a specific Ayurvedic herb and a specific drug have a documented interaction, verified by a human curator, with the PubMed source always shown. Information only, not clinical advice.",
   robots: { index: false, follow: false },
 };
 

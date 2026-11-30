@@ -2,7 +2,6 @@ import { expect, test } from "@playwright/test";
 
 import {
   apiGet,
-  ask,
   expectNoForbiddenOutput,
   expectNoHorizontalScroll,
   setDarkTheme,
@@ -11,28 +10,47 @@ import {
 import type { StatsResponse } from "@/lib/types";
 
 test.describe("the home page", () => {
-  test("shows the headline, the problem form and the link to the pair check", async ({
-    page,
-  }) => {
+  test("opens on the pair check, framed as a lookup tool", async ({ page }) => {
     await page.goto("/");
     await expect(
       page.getByRole("heading", {
-        name: "Describe a problem. See what the literature records.",
+        name: "Check a herb and a drug. See what the literature records.",
         level: 1,
       }),
     ).toBeVisible();
-    // The form itself, not a link to it: a reader types here without a page in
-    // between.
-    await expect(page.getByTestId("problem-text")).toBeVisible();
-    await expect(page.getByRole("button", { name: "Show options" })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Check a pair" }).first()).toBeVisible();
+    await expect(page.getByTestId("hero-framing")).toContainText("citation-backed lookup tool");
+    // The checker itself, in the hero: the first screen is the lookup, never a
+    // free-text "describe your problem" box.
+    const checker = page.getByTestId("home-checker");
+    await expect(checker).toBeVisible();
+    await expect(checker.getByRole("button", { name: "Check this pair" })).toBeVisible();
+    await expect(page.getByTestId("problem-text")).toHaveCount(0);
     await expectNoForbiddenOutput(page);
   });
 
-  test("answers a problem described on the home page itself", async ({ page }) => {
-    await ask(page, "my sugar is high", [], "/");
-    await expect(page.getByTestId("results")).toBeVisible();
+  test("answers a pair on the home page with its verdict, confidence and sources", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const checker = page.getByTestId("home-checker");
+    await checker.getByTestId("example-pairs").getByRole("button").first().click();
+    const card = checker.getByTestId("verdict-card");
+    await expect(card).toBeVisible();
+    await expect(card).toHaveAttribute("data-verdict", "confirmed");
+    await expect(card.getByTestId("confidence-badge")).toContainText("curator");
+    await expect(card.getByTestId("verdict-citations").getByRole("link").first()).toHaveAttribute(
+      "href",
+      /pubmed\.ncbi\.nlm\.nih\.gov/,
+    );
     await expectNoForbiddenOutput(page);
+  });
+
+  test("states the measured precision and that recall is unmeasured", async ({ page }) => {
+    const stats = await apiGet<StatsResponse>("/stats");
+    await page.goto("/");
+    const line = page.getByTestId("home-precision");
+    await expect(line).toContainText(String(stats.precision!.overall.confirmed));
+    await expect(line).toContainText("Recall has not been measured");
   });
 
   test("shows the pipeline counts the backend reports, not written-in ones", async ({
@@ -156,9 +174,10 @@ test.describe("the hero's drawn layers and particle field", () => {
 
     await page
       .getByTestId("hero")
-      .getByRole("link", { name: "Check a pair" })
-      .click();
-    await expect(page).toHaveURL(/\/check$/);
+      .getByRole("button", { name: "Check this pair" })
+      .waitFor();
+    await page.getByTestId("example-pairs").getByRole("button").first().click();
+    await expect(page.getByTestId("verdict-card")).toBeVisible();
   });
 
   test("still compose the hero with every script blocked", async ({ page }) => {
@@ -175,13 +194,17 @@ test.describe("the hero's drawn layers and particle field", () => {
     test.use({ reducedMotion: "reduce" });
 
     test("hold completely still, with no canvas", async ({ page }) => {
-      await page.goto("/");
+      await page.goto("/", { waitUntil: "networkidle" });
       const art = page.getByTestId("hero-art");
       await expect(art).toBeVisible();
+      await expect(page.getByTestId("example-pairs")).toBeVisible();
 
-      const first = await art.screenshot();
+      // The hero now holds the checker and is taller than the window, so an
+      // element screenshot would scroll (and move the scroll-driven layers).
+      // The visible screen is what has to hold still.
+      const first = await page.screenshot();
       await page.waitForTimeout(2500);
-      const second = await art.screenshot();
+      const second = await page.screenshot();
       expect(
         Buffer.compare(first, second),
         "a hero layer moved under prefers-reduced-motion",
@@ -195,8 +218,8 @@ test.describe("the hero's drawn layers and particle field", () => {
 /**
  * The hero is one screen.
  *
- * The headline and both calls to action have to be on screen before the reader
- * scrolls, at the laptop sizes this is actually read on. Checked by asking the
+ * The headline, the framing line and the checker's pickers have to be on screen
+ * before the reader scrolls, at the laptop sizes this is actually read on. Checked by asking the
  * browser where each element is, rather than by measuring the hero box, so a
  * change to the header height or to the type scale that pushes a button under
  * the fold fails here.
@@ -216,8 +239,8 @@ test.describe("the hero fits one screen", () => {
       const hero = page.getByTestId("hero");
       const targets = [
         hero.getByRole("heading", { level: 1 }),
-        hero.getByRole("link", { name: "Describe a problem" }),
-        hero.getByRole("link", { name: "Check a pair" }),
+        hero.getByTestId("hero-framing"),
+        hero.getByTestId("pick-a"),
       ];
 
       expect(await page.evaluate(() => window.scrollY)).toBe(0);
@@ -236,7 +259,15 @@ test.describe("the hero fits one screen", () => {
 test.describe("narrow screens", () => {
   test.use({ viewport: { width: 360, height: 760 } });
 
-  const paths = ["/", "/ask", "/check", "/medicines", "/how-it-works", "/medicines/herb-turmeric"];
+  const paths = [
+    "/",
+    "/ask",
+    "/check",
+    "/qa",
+    "/medicines",
+    "/how-it-works",
+    "/medicines/herb-turmeric",
+  ];
 
   for (const path of paths) {
     test(`${path} renders at 360px with no sideways scroll`, async ({ page }) => {
@@ -285,7 +316,7 @@ test.describe("the velocity band", () => {
  * read as one sentence, and nothing moves under reduced motion.
  */
 test.describe("the hero headline", () => {
-  const HEADLINE = "Describe a problem. See what the literature records.";
+  const HEADLINE = "Check a herb and a drug. See what the literature records.";
 
   test("is one accessible sentence whose letters drift from the cursor", async ({ page }) => {
     await page.goto("/");

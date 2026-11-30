@@ -93,7 +93,11 @@ export function Answer({
  * enough to use in a hurry. No options, no search box and nothing else to read:
  * the backend returned none, and this page offers none.
  */
-export function Emergency({ response }: { response: RecommendResponse }) {
+export function Emergency({
+  response,
+}: {
+  response: Pick<RecommendResponse, "message" | "red_flags" | "actions" | "disclaimer">;
+}) {
   return (
     <section
       role="alert"
@@ -261,20 +265,20 @@ export function Results({ response }: { response: RecommendResponse }) {
       </section>
 
       <section>
-        <h2 className="heading-rule text-2xl sm:text-[2rem]">Options</h2>
+        <h2 className="heading-rule text-2xl sm:text-[2rem]">Recorded for this topic</h2>
         <p className="mt-3 max-w-[70ch] text-sm text-[var(--color-ink-2)]">
           {OPTION_ORDER_NOTE}
         </p>
 
         <div className="mt-6 grid gap-8 lg:grid-cols-2">
           <OptionColumn
-            title="Ayurvedic options"
+            title="Ayurvedic herbs with a recorded use"
             accent="herb"
             options={ayurvedic}
             empty="No herb in this database is recorded for what was detected."
           />
           <OptionColumn
-            title="Allopathic options"
+            title="Conventional drugs with a recorded use"
             accent="drug"
             options={allopathic}
             empty="No drug in this database is recorded for what was detected."

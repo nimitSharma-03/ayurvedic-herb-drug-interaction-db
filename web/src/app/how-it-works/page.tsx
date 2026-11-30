@@ -3,9 +3,15 @@ import type { Metadata } from "next";
 import { ApiUnreachable } from "@/components/api-unreachable";
 import { Badge } from "@/components/ui/badge";
 import { loadStats } from "@/lib/server-data";
-import { NOT_RECORDED, formatCount, humanizeToken } from "@/lib/text";
+import { NOT_RECORDED, formatCount, humanizeToken, percent } from "@/lib/text";
 import { sourceTypeLabel } from "@/lib/options";
-import type { ClassifierMetrics, StatsResponse } from "@/lib/types";
+import type {
+  BenchmarkSummary,
+  ClassifierMetrics,
+  PrecisionEntry,
+  PrecisionReport,
+  StatsResponse,
+} from "@/lib/types";
 
 export const metadata: Metadata = {
   title: "How it works",
@@ -24,7 +30,17 @@ export default async function HowItWorksPage() {
     );
   }
 
-  const { literature, scope, knowledge, classifier, classifier_note, note } = stats.data;
+  const {
+    literature,
+    scope,
+    knowledge,
+    classifier,
+    classifier_note,
+    note,
+    precision,
+    precision_note,
+    benchmark,
+  } = stats.data;
 
   return (
     <div className="mx-auto w-full max-w-[64rem] px-4 py-12 sm:px-8 lg:py-16">
@@ -59,6 +75,10 @@ export default async function HowItWorksPage() {
           two.
         </p>
       </section>
+
+      <Precision report={precision} fallbackNote={precision_note} />
+
+      <Benchmark summary={benchmark} />
 
       <Classifier metrics={classifier} fallbackNote={classifier_note} />
 
@@ -354,5 +374,163 @@ function BasisRow({ label, value }: { label: string; value: number }) {
       <dt className="text-sm text-[var(--color-ink-2)]">{label}</dt>
       <dd className="text-xl font-semibold tabular-nums">{formatCount(value)}</dd>
     </div>
+  );
+}
+
+/* ------------------------------------------------------------ precision */
+
+function rate(value: number | null): string {
+  return value === null ? NOT_RECORDED : percent(value);
+}
+
+function interval(pair: [number | null, number | null]): string {
+  const [low, high] = pair;
+  return low === null || high === null ? NOT_RECORDED : `${percent(low)}–${percent(high)}`;
+}
+
+/**
+ * Precision of the extraction stage by trigger group, from /stats, which reads
+ * the file hdi.precision writes from the curator's verdicts. Recall is stated
+ * as unmeasured in the API's own words.
+ */
+function Precision({
+  report,
+  fallbackNote,
+}: {
+  report: PrecisionReport | null;
+  fallbackNote: string | null;
+}) {
+  return (
+    <section className="mt-12" id="precision" aria-labelledby="precision-heading">
+      <h2 id="precision-heading" className="heading-rule text-2xl sm:text-[2rem]">
+        How often the pipeline is right
+      </h2>
+      {report ? (
+        <>
+          <p className="mt-4 max-w-[70ch] text-[var(--color-ink-2)]" data-testid="precision-headline">
+            The curator confirmed {formatCount(report.overall.confirmed)} of the{" "}
+            {formatCount(report.overall.reviewed)} candidate sentences the pipeline proposed:
+            a precision of{" "}
+            <strong className="font-medium text-[var(--color-ink)]">
+              {rate(report.overall.precision)}
+            </strong>{" "}
+            (95% interval {interval(report.overall.precision_ci95)}). That is why nothing
+            reaches this site without a curator&apos;s verdict.
+          </p>
+          <div className="mt-6 overflow-x-auto">
+            <table className="w-full min-w-[36rem] text-left text-sm" data-testid="precision-table">
+              <thead>
+                <tr className="border-b border-[var(--color-line)] text-[var(--color-ink-2)]">
+                  <th className="py-2 pr-4 font-medium">Trigger group</th>
+                  <th className="py-2 pr-4 text-right font-medium">Reviewed</th>
+                  <th className="py-2 pr-4 text-right font-medium">Confirmed</th>
+                  <th className="py-2 pr-4 text-right font-medium">Precision</th>
+                  <th className="py-2 text-right font-medium">95% interval</th>
+                </tr>
+              </thead>
+              <tbody>
+                {report.by_trigger_group.map((entry) => (
+                  <PrecisionRow key={entry.trigger_group} label={humanizeToken(entry.trigger_group)} entry={entry} />
+                ))}
+                <PrecisionRow label="All groups" entry={report.overall} strong />
+              </tbody>
+            </table>
+          </div>
+          <p
+            className="mt-4 max-w-[70ch] rounded-[var(--radius-tight)] border border-[var(--color-line)] bg-[var(--color-wash)] p-4 text-sm"
+            data-testid="recall-note"
+          >
+            {report.recall_note}
+          </p>
+          <p className="mt-3 max-w-[70ch] text-sm text-[var(--color-ink-2)]">
+            {report.definition_note}
+          </p>
+        </>
+      ) : (
+        <p className="mt-4 text-[var(--color-ink-2)]">{fallbackNote ?? NOT_RECORDED}</p>
+      )}
+    </section>
+  );
+}
+
+function PrecisionRow({
+  label,
+  entry,
+  strong = false,
+}: {
+  label: string;
+  entry: PrecisionEntry;
+  strong?: boolean;
+}) {
+  return (
+    <tr className={`border-b border-[var(--color-line)] ${strong ? "font-medium" : ""}`}>
+      <td className="py-2 pr-4">{label}</td>
+      <td className="py-2 pr-4 text-right tabular-nums">{formatCount(entry.reviewed)}</td>
+      <td className="py-2 pr-4 text-right tabular-nums">{formatCount(entry.confirmed)}</td>
+      <td className="py-2 pr-4 text-right tabular-nums">{entry.reviewed ? rate(entry.precision) : "never fired"}</td>
+      <td className="py-2 text-right tabular-nums">{entry.reviewed ? interval(entry.precision_ci95) : "—"}</td>
+    </tr>
+  );
+}
+
+/* ------------------------------------------------------------ benchmark */
+
+/**
+ * The lexicon pipeline against pretrained biomedical transformers, from the
+ * summary /stats builds out of benchmark/results/results.json.
+ */
+function Benchmark({ summary }: { summary: BenchmarkSummary | null }) {
+  if (!summary) return null;
+  return (
+    <section className="mt-12" id="benchmark" aria-labelledby="benchmark-heading">
+      <h2 id="benchmark-heading" className="heading-rule text-2xl sm:text-[2rem]">
+        Why not a pretrained transformer?
+      </h2>
+      <p className="mt-4 max-w-[70ch] text-[var(--color-ink-2)]">
+        We ran two pretrained biomedical transformers fine-tuned for interaction extraction
+        over the same {formatCount(summary.sample_size)} abstracts, and scored them against
+        the curator&apos;s verdicts on the {formatCount(summary.curated_rows)} candidates in
+        that sample.
+      </p>
+      <div className="mt-6 overflow-x-auto">
+        <table className="w-full min-w-[40rem] text-left text-sm" data-testid="benchmark-table">
+          <thead>
+            <tr className="border-b border-[var(--color-line)] text-[var(--color-ink-2)]">
+              <th className="py-2 pr-4 font-medium">Pipeline</th>
+              <th className="py-2 pr-4 text-right font-medium">Candidates</th>
+              <th className="py-2 pr-4 text-right font-medium">Found that the lexicon missed</th>
+              <th className="py-2 pr-4 text-right font-medium">Precision as a filter</th>
+              <th className="py-2 text-right font-medium">Curator-confirmed kept</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr className="border-b border-[var(--color-line)]">
+              <td className="py-2 pr-4">Lexicon (production)</td>
+              <td className="py-2 pr-4 text-right tabular-nums">{formatCount(summary.lexicon.candidates)}</td>
+              <td className="py-2 pr-4 text-right">—</td>
+              <td className="py-2 pr-4 text-right">—</td>
+              <td className="py-2 text-right">all</td>
+            </tr>
+            {summary.transformers.map((model) => (
+              <tr key={model.key} className="border-b border-[var(--color-line)]">
+                <td className="py-2 pr-4">
+                  <code className="text-xs">{model.model_id}</code>
+                </td>
+                <td className="py-2 pr-4 text-right tabular-nums">{formatCount(model.candidates)}</td>
+                <td className="py-2 pr-4 text-right tabular-nums">{formatCount(model.abstracts_only_this_model)}</td>
+                <td className="py-2 pr-4 text-right tabular-nums">{rate(model.precision_as_filter)}</td>
+                <td className="py-2 text-right tabular-nums">{rate(model.confirmed_retained)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-4 max-w-[70ch] text-[var(--color-ink-2)]" data-testid="benchmark-conclusion">
+        {summary.conclusion}
+      </p>
+      <p className="mt-2 text-sm text-[var(--color-ink-2)]">
+        Full write-up: <code>{summary.source}</code> in the repository.
+      </p>
+    </section>
   );
 }

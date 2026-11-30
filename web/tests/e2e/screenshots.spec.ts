@@ -81,6 +81,24 @@ scene("home", async (page) => {
   await scrollThrough(page);
 });
 
+scene(
+  "home-verdict",
+  async (page) => {
+    await page.goto("/");
+    await page.getByTestId("example-pairs").getByRole("button").first().click();
+    const card = page.getByTestId("verdict-card");
+    await expect(card).toBeVisible();
+    await card.scrollIntoViewIfNeeded();
+  },
+  { fullPage: false },
+);
+
+scene("qa-answer", async (page) => {
+  await page.goto("/qa");
+  await page.getByTestId("qa-examples").getByRole("button").first().click();
+  await expect(page.getByTestId("qa-result")).toBeVisible();
+});
+
 scene("medicines-search", async (page) => {
   await page.goto("/medicines");
   await page.getByTestId("medicine-search").fill("Indian Ginseng");

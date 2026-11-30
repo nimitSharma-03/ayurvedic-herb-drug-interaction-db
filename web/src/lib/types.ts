@@ -200,6 +200,33 @@ export interface EvidenceRow {
   source_url: string | null;
 }
 
+/** The plain answer every pair check carries (hdi/verdict.py). */
+export type VerdictValue = "confirmed" | "not_documented" | "uncertain";
+
+export type VerdictConfidence =
+  | "human_verified"
+  | "curator_rejected"
+  | "curator_unclear"
+  | "searched_no_finding"
+  | "no_abstracts"
+  | "not_in_corpus";
+
+export interface VerdictBlock {
+  verdict: VerdictValue;
+  label: string;
+  confidence: VerdictConfidence;
+  confidence_label: string;
+  evidence_level: EvidenceLevel | null;
+  /** The PMIDs the verdict rests on. */
+  citations: string[];
+  citations_role: "curator_confirmed" | "curator_reviewed";
+  screened_count: number;
+  screened_pmids: string[];
+  human_reviewed: boolean;
+  not_a_safety_claim: boolean;
+  note: string | null;
+}
+
 export interface InteractionRecord {
   id: string | null;
   pair_kind: PairKind;
@@ -221,6 +248,8 @@ export interface InteractionRecord {
   interaction_found: boolean | null;
   evidence: EvidenceRow[];
   disclaimer: string;
+  /** Present on a pair check and on documented listings; absent on summaries. */
+  verdict?: VerdictBlock;
 }
 
 /** The 404 body from a pair check. It carries the state as well as the error. */
@@ -483,6 +512,58 @@ export interface ClassifierMetrics {
   confusion_matrix: { rows: string[]; columns: string[]; counts: number[][] };
 }
 
+export interface PrecisionEntry {
+  reviewed: number;
+  confirmed: number;
+  rejected: number;
+  unclear: number;
+  precision: number | null;
+  precision_ci95: [number | null, number | null];
+  decided_precision: number | null;
+  decided_precision_ci95: [number | null, number | null];
+  distinct_pmids: number;
+}
+
+export interface PrecisionReport {
+  source: string;
+  overall: PrecisionEntry;
+  by_trigger_group: (PrecisionEntry & { trigger_group: string })[];
+  by_priority_tier: (PrecisionEntry & { priority_tier: string })[];
+  by_drug_class: (PrecisionEntry & { drug_class: string })[];
+  recall_measured: boolean;
+  recall_note: string;
+  definition_note: string;
+}
+
+export interface BenchmarkModel {
+  key: string;
+  model_id: string;
+  candidates: number;
+  abstracts_with_candidates: number;
+  abstracts_only_this_model: number;
+  kept_as_filter: number;
+  precision_as_filter: number | null;
+  precision_as_filter_ci95: [number | null, number | null];
+  confirmed_retained: number | null;
+  ranking_precision_at_10: number;
+  ranking_average_precision: number | null;
+}
+
+export interface BenchmarkSummary {
+  sample_size: number;
+  sample_with_curator_verdicts: number;
+  curated_rows: number;
+  lexicon: {
+    candidates: number;
+    abstracts_with_candidates: number;
+    production_order_precision_at_10: number;
+    production_order_average_precision: number | null;
+  };
+  transformers: BenchmarkModel[];
+  conclusion: string;
+  source: string;
+}
+
 export interface StatsResponse {
   literature: StatsLiterature;
   scope: StatsScope;
@@ -490,6 +571,63 @@ export interface StatsResponse {
   /** Null in a checkout where ml/evaluate.py has not been run. */
   classifier: ClassifierMetrics | null;
   classifier_note: string | null;
+  /** Null in a checkout where `python -m hdi.precision` has not been run. */
+  precision: PrecisionReport | null;
+  precision_note: string | null;
+  /** Null in a checkout where the benchmark has not been run. */
+  benchmark: BenchmarkSummary | null;
   database: Record<string, string>;
   note: string;
+}
+
+/* ------------------------------------------------------------------ /qa */
+
+export interface QACitation {
+  pmid: string;
+  url: string;
+}
+
+export interface QAPairAnswer {
+  kind: "pair";
+  record_id: string | null;
+  medicine_a: MedicineSummary;
+  medicine_b: MedicineSummary;
+  status: Exclude<InteractionStatus, "medicine_not_found">;
+  verdict: VerdictBlock;
+  statement: string;
+  citations: QACitation[];
+  quotes: { pmid: string; sentence: string }[];
+}
+
+export interface QAMedicineAnswer {
+  kind: "medicine";
+  record_id: null;
+  medicine: MedicineSummary;
+  statement: string;
+  counts: Partial<Record<InteractionStatus, number>>;
+  documented: {
+    record_id: string;
+    other: MedicineSummary;
+    verdict: VerdictBlock;
+    citations: QACitation[];
+  }[];
+  citations: QACitation[];
+}
+
+export type QAAnswer = QAPairAnswer | QAMedicineAnswer;
+
+export interface QAResponse {
+  status: "answered" | "no_medicine_recognised" | "emergency";
+  question: string;
+  recognised: (MedicineSummary & { matched_text: string })[];
+  declined_recommendation: boolean;
+  declined_note: string | null;
+  answers: QAAnswer[];
+  note?: string | null;
+  traceability_note: string;
+  method?: string;
+  disclaimer: string;
+  message?: string;
+  actions?: string[];
+  red_flags?: { category: string; label: string; message: string }[];
 }
