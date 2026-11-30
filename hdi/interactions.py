@@ -14,7 +14,7 @@ safe" would be a clinical claim, and nothing in this project's evidence base
 supports one. The third is never collapsed into the second.
 """
 
-from hdi import db
+from hdi import db, verdict
 from hdi.catalog import CATEGORY_FILTERS, medicine_summary, resolve_medicine
 from hdi.normalize import pair_key
 
@@ -88,6 +88,8 @@ def _projection(row, conn, medicine_a_id, medicine_b_id, include_evidence=True):
         result["interaction_found"] = None
     result["evidence"] = evidence_for(conn, row["id"]) if include_evidence else []
     result["disclaimer"] = DISCLAIMER
+    if include_evidence:
+        result["verdict"] = verdict.build(result)
     return result
 
 
@@ -123,7 +125,7 @@ def check_pair(conn, query_a, query_b):
     # No stored row: the pair was never part of the harvested corpus. That is
     # an absence of evidence, not evidence of absence.
     summary_a, summary_b = medicine_summary(conn, a_id), medicine_summary(conn, b_id)
-    return {
+    record = {
         "id": None,
         "medicine_a": summary_a,
         "medicine_b": summary_b,
@@ -148,7 +150,9 @@ def check_pair(conn, query_a, query_b):
         "last_verified": None,
         "evidence": [],
         "disclaimer": DISCLAIMER,
-    }, None
+    }
+    record["verdict"] = verdict.build(record)
+    return record, None
 
 
 def interactions_for_medicine(

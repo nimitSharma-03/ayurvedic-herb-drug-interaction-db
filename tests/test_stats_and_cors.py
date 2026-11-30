@@ -63,7 +63,8 @@ class StatsEndpointTest(StatsTestCase):
             set(self.payload),
             {
                 "literature", "scope", "knowledge", "classifier",
-                "classifier_note", "database", "note",
+                "classifier_note", "precision", "precision_note", "benchmark",
+                "database", "note",
             },
         )
 

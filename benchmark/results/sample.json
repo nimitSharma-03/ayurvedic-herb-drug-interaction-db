@@ -1,0 +1,502 @@
+[
+  {
+    "herb": "Ashwagandha",
+    "drug": "Insulin",
+    "pmid": "41694471"
+  },
+  {
+    "herb": "Ashwagandha",
+    "drug": "Insulin",
+    "pmid": "40717151"
+  },
+  {
+    "herb": "Ashwagandha",
+    "drug": "Insulin",
+    "pmid": "39347326"
+  },
+  {
+    "herb": "Turmeric",
+    "drug": "Metformin",
+    "pmid": "29518605"
+  },
+  {
+    "herb": "Turmeric",
+    "drug": "Insulin",
+    "pmid": "42523609"
+  },
+  {
+    "herb": "Turmeric",
+    "drug": "Insulin",
+    "pmid": "39980351"
+  },
+  {
+    "herb": "Turmeric",
+    "drug": "Digoxin",
+    "pmid": "23064285"
+  },
+  {
+    "herb": "Turmeric",
+    "drug": "Amlodipine",
+    "pmid": "34958609"
+  },
+  {
+    "herb": "Licorice",
+    "drug": "Warfarin",
+    "pmid": "10675182"
+  },
+  {
+    "herb": "Licorice",
+    "drug": "Digoxin",
+    "pmid": "10675182"
+  },
+  {
+    "herb": "Amla",
+    "drug": "Metformin",
+    "pmid": "29518605"
+  },
+  {
+    "herb": "Amla",
+    "drug": "Insulin",
+    "pmid": "39980351"
+  },
+  {
+    "herb": "Bibhitaki",
+    "drug": "Insulin",
+    "pmid": "19723351"
+  },
+  {
+    "herb": "Arjuna",
+    "drug": "Metoprolol",
+    "pmid": "26891872"
+  },
+  {
+    "herb": "Ginger",
+    "drug": "Warfarin",
+    "pmid": "22292789"
+  },
+  {
+    "herb": "Ginger",
+    "drug": "Warfarin",
+    "pmid": "21919844"
+  },
+  {
+    "herb": "Ginger",
+    "drug": "Aspirin",
+    "pmid": "21919844"
+  },
+  {
+    "herb": "Ginger",
+    "drug": "Insulin",
+    "pmid": "41306340"
+  },
+  {
+    "herb": "Ginger",
+    "drug": "Insulin",
+    "pmid": "28793909"
+  },
+  {
+    "herb": "Ginger",
+    "drug": "Digoxin",
+    "pmid": "22292789"
+  },
+  {
+    "herb": "Ginger",
+    "drug": "Digoxin",
+    "pmid": "21919844"
+  },
+  {
+    "herb": "Garlic",
+    "drug": "Warfarin",
+    "pmid": "22292789"
+  },
+  {
+    "herb": "Garlic",
+    "drug": "Warfarin",
+    "pmid": "21919844"
+  },
+  {
+    "herb": "Garlic",
+    "drug": "Warfarin",
+    "pmid": "19719333"
+  },
+  {
+    "herb": "Garlic",
+    "drug": "Warfarin",
+    "pmid": "15916450"
+  },
+  {
+    "herb": "Garlic",
+    "drug": "Warfarin",
+    "pmid": "10675182"
+  },
+  {
+    "herb": "Garlic",
+    "drug": "Aspirin",
+    "pmid": "21919844"
+  },
+  {
+    "herb": "Garlic",
+    "drug": "Insulin",
+    "pmid": "23426539"
+  },
+  {
+    "herb": "Garlic",
+    "drug": "Digoxin",
+    "pmid": "22292789"
+  },
+  {
+    "herb": "Garlic",
+    "drug": "Digoxin",
+    "pmid": "21919844"
+  },
+  {
+    "herb": "Garlic",
+    "drug": "Digoxin",
+    "pmid": "10675182"
+  },
+  {
+    "herb": "Fenugreek",
+    "drug": "Insulin",
+    "pmid": "39980351"
+  },
+  {
+    "herb": "Fenugreek",
+    "drug": "Insulin",
+    "pmid": "33298044"
+  },
+  {
+    "herb": "Karela",
+    "drug": "Insulin",
+    "pmid": "40306528"
+  },
+  {
+    "herb": "Karela",
+    "drug": "Insulin",
+    "pmid": "38500279"
+  },
+  {
+    "herb": "Karela",
+    "drug": "Insulin",
+    "pmid": "36641593"
+  },
+  {
+    "herb": "Gymnema",
+    "drug": "Insulin",
+    "pmid": "38500279"
+  },
+  {
+    "herb": "Gymnema",
+    "drug": "Insulin",
+    "pmid": "36641593"
+  },
+  {
+    "herb": "Gymnema",
+    "drug": "Amlodipine",
+    "pmid": "29042257"
+  },
+  {
+    "herb": "Giloy",
+    "drug": "Insulin",
+    "pmid": "37315995"
+  },
+  {
+    "herb": "Shankhpushpi",
+    "drug": "Warfarin",
+    "pmid": "10675182"
+  },
+  {
+    "herb": "Shankhpushpi",
+    "drug": "Digoxin",
+    "pmid": "10675182"
+  },
+  {
+    "herb": "Pippali",
+    "drug": "Warfarin",
+    "pmid": "42066825"
+  },
+  {
+    "herb": "Pippali",
+    "drug": "Warfarin",
+    "pmid": "38807873"
+  },
+  {
+    "herb": "Black pepper",
+    "drug": "Digoxin",
+    "pmid": "15916450"
+  },
+  {
+    "herb": "Moringa",
+    "drug": "Insulin",
+    "pmid": "36293262"
+  },
+  {
+    "herb": "Aloe vera",
+    "drug": "Insulin",
+    "pmid": "28160765"
+  },
+  {
+    "herb": "Kalmegh",
+    "drug": "Insulin",
+    "pmid": "41519973"
+  },
+  {
+    "herb": "Bhringraj",
+    "drug": "Insulin",
+    "pmid": "30417583"
+  },
+  {
+    "herb": "Arjuna",
+    "drug": "Insulin",
+    "pmid": "41382285"
+  },
+  {
+    "herb": "Senna",
+    "drug": "Insulin",
+    "pmid": "42504494"
+  },
+  {
+    "herb": "Moringa",
+    "drug": "Aspirin",
+    "pmid": "29527150"
+  },
+  {
+    "herb": "Karela",
+    "drug": "Insulin",
+    "pmid": "42510570"
+  },
+  {
+    "herb": "Aloe vera",
+    "drug": "Insulin",
+    "pmid": "26925603"
+  },
+  {
+    "herb": "Moringa",
+    "drug": "Insulin",
+    "pmid": "40625423"
+  },
+  {
+    "herb": "Gymnema",
+    "drug": "Insulin",
+    "pmid": "25469471"
+  },
+  {
+    "herb": "Turmeric",
+    "drug": "Insulin",
+    "pmid": "38890948"
+  },
+  {
+    "herb": "Gymnema",
+    "drug": "Pioglitazone",
+    "pmid": "23852298"
+  },
+  {
+    "herb": "Tulsi",
+    "drug": "Insulin",
+    "pmid": "17184494"
+  },
+  {
+    "herb": "Ashoka",
+    "drug": "Aspirin",
+    "pmid": "23569847"
+  },
+  {
+    "herb": "Ashwagandha",
+    "drug": "Insulin",
+    "pmid": "25796090"
+  },
+  {
+    "herb": "Turmeric",
+    "drug": "Insulin",
+    "pmid": "37346347"
+  },
+  {
+    "herb": "Karela",
+    "drug": "Insulin",
+    "pmid": "41280283"
+  },
+  {
+    "herb": "Neem",
+    "drug": "Insulin",
+    "pmid": "35695653"
+  },
+  {
+    "herb": "Aloe vera",
+    "drug": "Aspirin",
+    "pmid": "2909067"
+  },
+  {
+    "herb": "Aloe vera",
+    "drug": "Insulin",
+    "pmid": "30863446"
+  },
+  {
+    "herb": "Garlic",
+    "drug": "Warfarin",
+    "pmid": "11834913"
+  },
+  {
+    "herb": "Haritaki",
+    "drug": "Metoprolol",
+    "pmid": "33425113"
+  },
+  {
+    "herb": "Gymnema",
+    "drug": "Metformin",
+    "pmid": "39173063"
+  },
+  {
+    "herb": "Moringa",
+    "drug": "Insulin",
+    "pmid": "33978069"
+  },
+  {
+    "herb": "Pippali",
+    "drug": "Aspirin",
+    "pmid": "27774429"
+  },
+  {
+    "herb": "Moringa",
+    "drug": "Metformin",
+    "pmid": "34856477"
+  },
+  {
+    "herb": "Ashwagandha",
+    "drug": "Aspirin",
+    "pmid": "31439071"
+  },
+  {
+    "herb": "Amla",
+    "drug": "Aspirin",
+    "pmid": "37576860"
+  },
+  {
+    "herb": "Garlic",
+    "drug": "Heparin",
+    "pmid": "17226226"
+  },
+  {
+    "herb": "Turmeric",
+    "drug": "Insulin",
+    "pmid": "33884948"
+  },
+  {
+    "herb": "Tulsi",
+    "drug": "Insulin",
+    "pmid": "14698524"
+  },
+  {
+    "herb": "Tulsi",
+    "drug": "Metformin",
+    "pmid": "41876771"
+  },
+  {
+    "herb": "Ashwagandha",
+    "drug": "Metformin",
+    "pmid": "39347326"
+  },
+  {
+    "herb": "Giloy",
+    "drug": "Insulin",
+    "pmid": "15478189"
+  },
+  {
+    "herb": "Tulsi",
+    "drug": "Insulin",
+    "pmid": "40362099"
+  },
+  {
+    "herb": "Fenugreek",
+    "drug": "Insulin",
+    "pmid": "38107140"
+  },
+  {
+    "herb": "Amla",
+    "drug": "Insulin",
+    "pmid": "41011571"
+  },
+  {
+    "herb": "Garlic",
+    "drug": "Insulin",
+    "pmid": "12576212"
+  },
+  {
+    "herb": "Aloe vera",
+    "drug": "Metformin",
+    "pmid": "29981205"
+  },
+  {
+    "herb": "Kalmegh",
+    "drug": "Insulin",
+    "pmid": "40326956"
+  },
+  {
+    "herb": "Ginger",
+    "drug": "Losartan",
+    "pmid": "32048541"
+  },
+  {
+    "herb": "Ashwagandha",
+    "drug": "Insulin",
+    "pmid": "35904027"
+  },
+  {
+    "herb": "Vidanga",
+    "drug": "Insulin",
+    "pmid": "23104384"
+  },
+  {
+    "herb": "Ginger",
+    "drug": "Insulin",
+    "pmid": "41195902"
+  },
+  {
+    "herb": "Cinnamon",
+    "drug": "Metformin",
+    "pmid": "33341863"
+  },
+  {
+    "herb": "Giloy",
+    "drug": "Insulin",
+    "pmid": "10404427"
+  },
+  {
+    "herb": "Moringa",
+    "drug": "Metformin",
+    "pmid": "40086663"
+  },
+  {
+    "herb": "Psyllium",
+    "drug": "Insulin",
+    "pmid": "26576433"
+  },
+  {
+    "herb": "Garlic",
+    "drug": "Insulin",
+    "pmid": "24716126"
+  },
+  {
+    "herb": "Moringa",
+    "drug": "Metformin",
+    "pmid": "39660368"
+  },
+  {
+    "herb": "Kutki",
+    "drug": "Insulin",
+    "pmid": "17318779"
+  },
+  {
+    "herb": "Neem",
+    "drug": "Metformin",
+    "pmid": "33244247"
+  },
+  {
+    "herb": "Ginger",
+    "drug": "Insulin",
+    "pmid": "36800950"
+  },
+  {
+    "herb": "Boswellia",
+    "drug": "Insulin",
+    "pmid": "21831620"
+  }
+]

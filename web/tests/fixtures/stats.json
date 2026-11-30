@@ -274,18 +274,639 @@
         ]
       }
     },
+    "precision": {
+      "source": "data/processed/curation_sheet.csv",
+      "overall": {
+        "reviewed": 84,
+        "confirmed": 28,
+        "rejected": 52,
+        "unclear": 4,
+        "precision": 0.3333,
+        "precision_ci95": [
+          0.2418,
+          0.4395
+        ],
+        "decided_precision": 0.35,
+        "decided_precision_ci95": [
+          0.2545,
+          0.4592
+        ],
+        "distinct_pmids": 29
+      },
+      "by_trigger_group": [
+        {
+          "trigger_group": "potentiation",
+          "reviewed": 26,
+          "confirmed": 2,
+          "rejected": 23,
+          "unclear": 1,
+          "precision": 0.0769,
+          "precision_ci95": [
+            0.0214,
+            0.2414
+          ],
+          "decided_precision": 0.08,
+          "decided_precision_ci95": [
+            0.0222,
+            0.2497
+          ],
+          "distinct_pmids": 12
+        },
+        {
+          "trigger_group": "risk_increase",
+          "reviewed": 9,
+          "confirmed": 1,
+          "rejected": 8,
+          "unclear": 0,
+          "precision": 0.1111,
+          "precision_ci95": [
+            0.0199,
+            0.435
+          ],
+          "decided_precision": 0.1111,
+          "decided_precision_ci95": [
+            0.0199,
+            0.435
+          ],
+          "distinct_pmids": 4
+        },
+        {
+          "trigger_group": "antagonism",
+          "reviewed": 1,
+          "confirmed": 0,
+          "rejected": 0,
+          "unclear": 1,
+          "precision": 0.0,
+          "precision_ci95": [
+            0.0,
+            0.7935
+          ],
+          "decided_precision": null,
+          "decided_precision_ci95": [
+            null,
+            null
+          ],
+          "distinct_pmids": 1
+        },
+        {
+          "trigger_group": "pharmacokinetic",
+          "reviewed": 19,
+          "confirmed": 7,
+          "rejected": 11,
+          "unclear": 1,
+          "precision": 0.3684,
+          "precision_ci95": [
+            0.1915,
+            0.5896
+          ],
+          "decided_precision": 0.3889,
+          "decided_precision_ci95": [
+            0.203,
+            0.6138
+          ],
+          "distinct_pmids": 6
+        },
+        {
+          "trigger_group": "general_interaction",
+          "reviewed": 29,
+          "confirmed": 18,
+          "rejected": 10,
+          "unclear": 1,
+          "precision": 0.6207,
+          "precision_ci95": [
+            0.44,
+            0.7731
+          ],
+          "decided_precision": 0.6429,
+          "decided_precision_ci95": [
+            0.4583,
+            0.7929
+          ],
+          "distinct_pmids": 10
+        },
+        {
+          "trigger_group": "contraindication",
+          "reviewed": 0,
+          "confirmed": 0,
+          "rejected": 0,
+          "unclear": 0,
+          "precision": null,
+          "precision_ci95": [
+            null,
+            null
+          ],
+          "decided_precision": null,
+          "decided_precision_ci95": [
+            null,
+            null
+          ],
+          "distinct_pmids": 0
+        }
+      ],
+      "by_priority_tier": [
+        {
+          "priority_tier": "priority",
+          "reviewed": 28,
+          "confirmed": 7,
+          "rejected": 19,
+          "unclear": 2,
+          "precision": 0.25,
+          "precision_ci95": [
+            0.1268,
+            0.4336
+          ],
+          "decided_precision": 0.2692,
+          "decided_precision_ci95": [
+            0.137,
+            0.4608
+          ],
+          "distinct_pmids": 11
+        },
+        {
+          "priority_tier": "standard",
+          "reviewed": 56,
+          "confirmed": 21,
+          "rejected": 33,
+          "unclear": 2,
+          "precision": 0.375,
+          "precision_ci95": [
+            0.2601,
+            0.5059
+          ],
+          "decided_precision": 0.3889,
+          "decided_precision_ci95": [
+            0.2704,
+            0.5221
+          ],
+          "distinct_pmids": 22
+        }
+      ],
+      "by_drug_class": [
+        {
+          "drug_class": "AC",
+          "reviewed": 29,
+          "confirmed": 14,
+          "rejected": 14,
+          "unclear": 1,
+          "precision": 0.4828,
+          "precision_ci95": [
+            0.3139,
+            0.6557
+          ],
+          "decided_precision": 0.5,
+          "decided_precision_ci95": [
+            0.3263,
+            0.6737
+          ],
+          "distinct_pmids": 7
+        },
+        {
+          "drug_class": "AD",
+          "reviewed": 30,
+          "confirmed": 6,
+          "rejected": 21,
+          "unclear": 3,
+          "precision": 0.2,
+          "precision_ci95": [
+            0.095,
+            0.3731
+          ],
+          "decided_precision": 0.2222,
+          "decided_precision_ci95": [
+            0.1061,
+            0.4076
+          ],
+          "distinct_pmids": 18
+        },
+        {
+          "drug_class": "CVS",
+          "reviewed": 25,
+          "confirmed": 8,
+          "rejected": 17,
+          "unclear": 0,
+          "precision": 0.32,
+          "precision_ci95": [
+            0.172,
+            0.5159
+          ],
+          "decided_precision": 0.32,
+          "decided_precision_ci95": [
+            0.172,
+            0.5159
+          ],
+          "distinct_pmids": 8
+        }
+      ],
+      "by_negation_flag": [
+        {
+          "negated": "False",
+          "reviewed": 83,
+          "confirmed": 27,
+          "rejected": 52,
+          "unclear": 4,
+          "precision": 0.3253,
+          "precision_ci95": [
+            0.2342,
+            0.4319
+          ],
+          "decided_precision": 0.3418,
+          "decided_precision_ci95": [
+            0.2467,
+            0.4515
+          ],
+          "distinct_pmids": 29
+        },
+        {
+          "negated": "True",
+          "reviewed": 1,
+          "confirmed": 1,
+          "rejected": 0,
+          "unclear": 0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.2065,
+            1.0
+          ],
+          "decided_precision": 1.0,
+          "decided_precision_ci95": [
+            0.2065,
+            1.0
+          ],
+          "distinct_pmids": 1
+        }
+      ],
+      "by_trigger_phrase": [
+        {
+          "trigger_matched": "drug interaction",
+          "reviewed": 13,
+          "confirmed": 8,
+          "rejected": 5,
+          "unclear": 0,
+          "precision": 0.6154,
+          "precision_ci95": [
+            0.3552,
+            0.8229
+          ],
+          "decided_precision": 0.6154,
+          "decided_precision_ci95": [
+            0.3552,
+            0.8229
+          ],
+          "distinct_pmids": 6
+        },
+        {
+          "trigger_matched": "plasma concentration",
+          "reviewed": 11,
+          "confirmed": 3,
+          "rejected": 8,
+          "unclear": 0,
+          "precision": 0.2727,
+          "precision_ci95": [
+            0.0975,
+            0.5657
+          ],
+          "decided_precision": 0.2727,
+          "decided_precision_ci95": [
+            0.0975,
+            0.5657
+          ],
+          "distinct_pmids": 4
+        },
+        {
+          "trigger_matched": "herb-drug interaction",
+          "reviewed": 10,
+          "confirmed": 5,
+          "rejected": 5,
+          "unclear": 0,
+          "precision": 0.5,
+          "precision_ci95": [
+            0.2366,
+            0.7634
+          ],
+          "decided_precision": 0.5,
+          "decided_precision_ci95": [
+            0.2366,
+            0.7634
+          ],
+          "distinct_pmids": 4
+        },
+        {
+          "trigger_matched": "synergistic",
+          "reviewed": 9,
+          "confirmed": 1,
+          "rejected": 8,
+          "unclear": 0,
+          "precision": 0.1111,
+          "precision_ci95": [
+            0.0199,
+            0.435
+          ],
+          "decided_precision": 0.1111,
+          "decided_precision_ci95": [
+            0.0199,
+            0.435
+          ],
+          "distinct_pmids": 6
+        },
+        {
+          "trigger_matched": "increased risk of",
+          "reviewed": 8,
+          "confirmed": 1,
+          "rejected": 7,
+          "unclear": 0,
+          "precision": 0.125,
+          "precision_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "decided_precision": 0.125,
+          "decided_precision_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "distinct_pmids": 3
+        },
+        {
+          "trigger_matched": "potentiation",
+          "reviewed": 8,
+          "confirmed": 1,
+          "rejected": 7,
+          "unclear": 0,
+          "precision": 0.125,
+          "precision_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "decided_precision": 0.125,
+          "decided_precision_ci95": [
+            0.0224,
+            0.4709
+          ],
+          "distinct_pmids": 2
+        },
+        {
+          "trigger_matched": "cytochrome p450",
+          "reviewed": 5,
+          "confirmed": 1,
+          "rejected": 3,
+          "unclear": 1,
+          "precision": 0.2,
+          "precision_ci95": [
+            0.0362,
+            0.6245
+          ],
+          "decided_precision": 0.25,
+          "decided_precision_ci95": [
+            0.0456,
+            0.6994
+          ],
+          "distinct_pmids": 2
+        },
+        {
+          "trigger_matched": "synergy",
+          "reviewed": 4,
+          "confirmed": 0,
+          "rejected": 4,
+          "unclear": 0,
+          "precision": 0.0,
+          "precision_ci95": [
+            0.0,
+            0.4899
+          ],
+          "decided_precision": 0.0,
+          "decided_precision_ci95": [
+            0.0,
+            0.4899
+          ],
+          "distinct_pmids": 2
+        },
+        {
+          "trigger_matched": "potential interaction",
+          "reviewed": 3,
+          "confirmed": 3,
+          "rejected": 0,
+          "unclear": 0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.4385,
+            1.0
+          ],
+          "decided_precision": 1.0,
+          "decided_precision_ci95": [
+            0.4385,
+            1.0
+          ],
+          "distinct_pmids": 2
+        },
+        {
+          "trigger_matched": "potentiate",
+          "reviewed": 3,
+          "confirmed": 0,
+          "rejected": 2,
+          "unclear": 1,
+          "precision": 0.0,
+          "precision_ci95": [
+            0.0,
+            0.5615
+          ],
+          "decided_precision": 0.0,
+          "decided_precision_ci95": [
+            0.0,
+            0.6576
+          ],
+          "distinct_pmids": 3
+        },
+        {
+          "trigger_matched": "cyp3a4",
+          "reviewed": 2,
+          "confirmed": 2,
+          "rejected": 0,
+          "unclear": 0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "decided_precision": 1.0,
+          "decided_precision_ci95": [
+            0.3424,
+            1.0
+          ],
+          "distinct_pmids": 2
+        },
+        {
+          "trigger_matched": "may interact",
+          "reviewed": 2,
+          "confirmed": 1,
+          "rejected": 0,
+          "unclear": 1,
+          "precision": 0.5,
+          "precision_ci95": [
+            0.0945,
+            0.9055
+          ],
+          "decided_precision": 1.0,
+          "decided_precision_ci95": [
+            0.2065,
+            1.0
+          ],
+          "distinct_pmids": 2
+        },
+        {
+          "trigger_matched": "potentiates",
+          "reviewed": 2,
+          "confirmed": 0,
+          "rejected": 2,
+          "unclear": 0,
+          "precision": 0.0,
+          "precision_ci95": [
+            0.0,
+            0.6576
+          ],
+          "decided_precision": 0.0,
+          "decided_precision_ci95": [
+            0.0,
+            0.6576
+          ],
+          "distinct_pmids": 2
+        },
+        {
+          "trigger_matched": "antagonistic",
+          "reviewed": 1,
+          "confirmed": 0,
+          "rejected": 0,
+          "unclear": 1,
+          "precision": 0.0,
+          "precision_ci95": [
+            0.0,
+            0.7935
+          ],
+          "decided_precision": null,
+          "decided_precision_ci95": [
+            null,
+            null
+          ],
+          "distinct_pmids": 1
+        },
+        {
+          "trigger_matched": "cyp2c9",
+          "reviewed": 1,
+          "confirmed": 1,
+          "rejected": 0,
+          "unclear": 0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.2065,
+            1.0
+          ],
+          "decided_precision": 1.0,
+          "decided_precision_ci95": [
+            0.2065,
+            1.0
+          ],
+          "distinct_pmids": 1
+        },
+        {
+          "trigger_matched": "increases the risk",
+          "reviewed": 1,
+          "confirmed": 0,
+          "rejected": 1,
+          "unclear": 0,
+          "precision": 0.0,
+          "precision_ci95": [
+            0.0,
+            0.7935
+          ],
+          "decided_precision": 0.0,
+          "decided_precision_ci95": [
+            0.0,
+            0.7935
+          ],
+          "distinct_pmids": 1
+        },
+        {
+          "trigger_matched": "interacts with",
+          "reviewed": 1,
+          "confirmed": 1,
+          "rejected": 0,
+          "unclear": 0,
+          "precision": 1.0,
+          "precision_ci95": [
+            0.2065,
+            1.0
+          ],
+          "decided_precision": 1.0,
+          "decided_precision_ci95": [
+            0.2065,
+            1.0
+          ],
+          "distinct_pmids": 1
+        }
+      ],
+      "recall_measured": false,
+      "recall_note": "Recall is not measured. It would need a gold standard in which a person reads every harvested abstract, including those no trigger phrase fired on, and marks every interaction statement. No such annotation exists, so how many documented interactions the pipeline missed is unknown.",
+      "definition_note": "precision = confirmed / all curator-reviewed candidates (unclear counts as not confirmed). decided_precision = confirmed / (confirmed + rejected). Intervals are Wilson 95%. Verdicts were recorded by a single curator and have not been double-annotated, so inter-annotator agreement is also not measured."
+    },
+    "precision_note": null,
+    "benchmark": {
+      "sample_size": 100,
+      "sample_with_curator_verdicts": 48,
+      "curated_rows": 84,
+      "lexicon": {
+        "candidates": 84,
+        "abstracts_with_candidates": 48,
+        "production_order_precision_at_10": 0.1,
+        "production_order_average_precision": 0.2479
+      },
+      "transformers": [
+        {
+          "key": "biobert_ddi",
+          "model_id": "jialicheng/ddi_biobert",
+          "candidates": 9,
+          "abstracts_with_candidates": 6,
+          "abstracts_only_this_model": 0,
+          "kept_as_filter": 10,
+          "precision_as_filter": 1.0,
+          "precision_as_filter_ci95": [
+            0.7225,
+            1.0
+          ],
+          "confirmed_retained": 0.3571,
+          "ranking_precision_at_10": 1.0,
+          "ranking_average_precision": 0.6383
+        },
+        {
+          "key": "pubmedbert_ddi",
+          "model_id": "jialicheng/ddi-pubmedbert-abstract",
+          "candidates": 14,
+          "abstracts_with_candidates": 10,
+          "abstracts_only_this_model": 0,
+          "kept_as_filter": 13,
+          "precision_as_filter": 0.8462,
+          "precision_as_filter_ci95": [
+            0.5776,
+            0.9567
+          ],
+          "confirmed_retained": 0.3929,
+          "ranking_precision_at_10": 1.0,
+          "ranking_average_precision": 0.5909
+        }
+      ],
+      "conclusion": "Both transformers were far more precise on the curated candidates but dropped most of the interactions the curator confirmed, and found no abstract the lexicon missed. The lexicon stays as the candidate generator because every candidate is tied to literal text; the transformer score is useful for ordering the curation queue.",
+      "source": "benchmark/BENCHMARK.md"
+    },
     "classifier_note": null,
     "database": {
       "aliases": "208",
-      "built_at": "2026-10-01T20:14:22+00:00",
+      "built_at": "2026-11-30T15:00:00+00:00",
       "class_aliases": "31",
       "combination_rules": "36",
       "condition_synonyms": "102",
       "conditions": "6",
-      "drug_classes_csv_verified": "2026-09-16",
+      "drug_classes_csv_verified": "2026-11-30",
       "evidence_rows": "84",
       "health_topic_rows": "48",
-      "herbs_csv_verified": "2026-09-16",
+      "herbs_csv_verified": "2026-11-30",
       "interactions": "520",
       "medicine_uses": "48",
       "medicines": "53",

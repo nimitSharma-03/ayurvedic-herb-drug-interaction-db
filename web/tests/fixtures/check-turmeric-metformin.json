@@ -20,7 +20,7 @@
     "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
     "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
     "source_url": null,
-    "last_verified": "2026-09-30",
+    "last_verified": "2026-11-30",
     "medicine_a": {
       "id": "herb-turmeric",
       "name": "Turmeric",
@@ -62,6 +62,37 @@
         "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/"
       }
     ],
-    "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+    "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+    "verdict": {
+      "verdict": "confirmed",
+      "label": "Confirmed interaction",
+      "confidence": "human_verified",
+      "confidence_label": "Human-verified by a curator",
+      "evidence_level": "limited",
+      "citations": [
+        "29518605"
+      ],
+      "citations_role": "curator_confirmed",
+      "screened_count": 14,
+      "screened_pmids": [
+        "28417083",
+        "28833603",
+        "29518605",
+        "31061679",
+        "31353717",
+        "34376352",
+        "35005596",
+        "36015440",
+        "36431765",
+        "37346347",
+        "39421997",
+        "40234918",
+        "41696095",
+        "42191996"
+      ],
+      "human_reviewed": true,
+      "not_a_safety_claim": false,
+      "note": null
+    }
   }
 }

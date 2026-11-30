@@ -41,6 +41,20 @@
     "source_url": null,
     "last_verified": null,
     "evidence": [],
-    "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+    "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+    "verdict": {
+      "verdict": "uncertain",
+      "label": "Uncertain",
+      "confidence": "not_in_corpus",
+      "confidence_label": "Outside the searched corpus; no evidence collected",
+      "evidence_level": "insufficient",
+      "citations": [],
+      "citations_role": "curator_reviewed",
+      "screened_count": 0,
+      "screened_pmids": [],
+      "human_reviewed": false,
+      "not_a_safety_claim": true,
+      "note": "There is no adequate basis to answer either way. This is not a safety claim."
+    }
   }
 }

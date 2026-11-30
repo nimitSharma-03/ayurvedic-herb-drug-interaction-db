@@ -1,0 +1,10 @@
+# Benchmark only (benchmark/run_benchmark.py). The API never imports any of this.
+# Python 3.11. Install into a separate virtual environment:
+#
+#     python -m pip install -r requirements.txt -r requirements-benchmark.txt
+#     HF_HUB_DISABLE_XET=1 python benchmark/run_benchmark.py
+#
+# The two checkpoints (jialicheng/ddi_biobert, jialicheng/ddi-pubmedbert-abstract)
+# are downloaded from the Hugging Face Hub on first run, about 440 MB each.
+torch==2.15.0
+transformers==5.24.1

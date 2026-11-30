@@ -30,6 +30,13 @@ ABSTRACTS_PATH = db.ROOT / "data" / "raw" / "raw_abstracts.json"
 CANDIDATES_PATH = db.ROOT / "data" / "processed" / "candidates.json"
 VERIFIED_PATH = db.ROOT / "data" / "processed" / "verified_interactions.json"
 METRICS_PATH = db.ROOT / "ml" / "reports" / "metrics.json"
+PRECISION_PATH = db.ROOT / "data" / "processed" / "precision_by_trigger_group.json"
+BENCHMARK_PATH = db.ROOT / "benchmark" / "results" / "results.json"
+
+PRECISION_MISSING_NOTE = (
+    "The precision report has not been generated in this checkout. Run "
+    "`python -m hdi.precision` to write data/processed/precision_by_trigger_group.json."
+)
 
 CLASSIFIER_MISSING_NOTE = (
     "Classifier metrics have not been generated in this checkout. Run "
@@ -199,6 +206,70 @@ def classifier():
     return _load_json_list(METRICS_PATH)
 
 
+def precision():
+    """Extraction precision by trigger group, from the curator's verdicts.
+
+    Read from the file hdi.precision writes, not recomputed per request, so the
+    figure served is the same one docs/EVALUATION.md quotes. Recall is reported
+    there as unmeasured, and that flag is passed through untouched.
+    """
+    return _load_json_list(PRECISION_PATH)
+
+
+def benchmark():
+    """The lexicon-vs-transformer benchmark, summarised from benchmark/results.
+
+    Only the figures a reader needs are passed on; the full file stays the
+    source. None when the benchmark has not been run in this checkout.
+    """
+    raw = _load_json_list(BENCHMARK_PATH)
+    if not raw:
+        return None
+    models = []
+    for key, model in raw["transformers"].items():
+        filt = model["as_filter_on_curated_candidates"]
+        rank = model["ranking_curated_candidates"]
+        models.append(
+            {
+                "key": key,
+                "model_id": model["model_id"],
+                "candidates": model["candidates"],
+                "abstracts_with_candidates": model["abstracts_with_candidates"],
+                "abstracts_only_this_model": model["abstracts_only_transformer"],
+                "kept_as_filter": filt["kept"],
+                "precision_as_filter": filt["precision_of_kept"],
+                "precision_as_filter_ci95": filt["precision_of_kept_ci95"],
+                "confirmed_retained": filt["confirmed_retained"],
+                "ranking_precision_at_10": rank["transformer_order"]["precision_at_10"],
+                "ranking_average_precision": rank["transformer_order"]["average_precision"],
+            }
+        )
+    lexicon = raw["lexicon"]
+    first = next(iter(raw["transformers"].values()))
+    return {
+        "sample_size": raw["sample"]["size"],
+        "sample_with_curator_verdicts": raw["sample"]["with_curator_verdicts"],
+        "curated_rows": raw["curated_rows"],
+        "lexicon": {
+            "candidates": lexicon["candidates"],
+            "abstracts_with_candidates": lexicon["abstracts_with_candidates"],
+            "production_order_precision_at_10": first["ranking_curated_candidates"][
+                "production_order"]["precision_at_10"],
+            "production_order_average_precision": first["ranking_curated_candidates"][
+                "production_order"]["average_precision"],
+        },
+        "transformers": models,
+        "conclusion": (
+            "Both transformers were far more precise on the curated candidates but "
+            "dropped most of the interactions the curator confirmed, and found no "
+            "abstract the lexicon missed. The lexicon stays as the candidate "
+            "generator because every candidate is tied to literal text; the "
+            "transformer score is useful for ordering the curation queue."
+        ),
+        "source": "benchmark/BENCHMARK.md",
+    }
+
+
 def stats(conn):
     """Everything above, in one response.
 
@@ -206,11 +277,15 @@ def stats(conn):
     read model was built and which reference files were current when it was.
     """
     metrics = classifier()
+    precision_report = precision()
     return {
         "literature": literature(conn),
         "scope": scope(conn),
         "knowledge": knowledge(conn),
         "classifier": metrics,
+        "precision": precision_report,
+        "precision_note": None if precision_report else PRECISION_MISSING_NOTE,
+        "benchmark": benchmark(),
         "classifier_note": None if metrics else CLASSIFIER_MISSING_NOTE,
         "database": {
             row["key"]: row["value"]

@@ -9,6 +9,11 @@
     "path": "/interactions/check?medicine_a=Garlic&medicine_b=Warfarin",
     "status": 200
   },
+  "check-giloy-insulin": {
+    "method": "GET",
+    "path": "/interactions/check?medicine_a=Giloy&medicine_b=Insulin",
+    "status": 200
+  },
   "check-herb-herb": {
     "method": "GET",
     "path": "/interactions/check?medicine_a=Turmeric&medicine_b=Ashwagandha",
@@ -18,6 +23,11 @@
     "method": "GET",
     "path": "/interactions/check?medicine_a=Haldi&medicine_b=Turmeric",
     "status": 400
+  },
+  "check-licorice-warfarin": {
+    "method": "GET",
+    "path": "/interactions/check?medicine_a=Licorice&medicine_b=Warfarin",
+    "status": 200
   },
   "check-metformin-turmeric": {
     "method": "GET",
@@ -117,6 +127,26 @@
   "medicines-ayurvedic": {
     "method": "GET",
     "path": "/medicines?category=ayurvedic&limit=100",
+    "status": 200
+  },
+  "qa-medicine-question": {
+    "method": "POST",
+    "path": "/qa",
+    "status": 200
+  },
+  "qa-not-documented": {
+    "method": "POST",
+    "path": "/qa",
+    "status": 200
+  },
+  "qa-out-of-scope": {
+    "method": "POST",
+    "path": "/qa",
+    "status": 200
+  },
+  "qa-pair-question": {
+    "method": "POST",
+    "path": "/qa",
     "status": 200
   },
   "recommend-bp-cautions": {

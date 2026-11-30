@@ -24,7 +24,7 @@
         "evidence_basis": "10 curator-confirmed sentence(s) across 4 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -166,7 +166,36 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/22292789/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "moderate",
+          "citations": [
+            "10675182",
+            "15916450",
+            "19719333",
+            "21919844"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 9,
+          "screened_pmids": [
+            "10675182",
+            "11772128",
+            "11834913",
+            "15916450",
+            "17918162",
+            "19719333",
+            "21919844",
+            "22292789",
+            "25233607"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       },
       {
         "id": "int-gymnema-amlodipine",
@@ -183,7 +212,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-amlodipine",
           "name": "Amlodipine",
@@ -225,7 +254,25 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/29042257/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "limited",
+          "citations": [
+            "29042257"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "29042257"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       },
       {
         "id": "int-pippali-warfarin",
@@ -242,7 +289,7 @@
         "evidence_basis": "4 curator-confirmed sentence(s) across 2 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -304,7 +351,27 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/42066825/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "limited",
+          "citations": [
+            "38807873",
+            "42066825"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 2,
+          "screened_pmids": [
+            "38807873",
+            "42066825"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       },
       {
         "id": "int-aloe-vera-insulin",
@@ -321,7 +388,7 @@
         "evidence_basis": "1 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-insulin",
           "name": "Insulin",
@@ -353,7 +420,49 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/28160765/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "limited",
+          "citations": [
+            "28160765"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 49,
+          "screened_pmids": [
+            "24426052",
+            "24567945",
+            "24830776",
+            "24891878",
+            "25035641",
+            "25536877",
+            "25684508",
+            "26327356",
+            "26925603",
+            "27152917",
+            "28160765",
+            "28988013",
+            "29333050",
+            "29684344",
+            "30863446",
+            "30901508",
+            "32229652",
+            "32388242",
+            "32407267",
+            "32821335",
+            "33023442",
+            "33456413",
+            "33588009",
+            "33610707",
+            "33884948"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       },
       {
         "id": "int-amla-metformin",
@@ -370,7 +479,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-metformin",
           "name": "Metformin",
@@ -412,7 +521,33 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "limited",
+          "citations": [
+            "29518605"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 9,
+          "screened_pmids": [
+            "27853905",
+            "29518605",
+            "29736297",
+            "34376352",
+            "35321328",
+            "35996967",
+            "39329975",
+            "39575021",
+            "39822457"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       },
       {
         "id": "int-arjuna-metoprolol",
@@ -429,7 +564,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-metoprolol",
           "name": "Metoprolol",
@@ -471,7 +606,25 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/26891872/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "limited",
+          "citations": [
+            "26891872"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "26891872"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       },
       {
         "id": "int-karela-insulin",
@@ -488,7 +641,7 @@
         "evidence_basis": "1 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-insulin",
           "name": "Insulin",
@@ -540,7 +693,49 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/38500279/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "limited",
+          "citations": [
+            "40306528"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 49,
+          "screened_pmids": [
+            "35836841",
+            "36212951",
+            "36226991",
+            "36310078",
+            "36634725",
+            "36641593",
+            "36902074",
+            "37009042",
+            "37091861",
+            "37240430",
+            "37432178",
+            "37443956",
+            "37691189",
+            "37736248",
+            "37869921",
+            "38107145",
+            "38240135",
+            "38274207",
+            "38498469",
+            "38500279",
+            "38770678",
+            "38812760",
+            "38973290",
+            "38978922",
+            "39408847"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       },
       {
         "id": "int-turmeric-amlodipine",
@@ -557,7 +752,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-amlodipine",
           "name": "Amlodipine",
@@ -599,7 +794,26 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/34958609/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "limited",
+          "citations": [
+            "34958609"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 2,
+          "screened_pmids": [
+            "33824114",
+            "34958609"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       },
       {
         "id": "int-turmeric-digoxin",
@@ -616,7 +830,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-digoxin",
           "name": "Digoxin",
@@ -658,7 +872,26 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/23064285/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "limited",
+          "citations": [
+            "23064285"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 2,
+          "screened_pmids": [
+            "22181075",
+            "23064285"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       },
       {
         "id": "int-turmeric-metformin",
@@ -675,7 +908,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-metformin",
           "name": "Metformin",
@@ -717,7 +950,38 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "limited",
+          "citations": [
+            "29518605"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 14,
+          "screened_pmids": [
+            "28417083",
+            "28833603",
+            "29518605",
+            "31061679",
+            "31353717",
+            "34376352",
+            "35005596",
+            "36015440",
+            "36431765",
+            "37346347",
+            "39421997",
+            "40234918",
+            "41696095",
+            "42191996"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       }
     ],
     "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."

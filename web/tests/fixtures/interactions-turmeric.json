@@ -38,7 +38,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -80,7 +80,26 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/34958609/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "limited",
+          "citations": [
+            "34958609"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 2,
+          "screened_pmids": [
+            "33824114",
+            "34958609"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       },
       {
         "id": "int-turmeric-digoxin",
@@ -97,7 +116,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -139,7 +158,26 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/23064285/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "limited",
+          "citations": [
+            "23064285"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 2,
+          "screened_pmids": [
+            "22181075",
+            "23064285"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       },
       {
         "id": "int-turmeric-metformin",
@@ -156,7 +194,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -198,7 +236,38 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "limited",
+          "citations": [
+            "29518605"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 14,
+          "screened_pmids": [
+            "28417083",
+            "28833603",
+            "29518605",
+            "31061679",
+            "31353717",
+            "34376352",
+            "35005596",
+            "36015440",
+            "36431765",
+            "37346347",
+            "39421997",
+            "40234918",
+            "41696095",
+            "42191996"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       },
       {
         "id": "int-turmeric-aspirin",
@@ -215,7 +284,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -236,7 +305,29 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 7,
+          "screened_pmids": [
+            "16112857",
+            "20158382",
+            "25878374",
+            "28732813",
+            "31820492",
+            "34765801",
+            "40983598"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-turmeric-atenolol",
@@ -253,7 +344,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -274,7 +365,25 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 3,
+          "screened_pmids": [
+            "27002391",
+            "27151061",
+            "28962478"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-turmeric-clopidogrel",
@@ -291,7 +400,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -312,7 +421,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-turmeric-glimepiride",
@@ -329,7 +452,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -350,7 +473,23 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "34684026"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-turmeric-heparin",
@@ -367,7 +506,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -388,7 +527,23 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "33378958"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-turmeric-insulin",
@@ -405,7 +560,7 @@
         "evidence_basis": "curator_reviewed_and_rejected_candidate_evidence",
         "source": "data/processed/curation_sheet.csv",
         "source_url": null,
-        "last_verified": "2026-09-18",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -457,7 +612,50 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/42523609/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "curator_rejected",
+          "confidence_label": "Curator reviewed and rejected the candidate evidence",
+          "evidence_level": "limited",
+          "citations": [
+            "39980351",
+            "42523609"
+          ],
+          "citations_role": "curator_reviewed",
+          "screened_count": 50,
+          "screened_pmids": [
+            "32464315",
+            "32955004",
+            "33673739",
+            "33851448",
+            "33884948",
+            "34376352",
+            "34691218",
+            "34743577",
+            "35292209",
+            "35674299",
+            "36348361",
+            "36367124",
+            "36424773",
+            "37114318",
+            "37346347",
+            "37845344",
+            "37857033",
+            "38024536",
+            "38347961",
+            "38890948",
+            "38965062",
+            "39180454",
+            "39354480",
+            "39421997",
+            "39478418"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-turmeric-losartan",
@@ -474,7 +672,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -495,7 +693,24 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 2,
+          "screened_pmids": [
+            "36678530",
+            "41300526"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-turmeric-metoprolol",
@@ -512,7 +727,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -533,7 +748,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-turmeric-pioglitazone",
@@ -550,7 +779,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -571,7 +800,27 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 5,
+          "screened_pmids": [
+            "23543787",
+            "27891351",
+            "31191187",
+            "36965712",
+            "39172009"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-turmeric-warfarin",
@@ -588,7 +837,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -609,7 +858,23 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "33378958"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       }
     ],
     "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."

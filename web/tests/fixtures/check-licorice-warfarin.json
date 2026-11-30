@@ -1,0 +1,110 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/interactions/check?medicine_a=Licorice&medicine_b=Warfarin",
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "id": "int-licorice-warfarin",
+    "pair_kind": "ayurvedic_allopathic",
+    "status": "no_documented_interaction",
+    "interaction_type": null,
+    "severity": "none_documented",
+    "severity_basis": null,
+    "description": "4 candidate sentence(s) for Licorice and Warfarin were extracted from PubMed and reviewed; a curator rejected each as not describing an interaction. No documented interaction was found in the available sources.",
+    "mechanism": null,
+    "clinical_significance": null,
+    "recommended_action": null,
+    "evidence_level": "limited",
+    "evidence_basis": "curator_reviewed_and_rejected_candidate_evidence",
+    "source": "data/processed/curation_sheet.csv",
+    "source_url": null,
+    "last_verified": "2026-11-30",
+    "medicine_a": {
+      "id": "herb-licorice",
+      "name": "Licorice",
+      "category": "ayurvedic",
+      "medicine_type": "herb",
+      "generic_name": null,
+      "scientific_name": "Glycyrrhiza glabra",
+      "drug_class": null
+    },
+    "medicine_b": {
+      "id": "drug-warfarin",
+      "name": "Warfarin",
+      "category": "allopathic",
+      "medicine_type": "drug",
+      "generic_name": "Warfarin",
+      "scientific_name": null,
+      "drug_class": "Anticoagulants"
+    },
+    "interaction_found": false,
+    "evidence": [
+      {
+        "pmid": "10675182",
+        "trigger_matched": "increased risk of",
+        "trigger_group": "risk_increase",
+        "negated": false,
+        "confidence": "auto_extracted",
+        "verdict": "rejected",
+        "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+      },
+      {
+        "pmid": "10675182",
+        "trigger_matched": "potentiation",
+        "trigger_group": "potentiation",
+        "negated": false,
+        "confidence": "auto_extracted",
+        "verdict": "rejected",
+        "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+      },
+      {
+        "pmid": "10675182",
+        "trigger_matched": "drug interaction",
+        "trigger_group": "general_interaction",
+        "negated": false,
+        "confidence": "auto_extracted",
+        "verdict": "rejected",
+        "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+      },
+      {
+        "pmid": "10675182",
+        "trigger_matched": "herb-drug interaction",
+        "trigger_group": "general_interaction",
+        "negated": false,
+        "confidence": "auto_extracted",
+        "verdict": "rejected",
+        "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+      }
+    ],
+    "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+    "verdict": {
+      "verdict": "not_documented",
+      "label": "No documented interaction",
+      "confidence": "curator_rejected",
+      "confidence_label": "Curator reviewed and rejected the candidate evidence",
+      "evidence_level": "limited",
+      "citations": [
+        "10675182"
+      ],
+      "citations_role": "curator_reviewed",
+      "screened_count": 6,
+      "screened_pmids": [
+        "10675182",
+        "10953464",
+        "19117967",
+        "21160832",
+        "31721714",
+        "32933552"
+      ],
+      "human_reviewed": true,
+      "not_a_safety_claim": true,
+      "note": "A search with no finding. This is not a safety claim."
+    }
+  }
+}

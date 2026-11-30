@@ -1,0 +1,199 @@
+{
+  "sample": {
+    "size": 100,
+    "seed": 2026,
+    "with_curator_verdicts": 48,
+    "eligible_records": 1191,
+    "composition": "all mention-verified records with curator verdicts, plus a seeded random draw from the remaining mention-verified records"
+  },
+  "lexicon": {
+    "name": "scispaCy en_ner_bc5cdr_md + trigger lexicon (production pipeline)",
+    "candidates": 84,
+    "abstracts_with_candidates": 48,
+    "load_seconds": 14.89,
+    "run_seconds": 5.27,
+    "reproduces_curation_sheet": true,
+    "by_trigger_group": {
+      "risk_increase": 9,
+      "potentiation": 26,
+      "general_interaction": 29,
+      "pharmacokinetic": 19,
+      "antagonism": 1
+    }
+  },
+  "transformers": {
+    "biobert_ddi": {
+      "model_id": "jialicheng/ddi_biobert",
+      "parameters": 108314117,
+      "load_seconds": 3.81,
+      "run_seconds": 20.47,
+      "candidates": 9,
+      "abstracts_with_candidates": 6,
+      "by_label": {
+        "mechanism": 3,
+        "effect": 3,
+        "int": 3
+      },
+      "overlap_abstracts_with_lexicon": 6,
+      "abstracts_only_transformer": 0,
+      "abstracts_only_lexicon": 42,
+      "as_filter_on_curated_candidates": {
+        "verdict_x_flagged": {
+          "confirmed": {
+            "flagged": 10,
+            "not_flagged": 18
+          },
+          "rejected": {
+            "flagged": 0,
+            "not_flagged": 52
+          },
+          "unclear": {
+            "flagged": 0,
+            "not_flagged": 4
+          }
+        },
+        "kept": 10,
+        "precision_of_kept": 1.0,
+        "precision_of_kept_ci95": [
+          0.7225,
+          1.0
+        ],
+        "confirmed_retained": 0.3571,
+        "by_trigger_group": {
+          "antagonism": {
+            "reviewed": 1,
+            "confirmed": 0
+          },
+          "risk_increase": {
+            "reviewed": 9,
+            "confirmed": 1,
+            "kept": 1,
+            "kept_confirmed": 1
+          },
+          "pharmacokinetic": {
+            "reviewed": 19,
+            "confirmed": 7,
+            "kept": 2,
+            "kept_confirmed": 2
+          },
+          "potentiation": {
+            "reviewed": 26,
+            "confirmed": 2,
+            "kept": 2,
+            "kept_confirmed": 2
+          },
+          "general_interaction": {
+            "reviewed": 29,
+            "confirmed": 18,
+            "kept": 5,
+            "kept_confirmed": 5
+          }
+        }
+      },
+      "ranking_curated_candidates": {
+        "transformer_order": {
+          "precision_at_10": 1.0,
+          "precision_at_20": 0.6,
+          "average_precision": 0.6383
+        },
+        "production_order": {
+          "precision_at_10": 0.1,
+          "precision_at_20": 0.1,
+          "average_precision": 0.2479
+        },
+        "random_order_expected_precision": 0.3333
+      }
+    },
+    "pubmedbert_ddi": {
+      "model_id": "jialicheng/ddi-pubmedbert-abstract",
+      "parameters": 109486085,
+      "load_seconds": 0.8,
+      "run_seconds": 15.82,
+      "candidates": 14,
+      "abstracts_with_candidates": 10,
+      "by_label": {
+        "mechanism": 5,
+        "effect": 6,
+        "int": 3
+      },
+      "overlap_abstracts_with_lexicon": 10,
+      "abstracts_only_transformer": 0,
+      "abstracts_only_lexicon": 38,
+      "as_filter_on_curated_candidates": {
+        "verdict_x_flagged": {
+          "confirmed": {
+            "flagged": 11,
+            "not_flagged": 17
+          },
+          "rejected": {
+            "flagged": 2,
+            "not_flagged": 50
+          },
+          "unclear": {
+            "flagged": 0,
+            "not_flagged": 4
+          }
+        },
+        "kept": 13,
+        "precision_of_kept": 0.8462,
+        "precision_of_kept_ci95": [
+          0.5776,
+          0.9567
+        ],
+        "confirmed_retained": 0.3929,
+        "by_trigger_group": {
+          "antagonism": {
+            "reviewed": 1,
+            "confirmed": 0
+          },
+          "risk_increase": {
+            "reviewed": 9,
+            "confirmed": 1,
+            "kept": 1,
+            "kept_confirmed": 1
+          },
+          "pharmacokinetic": {
+            "reviewed": 19,
+            "confirmed": 7,
+            "kept": 2,
+            "kept_confirmed": 2
+          },
+          "potentiation": {
+            "reviewed": 26,
+            "confirmed": 2,
+            "kept": 4,
+            "kept_confirmed": 2
+          },
+          "general_interaction": {
+            "reviewed": 29,
+            "confirmed": 18,
+            "kept": 6,
+            "kept_confirmed": 6
+          }
+        }
+      },
+      "ranking_curated_candidates": {
+        "transformer_order": {
+          "precision_at_10": 1.0,
+          "precision_at_20": 0.55,
+          "average_precision": 0.5909
+        },
+        "production_order": {
+          "precision_at_10": 0.1,
+          "precision_at_20": 0.1,
+          "average_precision": 0.2479
+        },
+        "random_order_expected_precision": 0.3333
+      }
+    }
+  },
+  "transformer_units_considered": 96,
+  "curated_rows": 84,
+  "curated_rows_maskable": 84,
+  "spot_check": {
+    "abstracts_only_transformer_union": 0,
+    "curated_candidates_flagged_by_any_model": 8,
+    "confirmed_candidates_missed_by_both": 11,
+    "spot_checked": 18
+  }
+}

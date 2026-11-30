@@ -20,7 +20,7 @@
     "evidence_basis": "10 curator-confirmed sentence(s) across 4 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
     "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
     "source_url": null,
-    "last_verified": "2026-09-30",
+    "last_verified": "2026-11-30",
     "medicine_a": {
       "id": "herb-garlic",
       "name": "Garlic",
@@ -162,6 +162,35 @@
         "source_url": "https://pubmed.ncbi.nlm.nih.gov/22292789/"
       }
     ],
-    "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+    "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+    "verdict": {
+      "verdict": "confirmed",
+      "label": "Confirmed interaction",
+      "confidence": "human_verified",
+      "confidence_label": "Human-verified by a curator",
+      "evidence_level": "moderate",
+      "citations": [
+        "10675182",
+        "15916450",
+        "19719333",
+        "21919844"
+      ],
+      "citations_role": "curator_confirmed",
+      "screened_count": 9,
+      "screened_pmids": [
+        "10675182",
+        "11772128",
+        "11834913",
+        "15916450",
+        "17918162",
+        "19719333",
+        "21919844",
+        "22292789",
+        "25233607"
+      ],
+      "human_reviewed": true,
+      "not_a_safety_claim": false,
+      "note": null
+    }
   }
 }

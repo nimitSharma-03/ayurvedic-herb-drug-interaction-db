@@ -1,0 +1,125 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/qa",
+    "body": {
+      "question": "Does garlic interact with warfarin?"
+    }
+  },
+  "status": 200,
+  "response": {
+    "status": "answered",
+    "question": "Does garlic interact with warfarin?",
+    "recognised": [
+      {
+        "id": "herb-garlic",
+        "name": "Garlic",
+        "category": "ayurvedic",
+        "medicine_type": "herb",
+        "generic_name": null,
+        "scientific_name": "Allium sativum",
+        "drug_class": null,
+        "matched_text": "garlic"
+      },
+      {
+        "id": "drug-warfarin",
+        "name": "Warfarin",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "generic_name": "Warfarin",
+        "scientific_name": null,
+        "drug_class": "Anticoagulants",
+        "matched_text": "warfarin"
+      }
+    ],
+    "declined_recommendation": false,
+    "declined_note": null,
+    "answers": [
+      {
+        "kind": "pair",
+        "record_id": "int-garlic-warfarin",
+        "medicine_a": {
+          "id": "herb-garlic",
+          "name": "Garlic",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Allium sativum",
+          "drug_class": null
+        },
+        "medicine_b": {
+          "id": "drug-warfarin",
+          "name": "Warfarin",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Warfarin",
+          "scientific_name": null,
+          "drug_class": "Anticoagulants"
+        },
+        "status": "interaction_found",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "moderate",
+          "citations": [
+            "10675182",
+            "15916450",
+            "19719333",
+            "21919844"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 9,
+          "screened_pmids": [
+            "10675182",
+            "11772128",
+            "11834913",
+            "15916450",
+            "17918162",
+            "19719333",
+            "21919844",
+            "22292789",
+            "25233607"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        },
+        "statement": "Garlic and Warfarin: confirmed interaction. Curated PubMed evidence records risk_increase interaction language for Garlic and Warfarin in 4 abstract(s) (PMID 10675182, 15916450, 19719333, 21919844), each confirmed by manual curator review.",
+        "citations": [
+          {
+            "pmid": "10675182",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+          },
+          {
+            "pmid": "15916450",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/15916450/"
+          },
+          {
+            "pmid": "19719333",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/19719333/"
+          },
+          {
+            "pmid": "21919844",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/21919844/"
+          }
+        ],
+        "quotes": [
+          {
+            "pmid": "10675182",
+            "sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs."
+          },
+          {
+            "pmid": "15916450",
+            "sentence": "Cases have been published reporting enhanced anticoagulation and bleeding when patients on long-term warfarin therapy also took Salvia miltiorrhiza (danshen). Allium sativum (garlic) decreased the area under the plasma concentration-time curve (AUC) and maximum plasma concentration of saquinavir, but not ritonavir and paracetamol (acetaminophen), in volunteers. A. sativum increased the clotting time and international normalised ratio of warfarin and caused hypoglycaemia when taken with chlorpropamide."
+          }
+        ]
+      }
+    ],
+    "note": null,
+    "traceability_note": "Every statement above was filled in from a stored record, named by its record_id, and lists the PubMed IDs it rests on. No generative model writes any part of an answer, and a question that no record covers is declined rather than guessed.",
+    "method": "Names and aliases matched against the reference tables; answers filled in from stored interaction records. No generative model.",
+    "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+  }
+}

@@ -32,7 +32,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from hdi import catalog, db, interactions, knowledge, recommend, stats, topics
+from hdi import catalog, db, interactions, knowledge, qa, recommend, stats, topics
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8000
@@ -251,6 +251,7 @@ def _route(method, path, params, body, conn):
                 "GET /health-topics/lookup?topic=",
                 "GET /conditions",
                 "GET /stats",
+                "POST /qa",
                 "POST /recommend",
             ],
         }
@@ -286,10 +287,30 @@ def _route(method, path, params, body, conn):
             ),
         }
 
+    if head == "qa" and len(segments) == 1:
+        return _route_qa(method, body, conn)
+
     if head == "recommend" and len(segments) == 1:
         return _route_recommend(method, body, conn)
 
     raise _HttpError(404, "not_found", f"No route for {path!r}.")
+
+
+def _route_qa(method, body, conn):
+    """POST /qa. Answers a question only from stored, cited records (hdi.qa)."""
+    _allow(method, "POST")
+    if not isinstance(body, dict):
+        raise _HttpError(400, "invalid_body", "Request body must be a JSON object.")
+    unknown = sorted(set(body) - {"question"})
+    if unknown:
+        raise _HttpError(
+            400, "invalid_body",
+            f"Unknown field(s) in request body: {unknown}. Allowed: ['question'].",
+        )
+    try:
+        return 200, qa.answer(conn, body.get("question"))
+    except qa.QARequestError as exc:
+        raise _HttpError(400, exc.code, exc.message)
 
 
 def _route_recommend(method, body, conn):

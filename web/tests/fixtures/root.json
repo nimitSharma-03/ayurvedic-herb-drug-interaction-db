@@ -20,6 +20,7 @@
       "GET /health-topics/lookup?topic=",
       "GET /conditions",
       "GET /stats",
+      "POST /qa",
       "POST /recommend"
     ]
   }

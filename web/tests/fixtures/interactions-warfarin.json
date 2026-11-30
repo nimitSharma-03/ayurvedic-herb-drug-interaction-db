@@ -38,7 +38,7 @@
         "evidence_basis": "10 curator-confirmed sentence(s) across 4 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -180,7 +180,36 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/22292789/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "moderate",
+          "citations": [
+            "10675182",
+            "15916450",
+            "19719333",
+            "21919844"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 9,
+          "screened_pmids": [
+            "10675182",
+            "11772128",
+            "11834913",
+            "15916450",
+            "17918162",
+            "19719333",
+            "21919844",
+            "22292789",
+            "25233607"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       },
       {
         "id": "int-pippali-warfarin",
@@ -197,7 +226,7 @@
         "evidence_basis": "4 curator-confirmed sentence(s) across 2 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-09-30",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -259,7 +288,27 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/42066825/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "human_verified",
+          "confidence_label": "Human-verified by a curator",
+          "evidence_level": "limited",
+          "citations": [
+            "38807873",
+            "42066825"
+          ],
+          "citations_role": "curator_confirmed",
+          "screened_count": 2,
+          "screened_pmids": [
+            "38807873",
+            "42066825"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
       },
       {
         "id": "int-aloe-vera-warfarin",
@@ -276,7 +325,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -297,7 +346,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-amla-warfarin",
@@ -314,7 +377,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -335,7 +398,23 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "37576860"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-arjuna-warfarin",
@@ -352,7 +431,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -373,7 +452,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-ashoka-warfarin",
@@ -390,7 +483,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -411,7 +504,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-ashwagandha-warfarin",
@@ -428,7 +535,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -449,7 +556,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-bhringraj-warfarin",
@@ -466,7 +587,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -487,7 +608,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-bhumi-amla-warfarin",
@@ -504,7 +639,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -525,7 +660,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-bibhitaki-warfarin",
@@ -542,7 +691,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -563,7 +712,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-black-pepper-warfarin",
@@ -580,7 +743,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -601,7 +764,23 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "15916450"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-boswellia-warfarin",
@@ -618,7 +797,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -639,7 +818,23 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "25233607"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-brahmi-warfarin",
@@ -656,7 +851,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -677,7 +872,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-cinnamon-warfarin",
@@ -694,7 +903,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -715,7 +924,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-fenugreek-warfarin",
@@ -732,7 +955,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -753,7 +976,23 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "6578721"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-giloy-warfarin",
@@ -770,7 +1009,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -791,7 +1030,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-ginger-warfarin",
@@ -808,7 +1061,7 @@
         "evidence_basis": "curator_reviewed_and_rejected_candidate_evidence",
         "source": "data/processed/curation_sheet.csv",
         "source_url": null,
-        "last_verified": "2026-09-18",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -860,7 +1113,29 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/22292789/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "curator_rejected",
+          "confidence_label": "Curator reviewed and rejected the candidate evidence",
+          "evidence_level": "limited",
+          "citations": [
+            "21919844",
+            "22292789"
+          ],
+          "citations_role": "curator_reviewed",
+          "screened_count": 4,
+          "screened_pmids": [
+            "21919844",
+            "22292789",
+            "25233607",
+            "38465436"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-guggul-warfarin",
@@ -877,7 +1152,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -898,7 +1173,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-gymnema-warfarin",
@@ -915,7 +1204,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -936,7 +1225,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-haritaki-warfarin",
@@ -953,7 +1256,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -974,7 +1277,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-jatamansi-warfarin",
@@ -991,7 +1308,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1012,7 +1329,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-kalmegh-warfarin",
@@ -1029,7 +1360,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1050,7 +1381,23 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "16635739"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-kantakari-warfarin",
@@ -1067,7 +1414,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1088,7 +1435,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-karela-warfarin",
@@ -1105,7 +1466,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1126,7 +1487,23 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "32833304"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-kutki-warfarin",
@@ -1143,7 +1520,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1164,7 +1541,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-licorice-warfarin",
@@ -1181,7 +1572,7 @@
         "evidence_basis": "curator_reviewed_and_rejected_candidate_evidence",
         "source": "data/processed/curation_sheet.csv",
         "source_url": null,
-        "last_verified": "2026-09-18",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1243,7 +1634,30 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "curator_rejected",
+          "confidence_label": "Curator reviewed and rejected the candidate evidence",
+          "evidence_level": "limited",
+          "citations": [
+            "10675182"
+          ],
+          "citations_role": "curator_reviewed",
+          "screened_count": 6,
+          "screened_pmids": [
+            "10675182",
+            "10953464",
+            "19117967",
+            "21160832",
+            "31721714",
+            "32933552"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-manjistha-warfarin",
@@ -1260,7 +1674,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1281,7 +1695,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-moringa-warfarin",
@@ -1298,7 +1726,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1319,7 +1747,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-neem-warfarin",
@@ -1336,7 +1778,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1357,7 +1799,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-psyllium-warfarin",
@@ -1374,7 +1830,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1395,7 +1851,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-punarnava-warfarin",
@@ -1412,7 +1882,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1433,7 +1903,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-sarpagandha-warfarin",
@@ -1450,7 +1934,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1471,7 +1955,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-senna-warfarin",
@@ -1488,7 +1986,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1509,7 +2007,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-shankhpushpi-warfarin",
@@ -1526,7 +2038,7 @@
         "evidence_basis": "curator_reviewed_and_rejected_candidate_evidence",
         "source": "data/processed/curation_sheet.csv",
         "source_url": null,
-        "last_verified": "2026-09-18",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1588,7 +2100,25 @@
             "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
           }
         ],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "curator_rejected",
+          "confidence_label": "Curator reviewed and rejected the candidate evidence",
+          "evidence_level": "limited",
+          "citations": [
+            "10675182"
+          ],
+          "citations_role": "curator_reviewed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "10675182"
+          ],
+          "human_reviewed": true,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-shatavari-warfarin",
@@ -1605,7 +2135,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1626,7 +2156,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-tulsi-warfarin",
@@ -1643,7 +2187,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1664,7 +2208,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-turmeric-warfarin",
@@ -1681,7 +2239,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1702,7 +2260,23 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "33378958"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-vacha-warfarin",
@@ -1719,7 +2293,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1740,7 +2314,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-vasaka-warfarin",
@@ -1757,7 +2345,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1778,7 +2366,23 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "33774945"
+          ],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       },
       {
         "id": "int-vidanga-warfarin",
@@ -1795,7 +2399,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-09-17",
+        "last_verified": "2026-11-30",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1816,7 +2420,21 @@
         },
         "interaction_found": false,
         "evidence": [],
-        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
       }
     ],
     "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety."
