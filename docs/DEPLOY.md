@@ -9,8 +9,8 @@
 
 The older `hdi-web` / `hdi-api` services track the `hero-3d` branch and still
 show the mid-sem "describe a problem" framing until that branch is updated.
-The `keep-api-awake` workflow (on `main`) pings the old API; point it at
-`hdi-lookup-api` if the new pair is the one presented.
+The `keep-api-awake` workflow pings `hdi-lookup-api`; GitHub runs scheduled
+workflows only from the default branch, so it takes effect once this is on `main`.
 
 Two services: the API (Python) and the web front end (Node). The API has to
 exist first, because the web service needs its URL; then the API has to be told
