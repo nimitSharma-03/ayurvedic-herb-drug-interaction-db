@@ -186,7 +186,14 @@ class Deck:
                         run.font.bold = r == 0 or (bold_last and r == n_rows - 1)
         return table
 
-    def save(self, path):
+    def save(self, path, author=""):
+        props = self.prs.core_properties
+        props.title = "Ayurvedic Herb–Drug Interaction Database"
+        props.subject = "Final presentation"
+        props.author = author
+        props.last_modified_by = author
+        props.comments = ""
+        props.keywords = ""
         self.prs.save(str(path))
 
 
@@ -478,7 +485,7 @@ def build(live_url, repo_url, team, out=OUT):
     lines.append("Thank you — questions?")
     d.text(s, lines, MARGIN, Inches(4.9), Inches(11.5), Inches(1.6), size=18, color=NIGHT_INK2)
 
-    d.save(out)
+    d.save(out, author=team)
     return out, d.number
 
 
