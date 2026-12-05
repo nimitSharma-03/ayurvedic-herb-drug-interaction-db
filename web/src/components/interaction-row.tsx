@@ -124,9 +124,14 @@ export function InteractionRow({
   const byAI = (record.evidence_basis ?? "").startsWith("ai_");
   const verifiedBadge = documented ? (
     byAI ? (
-      <Badge tone="neutral" data-testid="verified-badge" data-reviewer="ai">
+      <Badge
+        tone="neutral"
+        data-testid="verified-badge"
+        data-reviewer="ai"
+        className="max-w-full rounded-[var(--radius-tight)] py-1 leading-snug whitespace-normal"
+      >
         <Bot aria-hidden="true" />
-        AI-verified (Gemini), not reviewed by a human
+        <span>AI-verified (Gemini), not reviewed by a human</span>
       </Badge>
     ) : (
       <Badge tone="neutral" data-testid="verified-badge" data-reviewer="human">
