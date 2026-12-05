@@ -102,6 +102,12 @@ class CitationCheckTests(unittest.TestCase):
         self.assertNotIn("999999", cleaned)
         self.assertIn("[PMID:111111][PMID:222222]", cleaned)
 
+    def test_list_positions_are_not_accepted_as_pmids(self):
+        cleaned, cited, removed = ai_qa._check_citations("Helps [PMID:9, PMID:555555].", {"555555"})
+        self.assertEqual(cited, ["555555"])
+        self.assertEqual(removed, ["9"])
+        self.assertEqual(cleaned, "Helps [PMID:555555].")
+
     def test_bare_pmid_mentions_are_checked_too(self):
         cleaned, cited, removed = ai_qa._check_citations("See PMID 123456 and PMID: 654321.", {"123456"})
         self.assertEqual(cited, ["123456"])

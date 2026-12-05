@@ -87,7 +87,7 @@ _ANSWER_SYSTEM = """You are the research assistant of a herb-drug evidence datab
 7. If the question is not about health, medicines, herbs or medical research, say politely that this tool only answers those, with no citations.
 8. Be concise: a 1-2 sentence direct answer first, then up to 6 short bullet points ("- "), then the doctor sentence. Plain text with optional **bold**; no headings, no tables."""
 
-_PMID_RE = re.compile(r"\[\s*PMID\s*:?\s*(\d{4,9})((?:\s*[,;]\s*(?:PMID\s*:?\s*)?\d{4,9})*)\s*\]", re.IGNORECASE)
+_PMID_RE = re.compile(r"\[\s*PMID\s*:?\s*(\d{1,9})((?:\s*[,;]\s*(?:PMID\s*:?\s*)?\d{1,9})*)\s*\]", re.IGNORECASE)
 
 _cache = {}
 
@@ -256,12 +256,15 @@ def _prompt(question, plan, sources, verified, recognised):
                 f"\nConditions {medicine['name']} has been studied for in human clinical papers "
                 f"(MeSH indexing, paper counts; only cite a PMID from the sources below): {top}"
             )
-    lines.append("\nSources (cite only these, as [PMID:number]):")
-    for i, src in enumerate(sources, 1):
+    lines.append(
+        "\nSources. Cite them only by their PubMed ID, exactly as written after 'PMID:' "
+        "(for example [PMID:" + (sources[0]["pmid"] if sources else "12345678") + "]):"
+    )
+    for src in sources:
         types = ", ".join(t for t in src.get("publication_types", []) if t != "Journal Article")
         abstract = (src.get("abstract") or src.get("conclusion") or "(no abstract)")[:MAX_ABSTRACT_CHARS]
         lines.append(
-            f"\n[{i}] PMID:{src['pmid']} | {src['title']} | {src.get('journal_abbrev') or src.get('journal')}, "
+            f"\n--- PMID:{src['pmid']} | {src['title']} | {src.get('journal_abbrev') or src.get('journal')}, "
             f"{src.get('year') or 'n.d.'} | {types or 'Journal Article'}\nAbstract: {abstract}"
         )
     return "\n".join(lines)
@@ -272,7 +275,7 @@ def _check_citations(text, allowed):
     cited, removed = [], []
 
     def fix(match):
-        numbers = [match.group(1)] + re.findall(r"\d{4,9}", match.group(2) or "")
+        numbers = [match.group(1)] + re.findall(r"\d{1,9}", match.group(2) or "")
         kept = []
         for number in numbers:
             if number in allowed:
@@ -370,9 +373,10 @@ def answer(conn, question, red_flags_path=None):
             "disclaimer": DISCLAIMER,
         }
 
+    prompt = _prompt(question, plan, sources, verified, recognised)
     try:
         text, model = gemini.generate(
-            _prompt(question, plan, sources, verified, recognised),
+            prompt,
             system=_ANSWER_SYSTEM, temperature=0.2, max_output_tokens=4096,
         )
     except gemini.GeminiUnavailable as exc:
@@ -380,6 +384,19 @@ def answer(conn, question, red_flags_path=None):
 
     allowed = {s["pmid"] for s in sources}
     cleaned, cited, removed = _check_citations(text, allowed)
+    if not cited and removed:
+        # The model cited something, but nothing it was given (often list
+        # positions instead of PMIDs). Ask once more, pointing at the mistake.
+        try:
+            retry, model = gemini.generate(
+                prompt + "\n\nIMPORTANT: your previous answer cited "
+                + ", ".join(removed[:5])
+                + ", which are not PMIDs of the sources above. Cite only the 7-8 digit PMIDs listed.",
+                system=_ANSWER_SYSTEM, temperature=0.1, max_output_tokens=4096,
+            )
+            cleaned, cited, removed = _check_citations(retry, allowed)
+        except gemini.GeminiUnavailable:
+            pass
     by_pmid = {s["pmid"]: s for s in sources}
     cited_sources = [by_pmid[p] for p in cited]
     other_sources = [s for s in sources if s["pmid"] not in set(cited)]
