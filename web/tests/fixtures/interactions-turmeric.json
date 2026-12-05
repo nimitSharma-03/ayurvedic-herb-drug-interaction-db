@@ -19,9 +19,9 @@
     "status_filter": null,
     "counts": {
       "interaction_found": 3,
-      "no_documented_interaction": 10
+      "no_documented_interaction": 15
     },
-    "count": 13,
+    "count": 18,
     "results": [
       {
         "id": "int-turmeric-amlodipine",
@@ -38,7 +38,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -67,7 +67,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Herb-drug interaction: pharmacokinetics and pharmacodynamics of anti-hypertensive drug amlodipine besylate in presence of Lepidium sativum and Curcuma longa. Effects of Lepidium sativum and Curcuma longa were investigated on pharmacokinetics and pharmacodynamics of antihypertensive drug (amlodipine).Hypertensive rats were treated with amlodipine, Lepidium sativum, Lepidium sativum + amlodipine, Curcuma longa and Curcuma longa + amlodipine, and their blood pressures were measured.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/34958609/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/34958609/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "34958609",
@@ -77,7 +78,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Herb-drug interaction: pharmacokinetics and pharmacodynamics of anti-hypertensive drug amlodipine besylate in presence of Lepidium sativum and Curcuma longa. Effects of Lepidium sativum and Curcuma longa were investigated on pharmacokinetics and pharmacodynamics of antihypertensive drug (amlodipine).Hypertensive rats were treated with amlodipine, Lepidium sativum, Lepidium sativum + amlodipine, Curcuma longa and Curcuma longa + amlodipine, and their blood pressures were measured.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/34958609/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/34958609/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -97,6 +99,7 @@
             "34958609"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
           "not_a_safety_claim": false,
           "note": null
         }
@@ -116,7 +119,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -145,7 +148,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "P-glycoprotein mediated efflux in Caco-2 cell monolayers: the influence of herbals on digoxin transport. Several herbal medicines are concomitantly used with conventional medicines with a resultant increase in the recognition of herb-drug interactions. The phytomedicines Vernonia amygdalina Delile (VA), family Asteraceae; Azadiractha indica A. Juss (NL), family Meliaceae; Morinda lucida Benth (MLB), family Rubiaceae; Cymbopogon citratus Stapf (LG), family Poaceae; Curcuma longa L. (CUR), family Zingiberaceae; Carica papaya L. (CP), family Caricaceae and Tapinanthus sessilifolius Blume (ML), family Loranthaceae are used in African traditional medicine for the treatment of malaria.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/23064285/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/23064285/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "23064285",
@@ -155,7 +159,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "P-glycoprotein mediated efflux in Caco-2 cell monolayers: the influence of herbals on digoxin transport. Several herbal medicines are concomitantly used with conventional medicines with a resultant increase in the recognition of herb-drug interactions. The phytomedicines Vernonia amygdalina Delile (VA), family Asteraceae; Azadiractha indica A. Juss (NL), family Meliaceae; Morinda lucida Benth (MLB), family Rubiaceae; Cymbopogon citratus Stapf (LG), family Poaceae; Curcuma longa L. (CUR), family Zingiberaceae; Carica papaya L. (CP), family Caricaceae and Tapinanthus sessilifolius Blume (ML), family Loranthaceae are used in African traditional medicine for the treatment of malaria.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/23064285/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/23064285/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -175,6 +180,7 @@
             "23064285"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
           "not_a_safety_claim": false,
           "note": null
         }
@@ -194,7 +200,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -223,7 +229,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Herb-drug interaction of Nisha Amalaki and Curcuminoids with metformin in normal and diabetic condition: A disease system approach. Nisha Amalaki (NA), formulation with Curcuma longa Linn (Turmeric, Haridra, Nisha in Sanskrit; Family: Zingiberaceae) and Phyllanthus emblica Linn (Indian gooseberry, Amlaki in Sanskrit; Family: Phyllanthaceae) which is described for various diseases including diabetes in ayurvedic texts and Nighantus.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "29518605",
@@ -233,7 +240,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Herb-drug interaction of Nisha Amalaki and Curcuminoids with metformin in normal and diabetic condition: A disease system approach. Nisha Amalaki (NA), formulation with Curcuma longa Linn (Turmeric, Haridra, Nisha in Sanskrit; Family: Zingiberaceae) and Phyllanthus emblica Linn (Indian gooseberry, Amlaki in Sanskrit; Family: Phyllanthaceae) which is described for various diseases including diabetes in ayurvedic texts and Nighantus.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -265,8 +273,62 @@
             "42191996"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
           "not_a_safety_claim": false,
           "note": null
+        }
+      },
+      {
+        "id": "int-turmeric-apixaban",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "no_documented_interaction",
+        "interaction_type": null,
+        "severity": "none_documented",
+        "severity_basis": null,
+        "description": "A PubMed search for Turmeric and Apixaban returned no abstracts. No documented interaction was found in the available sources.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "insufficient",
+        "evidence_basis": "pubmed_search_returned_no_abstracts",
+        "source": "data/raw/raw_abstracts.progress.json",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "herb-turmeric",
+          "name": "Turmeric",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Curcuma longa",
+          "drug_class": null
+        },
+        "medicine_b": {
+          "id": "drug-apixaban",
+          "name": "Apixaban",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Apixaban",
+          "scientific_name": null,
+          "drug_class": "Anticoagulants"
+        },
+        "interaction_found": false,
+        "evidence": [],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "ai_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
         }
       },
       {
@@ -284,7 +346,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -325,6 +387,7 @@
             "40983598"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -344,7 +407,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -381,6 +444,63 @@
             "28962478"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
+      },
+      {
+        "id": "int-turmeric-atorvastatin",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "no_documented_interaction",
+        "interaction_type": null,
+        "severity": "none_documented",
+        "severity_basis": null,
+        "description": "2 PubMed abstract(s) for Turmeric and Atorvastatin were screened and none contained interaction-trigger language. No documented interaction was found in the available sources.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "limited",
+        "evidence_basis": "abstracts_screened_no_interaction_language_found",
+        "source": "data/raw/raw_abstracts.json via hdi.extract",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "herb-turmeric",
+          "name": "Turmeric",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Curcuma longa",
+          "drug_class": null
+        },
+        "medicine_b": {
+          "id": "drug-atorvastatin",
+          "name": "Atorvastatin",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Atorvastatin",
+          "scientific_name": null,
+          "drug_class": "Cardiovascular"
+        },
+        "interaction_found": false,
+        "evidence": [],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 2,
+          "screened_pmids": [
+            "26349606",
+            "28050195"
+          ],
+          "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -400,7 +520,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -433,6 +553,60 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
+      },
+      {
+        "id": "int-turmeric-gliclazide",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "no_documented_interaction",
+        "interaction_type": null,
+        "severity": "none_documented",
+        "severity_basis": null,
+        "description": "A PubMed search for Turmeric and Gliclazide returned no abstracts. No documented interaction was found in the available sources.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "insufficient",
+        "evidence_basis": "pubmed_search_returned_no_abstracts",
+        "source": "data/raw/raw_abstracts.progress.json",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "herb-turmeric",
+          "name": "Turmeric",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Curcuma longa",
+          "drug_class": null
+        },
+        "medicine_b": {
+          "id": "drug-gliclazide",
+          "name": "Gliclazide",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Gliclazide",
+          "scientific_name": null,
+          "drug_class": "Antidiabetics"
+        },
+        "interaction_found": false,
+        "evidence": [],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -452,7 +626,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -487,6 +661,7 @@
             "34684026"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -506,7 +681,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -541,6 +716,7 @@
             "33378958"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -560,7 +736,7 @@
         "evidence_basis": "curator_reviewed_and_rejected_candidate_evidence",
         "source": "data/processed/curation_sheet.csv",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -589,7 +765,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Evaluation of polyherbal synergy against diabetes: in-vitro analysis. To evaluate the anti-diabetic properties of a polyherbal formulation consisting of Curcuma longa, Emblica officinalis, and Trigonella foenum-graecum through in-vitro assays, and investigate its synergistic effects on glucose metabolism, lipid metabolism, and insulin function.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/39980351/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/39980351/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "39980351",
@@ -599,7 +776,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Evaluation of polyherbal synergy against diabetes: in-vitro analysis. To evaluate the anti-diabetic properties of a polyherbal formulation consisting of Curcuma longa, Emblica officinalis, and Trigonella foenum-graecum through in-vitro assays, and investigate its synergistic effects on glucose metabolism, lipid metabolism, and insulin function. The polyherbal extract was prepared using methanol, water, and methanol-water as solvents.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/39980351/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/39980351/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "42523609",
@@ -609,7 +787,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Standardized curcumin formulations in type 2 diabetes mellitus: a precision adjunct strategy targeting bioavailability, glycemic control, and immunometabolic inflammation. Type 2 diabetes mellitus is increasingly conceptualized as an immunometabolic disorder in which hyperglycemia, insulin resistance, oxidative stress, and chronic low-grade inflammation interact synergistically to accelerate vascular and end-organ complications. Curcumin, the principal polyphenolic constituent of Curcuma longa, has attracted sustained scientific interest as an adjunct intervention given its putative effects on glycemic regulation, inflammatory signaling, and redox homeostasis.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/42523609/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/42523609/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -653,6 +832,7 @@
             "39478418"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -672,7 +852,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -708,6 +888,7 @@
             "41300526"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -727,7 +908,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -760,6 +941,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -779,7 +961,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -818,6 +1000,115 @@
             "39172009"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
+      },
+      {
+        "id": "int-turmeric-rivaroxaban",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "no_documented_interaction",
+        "interaction_type": null,
+        "severity": "none_documented",
+        "severity_basis": null,
+        "description": "A PubMed search for Turmeric and Rivaroxaban returned no abstracts. No documented interaction was found in the available sources.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "insufficient",
+        "evidence_basis": "pubmed_search_returned_no_abstracts",
+        "source": "data/raw/raw_abstracts.progress.json",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "herb-turmeric",
+          "name": "Turmeric",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Curcuma longa",
+          "drug_class": null
+        },
+        "medicine_b": {
+          "id": "drug-rivaroxaban",
+          "name": "Rivaroxaban",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Rivaroxaban",
+          "scientific_name": null,
+          "drug_class": "Anticoagulants"
+        },
+        "interaction_found": false,
+        "evidence": [],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "ai_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
+      },
+      {
+        "id": "int-turmeric-sitagliptin",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "no_documented_interaction",
+        "interaction_type": null,
+        "severity": "none_documented",
+        "severity_basis": null,
+        "description": "1 PubMed abstract(s) for Turmeric and Sitagliptin were screened and none contained interaction-trigger language. No documented interaction was found in the available sources.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "limited",
+        "evidence_basis": "abstracts_screened_no_interaction_language_found",
+        "source": "data/raw/raw_abstracts.json via hdi.extract",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "herb-turmeric",
+          "name": "Turmeric",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Curcuma longa",
+          "drug_class": null
+        },
+        "medicine_b": {
+          "id": "drug-sitagliptin",
+          "name": "Sitagliptin",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Sitagliptin",
+          "scientific_name": null,
+          "drug_class": "Antidiabetics"
+        },
+        "interaction_found": false,
+        "evidence": [],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "29857089"
+          ],
+          "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -837,7 +1128,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "herb-turmeric",
           "name": "Turmeric",
@@ -872,6 +1163,7 @@
             "33378958"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }

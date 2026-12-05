@@ -32,6 +32,7 @@ VERIFIED_PATH = db.ROOT / "data" / "processed" / "verified_interactions.json"
 METRICS_PATH = db.ROOT / "ml" / "reports" / "metrics.json"
 PRECISION_PATH = db.ROOT / "data" / "processed" / "precision_by_trigger_group.json"
 BENCHMARK_PATH = db.ROOT / "benchmark" / "results" / "results.json"
+AI_AGREEMENT_PATH = db.ROOT / "data" / "processed" / "ai_agreement.json"
 
 PRECISION_MISSING_NOTE = (
     "The precision report has not been generated in this checkout. Run "
@@ -50,6 +51,8 @@ BASIS_SCREENED = "abstracts_screened_no_interaction_language_found"
 BASIS_NO_ABSTRACTS = "pubmed_search_returned_no_abstracts"
 BASIS_REJECTED = "curator_reviewed_and_rejected_candidate_evidence"
 BASIS_UNCLEAR = "curator_reviewed_and_marked_unclear"
+BASIS_AI_REJECTED = "ai_reviewed_and_rejected_candidate_evidence_not_human_reviewed"
+BASIS_AI_UNCLEAR = "ai_reviewed_and_marked_unclear_not_human_reviewed"
 
 _cache = {}
 
@@ -99,7 +102,19 @@ def literature(conn):
         "WHERE evidence_basis IS NOT NULL GROUP BY evidence_basis",
     )
     verdicts = _counts(
-        conn, "SELECT verdict, COUNT(*) FROM interaction_evidence GROUP BY verdict"
+        conn,
+        "SELECT verdict, COUNT(*) FROM interaction_evidence "
+        "WHERE reviewed_by = 'human' GROUP BY verdict",
+    )
+    ai_verdicts = _counts(
+        conn,
+        "SELECT verdict, COUNT(*) FROM interaction_evidence "
+        "WHERE reviewed_by = 'ai' GROUP BY verdict",
+    )
+    ai_documented = _scalar(
+        conn,
+        "SELECT COUNT(*) FROM interactions WHERE status = ? AND evidence_basis LIKE 'ai_%'",
+        (db.STATUS_INTERACTION_FOUND,),
     )
     statuses = _counts(conn, "SELECT status, COUNT(*) FROM interactions GROUP BY status")
 
@@ -116,7 +131,15 @@ def literature(conn):
             "rejected": verdicts.get("rejected", 0),
             "unclear": verdicts.get("unclear", 0),
         },
+        # Verdicts a language model gave (hdi.ai_curate) on candidates no human
+        # reviewed. Counted apart from the human ones above, never merged.
+        "ai_verdicts": {
+            "confirmed": ai_verdicts.get("confirmed", 0),
+            "rejected": ai_verdicts.get("rejected", 0),
+            "unclear": ai_verdicts.get("unclear", 0),
+        },
         "documented_pairs": statuses.get(db.STATUS_INTERACTION_FOUND, 0),
+        "documented_pairs_ai_verified": ai_documented,
         "verified_interaction_records": None if verified is None else len(verified),
         "result_states": {
             db.STATUS_INTERACTION_FOUND: statuses.get(db.STATUS_INTERACTION_FOUND, 0),
@@ -132,6 +155,8 @@ def literature(conn):
             "search_returned_no_abstracts": basis.get(BASIS_NO_ABSTRACTS, 0),
             "curator_rejected_the_candidates": basis.get(BASIS_REJECTED, 0),
             "curator_marked_it_unclear": basis.get(BASIS_UNCLEAR, 0),
+            "ai_rejected_the_candidates": basis.get(BASIS_AI_REJECTED, 0),
+            "ai_marked_it_unclear": basis.get(BASIS_AI_UNCLEAR, 0),
         },
         "distinct_pmids_cited": _scalar(
             conn, "SELECT COUNT(DISTINCT pmid) FROM interaction_evidence"
@@ -270,6 +295,21 @@ def benchmark():
     }
 
 
+def ai_agreement():
+    """How often the AI reviewer agrees with the human curator (hdi.ai_curate agreement)."""
+    try:
+        report = json.loads(AI_AGREEMENT_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return None
+    keys = (
+        "model", "models_used", "rows", "agreements", "agreement", "cohen_kappa",
+        "confusion_matrix_human_by_ai", "confirmed_precision", "confirmed_recall", "method",
+    )
+    out = {k: report.get(k) for k in keys}
+    out["source"] = "data/processed/ai_agreement.json"
+    return out
+
+
 def stats(conn):
     """Everything above, in one response.
 
@@ -286,6 +326,7 @@ def stats(conn):
         "precision": precision_report,
         "precision_note": None if precision_report else PRECISION_MISSING_NOTE,
         "benchmark": benchmark(),
+        "ai_agreement": ai_agreement(),
         "classifier_note": None if metrics else CLASSIFIER_MISSING_NOTE,
         "database": {
             row["key"]: row["value"]

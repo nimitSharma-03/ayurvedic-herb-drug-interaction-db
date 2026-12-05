@@ -318,6 +318,7 @@ describe("the stats response", () => {
   it("has every block the pages read", () => {
     expect(keysOf(stats).sort()).toEqual(
       [
+        "ai_agreement",
         "benchmark",
         "classifier",
         "classifier_note",
@@ -336,9 +337,23 @@ describe("the stats response", () => {
     expect(
       Object.values(stats.literature.result_states).reduce((sum, value) => sum + value, 0),
     ).toBe(stats.literature.pairs_searched);
-    expect(
-      Object.values(stats.literature.verdicts).reduce((sum, value) => sum + value, 0),
-    ).toBe(stats.literature.evidence_rows);
+    // Human and AI verdicts are counted apart and together cover every row.
+    const sum = (counts: Record<string, number> | undefined) =>
+      Object.values(counts ?? {}).reduce((total, value) => total + value, 0);
+    expect(sum(stats.literature.verdicts) + sum(stats.literature.ai_verdicts)).toBe(
+      stats.literature.evidence_rows,
+    );
+  });
+
+  it("reports how often the AI reviewer agrees with the human curator", () => {
+    const agreement = stats.ai_agreement;
+    expect(agreement).toBeTruthy();
+    const matrix = agreement!.confusion_matrix_human_by_ai;
+    const diagonal = ["confirmed", "rejected", "unclear"].reduce(
+      (total, label) => total + (matrix[label]?.[label] ?? 0),
+      0,
+    );
+    expect(diagonal).toBe(agreement!.agreements);
   });
 
   it("reconciles the scope counts", () => {

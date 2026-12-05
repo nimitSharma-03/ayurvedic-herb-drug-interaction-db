@@ -198,7 +198,9 @@ function AnswerBlock({ answer }: { answer: QAAnswer }) {
         {answer.quotes.length ? (
           <div className="flex flex-col gap-2">
             <p className="text-sm font-medium text-[var(--color-ink-2)]">
-              In the curator-confirmed sentences:
+              {answer.verdict.ai_reviewed
+                ? "In the sentences the AI reviewer (Gemini) confirmed:"
+                : "In the curator-confirmed sentences:"}
             </p>
             {answer.quotes.map((quote) => (
               <blockquote

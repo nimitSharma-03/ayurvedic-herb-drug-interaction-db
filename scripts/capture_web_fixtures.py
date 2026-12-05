@@ -32,6 +32,7 @@ NEW = [
     ("qa-medicine-question", "POST", "/qa", {"question": "What interacts with warfarin?"}),
     ("qa-not-documented", "POST", "/qa", {"question": "Is it ok to take ashwagandha with aspirin?"}),
     ("qa-out-of-scope", "POST", "/qa", {"question": "What should I take for a headache?"}),
+    ("check-kalonji-clopidogrel", "GET", "/interactions/check?medicine_a=Kalonji&medicine_b=Clopidogrel", None),
 ]
 
 

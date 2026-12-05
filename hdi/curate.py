@@ -42,6 +42,11 @@ DRUG_CLASSES = {
     "Metoprolol": "CVS",
     "Amlodipine": "CVS",
     "Losartan": "CVS",
+    "Rivaroxaban": "AC",
+    "Apixaban": "AC",
+    "Sitagliptin": "AD",
+    "Gliclazide": "AD",
+    "Atorvastatin": "CVS",
 }
 
 FIELDNAMES = [

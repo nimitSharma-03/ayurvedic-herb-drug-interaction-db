@@ -1,4 +1,4 @@
 drug_class,example_drugs
-Anticoagulants,Warfarin;Heparin;Aspirin;Clopidogrel
-Antidiabetics,Metformin;Glimepiride;Insulin;Pioglitazone
-Cardiovascular,Digoxin;Atenolol;Metoprolol;Amlodipine;Losartan
+Anticoagulants,Warfarin;Heparin;Aspirin;Clopidogrel;Rivaroxaban;Apixaban
+Antidiabetics,Metformin;Glimepiride;Insulin;Pioglitazone;Sitagliptin;Gliclazide
+Cardiovascular,Digoxin;Atenolol;Metoprolol;Amlodipine;Losartan;Atorvastatin

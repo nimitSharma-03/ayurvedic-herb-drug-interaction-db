@@ -78,7 +78,7 @@ pickle, no model runtime and nothing to download at startup.
 
 ### `medicines`
 
-53 rows: 40 Ayurvedic herbs and 13 conventional drugs, exactly the frozen scope
+63 rows: 45 Ayurvedic herbs and 18 conventional drugs, exactly the frozen scope
 of `data/reference/herbs.csv` and `data/reference/drug_classes.csv` (`docs/PROJECT_SCOPE.md`
 freezes that scope; the backend does not extend it).
 
@@ -197,7 +197,7 @@ that path.
 ### `conditions`, `condition_synonyms`
 
 The 6 supported conditions and their 102 lay and Hinglish wordings, from
-`data/reference/conditions.csv`. Derived from what the 13 drugs and 3 classes are
+`data/reference/conditions.csv`. Derived from what the 18 drugs and 3 classes are
 recorded for; anything outside this table is out of scope. `GET /conditions`
 returns the list.
 

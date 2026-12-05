@@ -27,8 +27,8 @@ class LiteratureFileTests(unittest.TestCase):
     def test_every_medicine_has_a_research_entry(self):
         herbs = sum(1 for k in self.doc["medicines"] if k.startswith("herb-"))
         drugs = sum(1 for k in self.doc["medicines"] if k.startswith("drug-"))
-        self.assertEqual(herbs, 40)
-        self.assertEqual(drugs, 13)
+        self.assertEqual(herbs, 45)
+        self.assertEqual(drugs, 18)
 
     def test_every_referenced_pmid_is_a_stored_pubmed_record(self):
         papers = self.doc["papers"]
@@ -169,7 +169,7 @@ class AIAnswerTests(unittest.TestCase):
         self.assertNotIn("12345678", body["answer"])
         # The database's verified garlic-warfarin record was handed to the model.
         self.assertTrue(body["verified_records"])
-        self.assertIn("Curator-verified records", prompts[1])
+        self.assertIn("Verified records from this database", prompts[1])
         for source in body["sources"] + body["other_sources"]:
             self.assertRegex(source["pubmed_url"], r"^https://pubmed\.ncbi\.nlm\.nih\.gov/\d+/$")
             self.assertNotIn("abstract", source)

@@ -22,7 +22,7 @@ fails the build if any row claims otherwise.
 ### `fetched_source` (19 rows, all in `drug_indications.csv`)
 
 `scripts/fetch_drug_labels.py` queried the openFDA label API
-(`https://api.fda.gov/drug/label.json`) for all 13 drugs and stored the sections
+(`https://api.fda.gov/drug/label.json`) for every drug and stored the sections
 it read in `data/raw/openfda_labels.json`. Each row's `source_note` names the SPL
 `set_id` and effective date it was written from, so any claim can be traced back
 to a specific label version.
@@ -220,3 +220,21 @@ In rough order of risk:
    plainly that the figure overstates real-world performance.
 8. **The insulin label substitution** and the **insulin analogue brand mapping**
    described above.
+
+## Later additions (5 herbs, 5 drugs)
+
+- **Herbs**: Kapikacchu (*Mucuna pruriens*), Daruharidra (*Berberis aristata*),
+  Mandukaparni (*Centella asiatica*), Gokshura (*Tribulus terrestris*), Kalonji
+  (*Nigella sativa*). Botanical names follow the accepted names in Kew's Plants
+  of the World Online; synonyms are common Hindi/English names.
+- **Drugs**: Rivaroxaban and Apixaban (Anticoagulants), Sitagliptin and
+  Gliclazide (Antidiabetics), Atorvastatin (Cardiovascular).
+- `drug_indications.csv` rows for Rivaroxaban, Apixaban, Sitagliptin and
+  Atorvastatin are `fetched_source`, reduced by hand from the openFDA labels
+  named in each row. Gliclazide is not sold in the United States, so openFDA has
+  no label for it; its row is `general_knowledge`.
+- Interaction evidence for the new pairs was harvested from PubMed by the same
+  pipeline (`collect_abstracts.py --resume`, `hdi.extract`) and judged by an AI
+  model, not a human: see "AI review of later additions" in
+  docs/CURATION_GUIDE.md.
+

@@ -1,5 +1,6 @@
 import {
   BookOpenCheck,
+  Bot,
   CircleHelp,
   ScanSearch,
   SearchX,
@@ -54,16 +55,20 @@ export function VerdictCard({
   compact?: boolean;
 }) {
   const Icon = ICON[verdict.verdict];
-  const ConfidenceIcon = verdict.human_reviewed ? UserCheck : ScanSearch;
-  const sourcesHeading =
-    verdict.citations_role === "curator_confirmed"
-      ? "Sources a curator confirmed"
-      : "Sources a curator reviewed";
+  const byAI = verdict.ai_reviewed === true;
+  const ConfidenceIcon = byAI ? Bot : verdict.human_reviewed ? UserCheck : ScanSearch;
+  const sourcesHeading = {
+    curator_confirmed: "Sources a curator confirmed",
+    curator_reviewed: "Sources a curator reviewed",
+    ai_confirmed: "Sources the AI reviewer (Gemini) confirmed",
+    ai_reviewed: "Sources the AI reviewer (Gemini) judged",
+  }[verdict.citations_role];
 
   return (
     <section
       data-testid="verdict-card"
       data-verdict={verdict.verdict}
+      data-reviewer={byAI ? "ai" : verdict.human_reviewed ? "human" : "none"}
       aria-label={`Verdict: ${verdict.label}`}
       className={cn(
         "card-surface border-l-4",
@@ -105,6 +110,15 @@ export function VerdictCard({
         </Badge>
       </div>
 
+      {byAI ? (
+        <p className="mt-3 text-sm text-[var(--color-ink-2)]" data-testid="ai-review-note">
+          This pair was added after the human review. Its evidence sentences were judged by
+          an AI model (Google Gemini) under the same curation rules, and no human has
+          checked them yet. See How it works for how often the AI agrees with the human
+          curator.
+        </p>
+      ) : null}
+
       {verdict.note ? (
         <p className="mt-3 text-sm font-medium" data-testid="verdict-note">
           {verdict.note}
@@ -126,7 +140,7 @@ export function VerdictCard({
             </ul>
           ) : (
             <p className="mt-1 text-sm text-[var(--color-ink-2)]">
-              No abstract for this pair has a curator verdict.
+              No abstract for this pair has a reviewed verdict.
             </p>
           )}
         </div>

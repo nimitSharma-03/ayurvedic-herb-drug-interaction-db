@@ -53,6 +53,7 @@
       "screened_count": 0,
       "screened_pmids": [],
       "human_reviewed": false,
+      "ai_reviewed": false,
       "not_a_safety_claim": true,
       "note": "There is no adequate basis to answer either way. This is not a safety claim."
     }

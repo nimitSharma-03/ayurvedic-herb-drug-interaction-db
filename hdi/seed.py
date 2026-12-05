@@ -9,8 +9,8 @@ data/raw/raw_abstracts.json or data/processed/candidates.json (docs/PROJECT_SCOP
 
 Sources, in order of authority:
 
-  data/reference/herbs.csv            40 Ayurvedic herbs (frozen scope)
-  data/reference/drug_classes.csv     13 conventional drugs in 3 classes (frozen scope)
+  data/reference/herbs.csv            45 Ayurvedic herbs (frozen scope)
+  data/reference/drug_classes.csv     18 conventional drugs in 3 classes (frozen scope)
   data/reference/medicine_aliases.csv extra alias rows, including brand names
   data/reference/class_aliases.csv     lay and Hinglish names for a drug class
   data/processed/verified_interactions.json  curator-confirmed interactions
@@ -52,6 +52,9 @@ DRUG_INDICATIONS_CSV = ROOT / "data" / "reference" / "drug_indications.csv"
 COMBINATION_RULES_CSV = ROOT / "data" / "reference" / "combination_rules.csv"
 VERIFIED_JSON = ROOT / "data" / "processed" / "verified_interactions.json"
 CURATION_SHEET_CSV = ROOT / "data" / "processed" / "curation_sheet.csv"
+# Verdicts a language model gave on candidates no human reviewed (hdi.ai_curate).
+# Kept in their own file and labelled AI-verified everywhere downstream.
+AI_CURATION_CSV = ROOT / "data" / "processed" / "ai_curation.csv"
 RAW_ABSTRACTS_JSON = ROOT / "data" / "raw" / "raw_abstracts.json"
 PROGRESS_JSON = ROOT / "data" / "raw" / "raw_abstracts.progress.json"
 
@@ -76,6 +79,13 @@ BASIS_CURATOR_REJECTED = "curator_reviewed_and_rejected_candidate_evidence"
 BASIS_CURATOR_UNCLEAR = "curator_reviewed_and_marked_unclear"
 BASIS_SCREENED_NO_TRIGGER = "abstracts_screened_no_interaction_language_found"
 BASIS_NO_LITERATURE = "pubmed_search_returned_no_abstracts"
+BASIS_AI_CONFIRMED = "ai_confirmed_from_pubmed_abstracts_not_human_reviewed"
+BASIS_AI_REJECTED = "ai_reviewed_and_rejected_candidate_evidence_not_human_reviewed"
+BASIS_AI_UNCLEAR = "ai_reviewed_and_marked_unclear_not_human_reviewed"
+AI_NOTE = (
+    "AI-verified: a language model (Google Gemini) judged these sentences under the "
+    "project's curation rules; no human has reviewed them."
+)
 
 
 def file_date(path):
@@ -84,7 +94,7 @@ def file_date(path):
 
 
 def load_herb_medicines():
-    """40 Ayurvedic herbs, with botanical name and every listed synonym as aliases.
+    """The Ayurvedic herbs, with botanical name and every listed synonym as aliases.
 
     Unlike scripts.collect_abstracts.load_herbs, no minimum-length filter is
     applied: that filter exists to keep short synonyms out of PubMed *queries*,
@@ -125,7 +135,7 @@ def load_herb_medicines():
 
 
 def load_drug_medicines():
-    """13 conventional drugs across 3 classes, from the frozen reference table.
+    """The conventional drugs across 3 classes, from the frozen reference table.
 
     Each entry is an international non-proprietary (generic) name, so
     generic_name and active_ingredients restate the name itself. That is a
@@ -276,6 +286,30 @@ def load_curated_pairs():
     return by_pair
 
 
+def load_ai_curated_pairs():
+    """AI verdicts per herb-drug pair (hdi.ai_curate), keyed (herb_name, drug_name)."""
+    if not AI_CURATION_CSV.exists():
+        return {}
+    by_pair = defaultdict(list)
+    with open(AI_CURATION_CSV, newline="", encoding="utf-8") as f:
+        for row in csv.DictReader(f):
+            by_pair[(row["herb"], row["drug"])].append(row)
+    return by_pair
+
+
+def _ai_confirmed_records(rows):
+    """AI-confirmed sheet rows, in the shape verified_interactions.json uses."""
+    return [
+        {
+            "source_pmid": r["source_pmid"],
+            "trigger_group": r.get("trigger_group"),
+            "negated": (r.get("negated") or "").strip().lower() == "true",
+        }
+        for r in rows
+        if (r.get("verdict") or "").strip() == "confirmed"
+    ]
+
+
 def load_verified_rows():
     """Curator-confirmed interaction rows, keyed (herb_name, drug_name)."""
     if not VERIFIED_JSON.exists():
@@ -322,11 +356,15 @@ def _severity_and_type(rows):
     return severity, interaction_type, not non_negated
 
 
-def build_interaction_rows(medicines_by_name, curated, verified, searched, abstract_counts):
+def build_interaction_rows(medicines_by_name, curated, verified, searched, abstract_counts,
+                           ai_curated=None):
     """One interaction row per in-corpus herb-drug pair, with its evidence.
 
     Status precedence, strongest signal first: a curator confirming any row
-    outranks one marking a row unclear, which outranks rejections. Pairs never
+    outranks one marking a row unclear, which outranks rejections. Human
+    verdicts outrank AI verdicts (data/processed/ai_curation.csv) at every
+    level, and a record resting on AI verdicts says so in its description and
+    evidence_basis. Pairs never
     searched get no row at all -- the service reports those as
     insufficient_evidence, which is different from a searched pair that turned
     up nothing.
@@ -334,6 +372,8 @@ def build_interaction_rows(medicines_by_name, curated, verified, searched, abstr
     verified_date = file_date(VERIFIED_JSON) if VERIFIED_JSON.exists() else None
     sheet_date = file_date(CURATION_SHEET_CSV) if CURATION_SHEET_CSV.exists() else None
     corpus_date = file_date(PROGRESS_JSON) if PROGRESS_JSON.exists() else None
+    ai_date = file_date(AI_CURATION_CSV) if AI_CURATION_CSV.exists() else None
+    ai_curated = ai_curated or {}
 
     interactions, evidence, mismatches = [], [], []
     for herb_name, drug_name in sorted(searched):
@@ -351,6 +391,11 @@ def build_interaction_rows(medicines_by_name, curated, verified, searched, abstr
         sheet_rows = curated.get((herb_name, drug_name), [])
         verdicts = {(r.get("verdict") or "").strip() for r in sheet_rows}
         confirmed = verified.get((herb_name, drug_name), [])
+        ai_rows = ai_curated.get((herb_name, drug_name), [])
+        ai_verdicts = {(r.get("verdict") or "").strip() for r in ai_rows}
+        ai_confirmed = _ai_confirmed_records(ai_rows)
+        # AI verdicts decide a pair only when no human reviewed any of its rows.
+        ai_decides = not (verdicts - {""}) and not confirmed
         n_abstracts = abstract_counts.get((herb_name, drug_name), 0)
 
         record = {
@@ -398,6 +443,34 @@ def build_interaction_rows(medicines_by_name, curated, verified, searched, abstr
                     "last_verified": verified_date,
                 }
             )
+        elif ai_decides and ai_confirmed:
+            pmids = sorted({r["source_pmid"] for r in ai_confirmed})
+            severity, interaction_type, negated_only = _severity_and_type(ai_confirmed)
+            basis = db.SEVERITY_BASIS_DERIVED
+            if negated_only:
+                basis += "; all supporting sentences were negation-flagged"
+            record.update(
+                {
+                    "status": db.STATUS_INTERACTION_FOUND,
+                    "interaction_type": interaction_type,
+                    "severity": severity,
+                    "severity_basis": basis,
+                    "description": (
+                        f"PubMed evidence records {interaction_type} interaction language for "
+                        f"{label} in {len(pmids)} abstract(s) (PMID {', '.join(pmids)}). "
+                        f"{AI_NOTE}"
+                    ),
+                    # An AI verdict never earns more than 'limited'.
+                    "evidence_level": "limited",
+                    "evidence_basis": (
+                        f"{BASIS_AI_CONFIRMED}: {len(ai_confirmed)} AI-confirmed sentence(s) "
+                        f"across {len(pmids)} distinct PMID(s); capped at 'limited' because no "
+                        f"human reviewed them"
+                    ),
+                    "source": "data/processed/ai_curation.csv (hdi.ai_curate, Google Gemini)",
+                    "last_verified": ai_date,
+                }
+            )
         elif "unclear" in verdicts:
             unclear = [r for r in sheet_rows if (r.get("verdict") or "").strip() == "unclear"]
             record.update(
@@ -415,6 +488,23 @@ def build_interaction_rows(medicines_by_name, curated, verified, searched, abstr
                     "last_verified": sheet_date,
                 }
             )
+        elif ai_decides and "unclear" in ai_verdicts:
+            unclear = [r for r in ai_rows if (r.get("verdict") or "").strip() == "unclear"]
+            record.update(
+                {
+                    "status": db.STATUS_INSUFFICIENT_EVIDENCE,
+                    "severity": db.SEVERITY_INSUFFICIENT,
+                    "description": (
+                        f"{len(unclear)} candidate sentence(s) for {label} were judged unclear. "
+                        f"The available evidence is not sufficient to determine whether an "
+                        f"interaction exists. {AI_NOTE}"
+                    ),
+                    "evidence_level": "insufficient",
+                    "evidence_basis": BASIS_AI_UNCLEAR,
+                    "source": "data/processed/ai_curation.csv (hdi.ai_curate, Google Gemini)",
+                    "last_verified": ai_date,
+                }
+            )
         elif "rejected" in verdicts:
             rejected = [r for r in sheet_rows if (r.get("verdict") or "").strip() == "rejected"]
             record.update(
@@ -430,6 +520,23 @@ def build_interaction_rows(medicines_by_name, curated, verified, searched, abstr
                     "evidence_basis": BASIS_CURATOR_REJECTED,
                     "source": "data/processed/curation_sheet.csv",
                     "last_verified": sheet_date,
+                }
+            )
+        elif ai_decides and "rejected" in ai_verdicts:
+            rejected = [r for r in ai_rows if (r.get("verdict") or "").strip() == "rejected"]
+            record.update(
+                {
+                    "status": db.STATUS_NO_DOCUMENTED_INTERACTION,
+                    "severity": db.SEVERITY_NONE_DOCUMENTED,
+                    "description": (
+                        f"{len(rejected)} candidate sentence(s) for {label} were extracted from "
+                        f"PubMed and each was judged not to describe an interaction. No "
+                        f"documented interaction was found in the available sources. {AI_NOTE}"
+                    ),
+                    "evidence_level": "limited",
+                    "evidence_basis": BASIS_AI_REJECTED,
+                    "source": "data/processed/ai_curation.csv (hdi.ai_curate, Google Gemini)",
+                    "last_verified": ai_date,
                 }
             )
         elif n_abstracts:
@@ -482,6 +589,24 @@ def build_interaction_rows(medicines_by_name, curated, verified, searched, abstr
                     verdict or None,
                     row.get("evidence_sentence"),
                     db.pubmed_url(row["source_pmid"]),
+                    "human" if verdict else None,
+                )
+            )
+        for index, row in enumerate(ai_rows, start=len(sheet_rows)):
+            verdict = (row.get("verdict") or "").strip()
+            evidence.append(
+                (
+                    iid,
+                    index,
+                    row["source_pmid"],
+                    row.get("trigger_matched") or "",
+                    row.get("trigger_group"),
+                    1 if (row.get("negated") or "").strip().lower() == "true" else 0,
+                    "ai_verified" if verdict == "confirmed" else "auto_extracted",
+                    verdict or None,
+                    row.get("evidence_sentence"),
+                    db.pubmed_url(row["source_pmid"]),
+                    "ai" if verdict else None,
                 )
             )
 
@@ -514,7 +639,7 @@ def insert_interactions(conn, interactions, evidence):
     conn.executemany(
         "INSERT INTO interaction_evidence (interaction_id, evidence_index, pmid, "
         "trigger_matched, trigger_group, negated, confidence, verdict, evidence_sentence, "
-        "source_url) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+        "source_url, reviewed_by) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
         evidence,
     )
 
@@ -891,7 +1016,7 @@ def build(db_path=db.DB_PATH, verbose=True):
         verified = load_verified_rows()
         searched, abstract_counts = load_corpus_pairs()
         interactions, evidence, mismatches = build_interaction_rows(
-            by_name, curated, verified, searched, abstract_counts
+            by_name, curated, verified, searched, abstract_counts, load_ai_curated_pairs()
         )
         insert_interactions(conn, interactions, evidence)
 

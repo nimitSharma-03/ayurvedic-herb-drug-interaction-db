@@ -245,6 +245,10 @@ CREATE INDEX idx_interactions_kind     ON interactions (pair_kind);
 -- or unclear row stays 'auto_extracted' however carefully it was reviewed:
 -- docs/PROJECT_SCOPE.md forbids marking auto-extracted rows as verified, and a rejection
 -- is not verification of an interaction.
+--
+-- 'ai_verified' marks a row a language model (Google Gemini, hdi.ai_curate)
+-- confirmed and no human reviewed. reviewed_by says who gave the verdict:
+-- 'human', 'ai', or NULL when nobody did.
 CREATE TABLE interaction_evidence (
     interaction_id    TEXT NOT NULL REFERENCES interactions (id) ON DELETE CASCADE,
     evidence_index    INTEGER NOT NULL,
@@ -253,10 +257,11 @@ CREATE TABLE interaction_evidence (
     trigger_group     TEXT,
     negated           INTEGER NOT NULL DEFAULT 0,
     confidence        TEXT NOT NULL
-        CHECK (confidence IN ('human_verified', 'auto_extracted')),
+        CHECK (confidence IN ('human_verified', 'ai_verified', 'auto_extracted')),
     verdict           TEXT,
     evidence_sentence TEXT,
     source_url        TEXT,
+    reviewed_by       TEXT CHECK (reviewed_by IS NULL OR reviewed_by IN ('human', 'ai')),
     PRIMARY KEY (interaction_id, evidence_index)
 );
 

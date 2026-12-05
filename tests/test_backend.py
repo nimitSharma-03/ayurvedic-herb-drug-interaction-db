@@ -63,11 +63,11 @@ class SeedTest(BackendTestCase):
                 "SELECT medicine_type, COUNT(*) AS n FROM medicines GROUP BY medicine_type"
             )
         }
-        self.assertEqual(counts, {"herb": 40, "drug": 13})
+        self.assertEqual(counts, {"herb": 45, "drug": 18})
 
     def test_every_interaction_pair_is_in_corpus(self):
         self.assertEqual(
-            self.conn.execute("SELECT COUNT(*) AS n FROM interactions").fetchone()["n"], 520
+            self.conn.execute("SELECT COUNT(*) AS n FROM interactions").fetchone()["n"], 810
         )
 
     def test_result_states_come_from_curator_verdicts(self):
@@ -77,16 +77,38 @@ class SeedTest(BackendTestCase):
                 "SELECT status, COUNT(*) AS n FROM interactions GROUP BY status"
             )
         }
-        self.assertEqual(states["interaction_found"], 10)
-        self.assertEqual(states["insufficient_evidence"], 3)
-        self.assertEqual(states["no_documented_interaction"], 507)
+        self.assertEqual(states["interaction_found"], 16)
+        self.assertEqual(states["insufficient_evidence"], 5)
+        self.assertEqual(states["no_documented_interaction"], 789)
+
+    def test_ai_verdicts_decide_only_pairs_no_human_reviewed(self):
+        """Human-curated pairs keep human verdicts; AI-decided ones are labelled as such."""
+        human_states = {
+            r["status"]: r["n"]
+            for r in self.conn.execute(
+                "SELECT status, COUNT(*) AS n FROM interactions "
+                "WHERE evidence_basis IS NULL OR evidence_basis NOT LIKE 'ai_%' GROUP BY status"
+            )
+        }
+        self.assertEqual(human_states["interaction_found"], 10)
+        for row in self.conn.execute(
+            "SELECT id, description FROM interactions WHERE evidence_basis LIKE 'ai_%'"
+        ):
+            self.assertIn("no human has reviewed", row["description"], row["id"])
+            humans = self.conn.execute(
+                "SELECT COUNT(*) AS n FROM interaction_evidence "
+                "WHERE interaction_id = ? AND reviewed_by = 'human'",
+                (row["id"],),
+            ).fetchone()["n"]
+            self.assertEqual(humans, 0, row["id"])
 
     def test_no_curated_evidence_row_is_dropped(self):
         """All 84 curated rows survive seeding, with their verdicts intact."""
         verdicts = {
             r["verdict"]: r["n"]
             for r in self.conn.execute(
-                "SELECT verdict, COUNT(*) AS n FROM interaction_evidence GROUP BY verdict"
+                "SELECT verdict, COUNT(*) AS n FROM interaction_evidence "
+                "WHERE reviewed_by = 'human' GROUP BY verdict"
             )
         }
         self.assertEqual(verdicts, {"confirmed": 28, "rejected": 52, "unclear": 4})
@@ -99,6 +121,18 @@ class SeedTest(BackendTestCase):
         ).fetchone()["n"]
         self.assertEqual(leaked, 0)
 
+    def test_ai_verdicts_are_never_marked_human_verified(self):
+        leaked = self.conn.execute(
+            "SELECT COUNT(*) AS n FROM interaction_evidence "
+            "WHERE reviewed_by = 'ai' AND confidence = 'human_verified'"
+        ).fetchone()["n"]
+        self.assertEqual(leaked, 0)
+        ai_confirmed = self.conn.execute(
+            "SELECT COUNT(*) AS n FROM interaction_evidence "
+            "WHERE reviewed_by = 'ai' AND verdict = 'confirmed' AND confidence = 'ai_verified'"
+        ).fetchone()["n"]
+        self.assertGreater(ai_confirmed, 0)
+
     def test_every_evidence_row_cites_a_pmid(self):
         """docs/PROJECT_SCOPE.md: every interaction record must cite a PMID."""
         missing = self.conn.execute(
@@ -107,14 +141,15 @@ class SeedTest(BackendTestCase):
         ).fetchone()["n"]
         self.assertEqual(missing, 0)
 
-    def test_documented_interactions_carry_human_verified_evidence(self):
+    def test_documented_interactions_carry_verified_evidence(self):
         for row in self.conn.execute(
-            "SELECT id FROM interactions WHERE status = 'interaction_found'"
+            "SELECT id, evidence_basis FROM interactions WHERE status = 'interaction_found'"
         ):
+            wanted = "ai_verified" if row["evidence_basis"].startswith("ai_") else "human_verified"
             n = self.conn.execute(
                 "SELECT COUNT(*) AS n FROM interaction_evidence "
-                "WHERE interaction_id = ? AND confidence = 'human_verified'",
-                (row["id"],),
+                "WHERE interaction_id = ? AND confidence = ?",
+                (row["id"], wanted),
             ).fetchone()["n"]
             self.assertGreater(n, 0, f"{row['id']} is documented but has no curated evidence")
 
@@ -501,7 +536,7 @@ class MedicineInteractionsListTest(BackendTestCase):
         )
         self.assertEqual(status, 200)
         names = {r["medicine_b"]["name"] for r in payload["results"]}
-        self.assertEqual(names, {"Garlic", "Pippali"})
+        self.assertEqual(names, {"Garlic", "Pippali", "Kalonji"})
         for result in payload["results"]:
             self.assertEqual(result["medicine_b"]["category"], "ayurvedic")
 
@@ -543,7 +578,7 @@ class MedicineInteractionsListTest(BackendTestCase):
     def test_documented_endpoint_covers_all_pair_kinds(self):
         status, payload = self.get("/interactions/documented")
         self.assertEqual(status, 200)
-        self.assertEqual(payload["count"], 10)
+        self.assertEqual(payload["count"], 16)
         for result in payload["results"]:
             self.assertEqual(result["status"], "interaction_found")
 
@@ -552,7 +587,7 @@ class MedicineInteractionsListTest(BackendTestCase):
             "/interactions/documented", pair_kind="ayurvedic_allopathic"
         )
         self.assertEqual(status, 200)
-        self.assertEqual(payload["count"], 10)
+        self.assertEqual(payload["count"], 16)
         status, payload = self.get(
             "/interactions/documented", pair_kind="allopathic_allopathic"
         )
@@ -689,10 +724,10 @@ class SecurityTest(BackendTestCase):
             self.assertEqual(status, 200, attempt)
         # Tables are intact and untouched.
         self.assertEqual(
-            self.conn.execute("SELECT COUNT(*) AS n FROM medicines").fetchone()["n"], 53
+            self.conn.execute("SELECT COUNT(*) AS n FROM medicines").fetchone()["n"], 63
         )
         self.assertEqual(
-            self.conn.execute("SELECT COUNT(*) AS n FROM interactions").fetchone()["n"], 520
+            self.conn.execute("SELECT COUNT(*) AS n FROM interactions").fetchone()["n"], 810
         )
 
     def test_sql_injection_in_interaction_check_is_inert(self):
@@ -940,7 +975,7 @@ class HttpServerTest(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertIn("application/json", content_type)
         self.assertEqual(payload["status"], "ok")
-        self.assertEqual(payload["database"]["medicines"], "53")
+        self.assertEqual(payload["database"]["medicines"], "63")
 
     def test_index_lists_endpoints(self):
         status, _, payload = self.request("GET", "/")

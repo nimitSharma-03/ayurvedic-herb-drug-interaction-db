@@ -100,6 +100,35 @@
     ],
     "allopathic_options": [
       {
+        "medicine_id": "drug-apixaban",
+        "name": "Apixaban",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "scientific_name": null,
+        "drug_class": "Anticoagulants",
+        "use_kind": "conventional_use",
+        "evidence_level": "clinical",
+        "pros": "A tablet that needs no injections or routine blood tests.",
+        "cons": "Bleeding risk; strong blockers of liver enzymes and transporters raise its level.",
+        "cautions": "Tell any dentist or surgeon before a procedure; never stop it without the treating doctor.",
+        "source_type": "fetched_source",
+        "source_note": "openFDA SPL label, set_id 095a08ac-cf0e-497e-a682-ddef38d6b29c effective 20210615 (data/raw/openfda_labels.json)",
+        "uses": "Treating clots in the veins and lungs, and preventing them after hip or knee replacement.",
+        "common_side_effects": [
+          "bleeding",
+          "bruising",
+          "nosebleeds"
+        ],
+        "tags": [
+          "anticoagulant_effect",
+          "cyp_substrate",
+          "pgp_substrate"
+        ],
+        "reviewed": false,
+        "condition_id": "venous_thromboembolism",
+        "condition_name": "Blood clot in a vein (DVT or pulmonary embolism)"
+      },
+      {
         "medicine_id": "drug-heparin",
         "name": "Heparin",
         "category": "allopathic",
@@ -121,6 +150,35 @@
         ],
         "tags": [
           "anticoagulant_effect"
+        ],
+        "reviewed": false,
+        "condition_id": "venous_thromboembolism",
+        "condition_name": "Blood clot in a vein (DVT or pulmonary embolism)"
+      },
+      {
+        "medicine_id": "drug-rivaroxaban",
+        "name": "Rivaroxaban",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "scientific_name": null,
+        "drug_class": "Anticoagulants",
+        "use_kind": "conventional_use",
+        "evidence_level": "clinical",
+        "pros": "A tablet that works within hours, without injections or routine blood tests.",
+        "cons": "Bleeding risk; strong blockers of liver enzymes and transporters raise its level.",
+        "cautions": "Tell any dentist or surgeon before a procedure; never stop it without the treating doctor.",
+        "source_type": "fetched_source",
+        "source_note": "openFDA SPL label, set_id 10db92f9-2300-4a80-836b-673e1ae91610 effective 20260910 (data/raw/openfda_labels.json)",
+        "uses": "Treating clots in the veins and lungs, and lowering the chance they come back.",
+        "common_side_effects": [
+          "bleeding",
+          "bruising",
+          "anaemia"
+        ],
+        "tags": [
+          "anticoagulant_effect",
+          "cyp_substrate",
+          "pgp_substrate"
         ],
         "reviewed": false,
         "condition_id": "venous_thromboembolism",
@@ -160,6 +218,7 @@
       {
         "level": "literature_verified",
         "label": "Literature-verified",
+        "reviewed_by": "human",
         "medicine_a": "Garlic",
         "medicine_b": "Warfarin",
         "reason": "Curated PubMed evidence records risk_increase interaction language for Garlic and Warfarin in 4 abstract(s) (PMID 10675182, 15916450, 19719333, 21919844), each confirmed by manual curator review.",
@@ -202,6 +261,27 @@
       {
         "level": "mechanism_based",
         "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Apixaban",
+        "medicine_b": "Warfarin",
+        "reason": "Both slow the clotting process, so the risk of serious bleeding rises.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": true,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-030",
+            "tags": [
+              "anticoagulant_effect",
+              "anticoagulant_effect"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
         "medicine_a": "Ginger",
         "medicine_b": "Warfarin",
         "reason": "One makes platelets less sticky while the other slows clotting, so bleeding risk adds up.",
@@ -224,6 +304,27 @@
         "level": "mechanism_based",
         "label": "Mechanism-based caution (not literature-verified)",
         "medicine_a": "Heparin",
+        "medicine_b": "Warfarin",
+        "reason": "Both slow the clotting process, so the risk of serious bleeding rises.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": true,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-030",
+            "tags": [
+              "anticoagulant_effect",
+              "anticoagulant_effect"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Rivaroxaban",
         "medicine_b": "Warfarin",
         "reason": "Both slow the clotting process, so the risk of serious bleeding rises.",
         "severity": null,
@@ -289,6 +390,7 @@
       {
         "level": "literature_verified",
         "label": "Literature-verified",
+        "reviewed_by": "human",
         "medicine_a": "Garlic",
         "medicine_b": "Warfarin",
         "reason": "Curated PubMed evidence records risk_increase interaction language for Garlic and Warfarin in 4 abstract(s) (PMID 10675182, 15916450, 19719333, 21919844), each confirmed by manual curator review.",
@@ -332,7 +434,86 @@
         "level": "mechanism_based",
         "label": "Mechanism-based caution (not literature-verified)",
         "medicine_a": "Garlic",
+        "medicine_b": "Apixaban",
+        "reason": "One makes platelets less sticky while the other slows clotting, so bleeding risk adds up. Speeding up the liver enzyme that clears the medicine can let its blood level fall.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-002",
+            "tags": [
+              "anticoagulant_effect",
+              "antiplatelet"
+            ],
+            "level": "high"
+          },
+          {
+            "rule_id": "rule-009",
+            "tags": [
+              "cyp_inducer",
+              "cyp_substrate"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Garlic",
         "medicine_b": "Heparin",
+        "reason": "One makes platelets less sticky while the other slows clotting, so bleeding risk adds up.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-002",
+            "tags": [
+              "anticoagulant_effect",
+              "antiplatelet"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Garlic",
+        "medicine_b": "Rivaroxaban",
+        "reason": "One makes platelets less sticky while the other slows clotting, so bleeding risk adds up. Speeding up the liver enzyme that clears the medicine can let its blood level fall.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-002",
+            "tags": [
+              "anticoagulant_effect",
+              "antiplatelet"
+            ],
+            "level": "high"
+          },
+          {
+            "rule_id": "rule-009",
+            "tags": [
+              "cyp_inducer",
+              "cyp_substrate"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Ginger",
+        "medicine_b": "Apixaban",
         "reason": "One makes platelets less sticky while the other slows clotting, so bleeding risk adds up.",
         "severity": null,
         "caution_level": "high",
@@ -354,6 +535,27 @@
         "label": "Mechanism-based caution (not literature-verified)",
         "medicine_a": "Ginger",
         "medicine_b": "Heparin",
+        "reason": "One makes platelets less sticky while the other slows clotting, so bleeding risk adds up.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-002",
+            "tags": [
+              "anticoagulant_effect",
+              "antiplatelet"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Ginger",
+        "medicine_b": "Rivaroxaban",
         "reason": "One makes platelets less sticky while the other slows clotting, so bleeding risk adds up.",
         "severity": null,
         "caution_level": "high",
@@ -395,6 +597,43 @@
         "level": "mechanism_based",
         "label": "Mechanism-based caution (not literature-verified)",
         "medicine_a": "Turmeric",
+        "medicine_b": "Apixaban",
+        "reason": "One makes platelets less sticky while the other slows clotting, so bleeding risk adds up. Slowing the liver enzyme that clears the medicine can let its blood level climb. Altering the transporter that carries the medicine changes how much reaches the blood.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-002",
+            "tags": [
+              "anticoagulant_effect",
+              "antiplatelet"
+            ],
+            "level": "high"
+          },
+          {
+            "rule_id": "rule-008",
+            "tags": [
+              "cyp_inhibitor",
+              "cyp_substrate"
+            ],
+            "level": "high"
+          },
+          {
+            "rule_id": "rule-010",
+            "tags": [
+              "pgp_modulator",
+              "pgp_substrate"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Turmeric",
         "medicine_b": "Heparin",
         "reason": "One makes platelets less sticky while the other slows clotting, so bleeding risk adds up.",
         "severity": null,
@@ -407,6 +646,43 @@
             "tags": [
               "anticoagulant_effect",
               "antiplatelet"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Turmeric",
+        "medicine_b": "Rivaroxaban",
+        "reason": "One makes platelets less sticky while the other slows clotting, so bleeding risk adds up. Slowing the liver enzyme that clears the medicine can let its blood level climb. Altering the transporter that carries the medicine changes how much reaches the blood.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-002",
+            "tags": [
+              "anticoagulant_effect",
+              "antiplatelet"
+            ],
+            "level": "high"
+          },
+          {
+            "rule_id": "rule-008",
+            "tags": [
+              "cyp_inhibitor",
+              "cyp_substrate"
+            ],
+            "level": "high"
+          },
+          {
+            "rule_id": "rule-010",
+            "tags": [
+              "pgp_modulator",
+              "pgp_substrate"
             ],
             "level": "high"
           }
@@ -459,8 +735,8 @@
       }
     ],
     "combination_summary": {
-      "pairs_checked": 10,
-      "warnings_listed": 10,
+      "pairs_checked": 18,
+      "warnings_listed": 18,
       "pairs_with_no_finding_not_listed": 0,
       "note": "Checked: every suggested herb against every suggested drug, and every suggestion against each medicine you said you already take. Suggestion pairs with no documented interaction and no mechanism rule are counted here rather than listed. Absence of a listing is not a safety claim."
     },

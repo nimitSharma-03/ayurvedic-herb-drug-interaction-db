@@ -29,12 +29,16 @@ def tearDownModule():
     shutil.rmtree(_TMPDIR, ignore_errors=True)
 
 
-def _pair_with(conn, status, evidence_verdict=None):
-    """Names of one stored pair with this status (and evidence verdict, if given)."""
+def _pair_with(conn, status, evidence_verdict=None, ai=False):
+    """Names of one stored pair with this status (and evidence verdict, if given).
+
+    Human-decided pairs by default; ai=True picks one decided by AI verdicts.
+    """
     sql = (
         "SELECT a.name AS a, b.name AS b FROM interactions i "
         "JOIN medicines a ON a.id = i.medicine_a_id "
-        "JOIN medicines b ON b.id = i.medicine_b_id WHERE i.status = ?"
+        "JOIN medicines b ON b.id = i.medicine_b_id WHERE i.status = ? AND "
+        + ("i.evidence_basis LIKE 'ai_%'" if ai else "(i.evidence_basis IS NULL OR i.evidence_basis NOT LIKE 'ai_%')")
     )
     params = [status]
     if evidence_verdict:
@@ -73,6 +77,23 @@ class VerdictBlockTests(unittest.TestCase):
         confirmed = {row["pmid"] for row in payload["evidence"] if row["verdict"] == "confirmed"}
         self.assertEqual(set(block["citations"]), confirmed)
         self.assertFalse(block["not_a_safety_claim"])
+
+    def test_ai_confirmed_pair_is_labelled_ai_not_human(self):
+        a, b = _pair_with(self.conn, db.STATUS_INTERACTION_FOUND, ai=True)
+        payload = self.check(a, b)
+        block = payload["verdict"]
+        self.assertEqual(block["verdict"], verdict.VERDICT_CONFIRMED)
+        self.assertEqual(block["confidence"], "ai_verified")
+        self.assertIn("not reviewed by a human", block["confidence_label"])
+        self.assertFalse(block["human_reviewed"])
+        self.assertTrue(block["ai_reviewed"])
+        self.assertEqual(block["citations_role"], "ai_confirmed")
+        confirmed = {
+            row["pmid"] for row in payload["evidence"]
+            if row["verdict"] == "confirmed" and row["reviewed_by"] == "ai"
+        }
+        self.assertEqual(set(block["citations"]), confirmed)
+        self.assertTrue(all(row["confidence"] != "human_verified" for row in payload["evidence"]))
 
     def test_no_documented_is_never_worded_as_safe(self):
         a, b = _pair_with(self.conn, db.STATUS_NO_DOCUMENTED_INTERACTION)

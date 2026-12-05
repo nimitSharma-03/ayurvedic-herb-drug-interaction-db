@@ -83,6 +83,7 @@
             "25233607"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
           "not_a_safety_claim": false,
           "note": null
         },

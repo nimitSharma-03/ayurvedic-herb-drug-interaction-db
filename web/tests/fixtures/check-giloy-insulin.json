@@ -20,7 +20,7 @@
     "evidence_basis": "curator_reviewed_and_marked_unclear",
     "source": "data/processed/curation_sheet.csv",
     "source_url": null,
-    "last_verified": "2026-11-30",
+    "last_verified": "2026-12-05",
     "medicine_a": {
       "id": "herb-giloy",
       "name": "Giloy",
@@ -49,7 +49,8 @@
         "confidence": "auto_extracted",
         "verdict": "unclear",
         "evidence_sentence": "Hyperandrogenism, insulin resistance, and estrogen dominance are the prime defining traits of women with polycystic ovarian syndrome which disrupts hormonal, adrenal, or ovarian functions resulting in impaired folliculogenesis and excess androgen production. The purpose of this study is to identify an appropriate bioactive antagonistic ligand from isoquinoline alkaloids [palmatine (PAL), jatrorrhizine (JAT), magnoflorine (MAG) and berberine (BBR)] from stems of Tinospora cordifolia. Phytocomponents inhibit/prevent androgenic, estrogenic, and steroidogenic receptors, insulin binding, and resultant hyperandrogenism.",
-        "source_url": "https://pubmed.ncbi.nlm.nih.gov/37315995/"
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/37315995/",
+        "reviewed_by": "human"
       }
     ],
     "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -92,6 +93,7 @@
         "36677541"
       ],
       "human_reviewed": true,
+      "ai_reviewed": false,
       "not_a_safety_claim": true,
       "note": "There is no adequate basis to answer either way. This is not a safety claim."
     }

@@ -237,7 +237,11 @@ def _prompt(question, plan, sources, verified, recognised):
     if plan.get("english_question") and plan["english_question"] != question:
         lines.append(f"English translation: {plan['english_question']}")
     if verified:
-        lines.append("\nCurator-verified records from this database:")
+        lines.append(
+            "\nVerified records from this database (each says whether a human curator or "
+            "the AI reviewer verified it; when it says AI-verified, tell the user no human "
+            "has reviewed that record):"
+        )
         for rec in verified:
             cites = ", ".join(f"PMID:{p}" for p in rec["pmids"]) or "no PMIDs"
             lines.append(

@@ -37,10 +37,10 @@
           "scientific_name": null,
           "drug_class": "Anticoagulants"
         },
-        "statement": "Warfarin has 2 curator-confirmed documented interaction(s) in this database: Garlic, Pippali. 38 other searched pair(s) have no documented interaction and 0 are uncertain; neither is a safety claim. Check a specific pair to see its sources.",
+        "statement": "Warfarin has 3 documented interaction(s) in this database (2 curator-confirmed, 1 AI-verified): Garlic, Pippali, Kalonji (AI-verified, not human-reviewed). 42 other searched pair(s) have no documented interaction and 0 are uncertain; neither is a safety claim. Check a specific pair to see its sources.",
         "counts": {
-          "interaction_found": 2,
-          "no_documented_interaction": 38,
+          "interaction_found": 3,
+          "no_documented_interaction": 42,
           "insufficient_evidence": 0
         },
         "documented": [
@@ -81,6 +81,7 @@
                 "25233607"
               ],
               "human_reviewed": true,
+              "ai_reviewed": false,
               "not_a_safety_claim": false,
               "note": null
             },
@@ -131,6 +132,7 @@
                 "42066825"
               ],
               "human_reviewed": true,
+              "ai_reviewed": false,
               "not_a_safety_claim": false,
               "note": null
             },
@@ -142,6 +144,44 @@
               {
                 "pmid": "42066825",
                 "url": "https://pubmed.ncbi.nlm.nih.gov/42066825/"
+              }
+            ]
+          },
+          {
+            "record_id": "int-kalonji-warfarin",
+            "other": {
+              "id": "herb-kalonji",
+              "name": "Kalonji",
+              "category": "ayurvedic",
+              "medicine_type": "herb",
+              "generic_name": null,
+              "scientific_name": "Nigella sativa",
+              "drug_class": null
+            },
+            "verdict": {
+              "verdict": "confirmed",
+              "label": "Confirmed interaction",
+              "confidence": "ai_verified",
+              "confidence_label": "AI-verified (Gemini), not reviewed by a human",
+              "evidence_level": "limited",
+              "citations": [
+                "35921950"
+              ],
+              "citations_role": "ai_confirmed",
+              "screened_count": 2,
+              "screened_pmids": [
+                "20171066",
+                "35921950"
+              ],
+              "human_reviewed": false,
+              "ai_reviewed": true,
+              "not_a_safety_claim": false,
+              "note": null
+            },
+            "citations": [
+              {
+                "pmid": "35921950",
+                "url": "https://pubmed.ncbi.nlm.nih.gov/35921950/"
               }
             ]
           }
@@ -162,6 +202,10 @@
           {
             "pmid": "21919844",
             "url": "https://pubmed.ncbi.nlm.nih.gov/21919844/"
+          },
+          {
+            "pmid": "35921950",
+            "url": "https://pubmed.ncbi.nlm.nih.gov/35921950/"
           },
           {
             "pmid": "38807873",

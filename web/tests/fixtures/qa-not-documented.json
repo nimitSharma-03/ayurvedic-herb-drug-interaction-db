@@ -71,6 +71,7 @@
             "31439071"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         },

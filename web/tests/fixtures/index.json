@@ -24,6 +24,11 @@
     "path": "/interactions/check?medicine_a=Haldi&medicine_b=Turmeric",
     "status": 400
   },
+  "check-kalonji-clopidogrel": {
+    "method": "GET",
+    "path": "/interactions/check?medicine_a=Kalonji&medicine_b=Clopidogrel",
+    "status": 200
+  },
   "check-licorice-warfarin": {
     "method": "GET",
     "path": "/interactions/check?medicine_a=Licorice&medicine_b=Warfarin",

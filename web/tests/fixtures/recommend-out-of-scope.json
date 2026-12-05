@@ -11,7 +11,7 @@
     "status": "out_of_scope",
     "disclaimer": "This is information, not medical advice. It is generated from a research database that has not been reviewed by a clinician, and it is not a prescription or a diagnosis. Talk to a doctor or pharmacist before taking anything here, and do not start or stop a prescribed medicine on the basis of this response.",
     "detected_conditions": [],
-    "note": "This database only covers the conditions its 40 Ayurvedic herbs and 13 conventional drugs are recorded for. What you described is outside that, so no options are listed rather than a guess being offered.",
+    "note": "This database only covers the conditions its 45 Ayurvedic herbs and 18 conventional drugs are recorded for. What you described is outside that, so no options are listed rather than a guess being offered.",
     "supported_conditions": [
       {
         "condition_id": "type_2_diabetes",

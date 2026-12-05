@@ -4,12 +4,13 @@ import { apiGet, expectNoForbiddenOutput } from "./helpers";
 import type { StatsResponse } from "@/lib/types";
 
 test.describe("how it works", () => {
-  test("shows the five stages with the counts the backend reports", async ({ page }) => {
+  test("shows the pipeline stages with the counts the backend reports", async ({ page }) => {
     const stats = await apiGet<StatsResponse>("/stats");
     await page.goto("/how-it-works");
 
+    // Five stages, plus "AI review" once AI verdicts exist.
     const stages = page.getByTestId("pipeline-stage");
-    await expect(stages).toHaveCount(5);
+    await expect(stages).toHaveCount(stats.literature.ai_verdicts ? 6 : 5);
 
     const body = page.locator("main");
     for (const value of [
@@ -21,6 +22,17 @@ test.describe("how it works", () => {
     ]) {
       await expect(body).toContainText(value!.toLocaleString("en-IN"));
     }
+  });
+
+  test("reports the AI reviewer's agreement with the human curator", async ({ page }) => {
+    const stats = await apiGet<StatsResponse>("/stats");
+    const agreement = stats.ai_agreement!;
+    await page.goto("/how-it-works");
+    const section = page.getByTestId("ai-review");
+    await expect(section).toBeVisible();
+    await expect(section).toContainText(`${Math.round(agreement.agreement! * 100)}%`);
+    await expect(section).toContainText(agreement.cohen_kappa!.toFixed(2));
+    await expect(section).toContainText("not reviewed by a human");
   });
 
   test("shows the classifier's measured scores and per-class bars", async ({ page }) => {

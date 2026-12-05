@@ -9,7 +9,7 @@ The /stats tests deliberately assert *relationships* -- that a reported count
 equals the rows it claims to count, that breakdowns sum to their totals -- and
 not literal figures. Pinning 520 here would mean a correct change to the corpus
 breaks a test that was never about the corpus. Where a literal is asserted it
-is one the project's own rules fix: 53 medicines, 40 herbs, 13 drugs and zero
+is one the project's own rules fix: 63 medicines, 45 herbs, 18 drugs and zero
 reviewed rows.
 """
 
@@ -63,7 +63,7 @@ class StatsEndpointTest(StatsTestCase):
             set(self.payload),
             {
                 "literature", "scope", "knowledge", "classifier",
-                "classifier_note", "precision", "precision_note", "benchmark",
+                "classifier_note", "precision", "precision_note", "benchmark", "ai_agreement",
                 "database", "note",
             },
         )
@@ -95,9 +95,9 @@ class StatsEndpointTest(StatsTestCase):
 class StatsScopeTest(StatsTestCase):
     def test_scope_counts_match_the_frozen_reference_tables(self):
         scope = self.payload["scope"]
-        self.assertEqual(scope["medicines"], 53)
-        self.assertEqual(scope["herbs"], 40)
-        self.assertEqual(scope["drugs"], 13)
+        self.assertEqual(scope["medicines"], 63)
+        self.assertEqual(scope["herbs"], 45)
+        self.assertEqual(scope["drugs"], 18)
         self.assertEqual(scope["herbs"] + scope["drugs"], scope["medicines"])
 
     def test_herb_and_drug_counts_match_their_csv_files(self):
@@ -177,7 +177,10 @@ class StatsLiteratureTest(StatsTestCase):
 
     def test_verdicts_sum_to_the_evidence_rows(self):
         lit = self.payload["literature"]
-        self.assertEqual(sum(lit["verdicts"].values()), lit["evidence_rows"])
+        self.assertEqual(
+            sum(lit["verdicts"].values()) + sum(lit["ai_verdicts"].values()),
+            lit["evidence_rows"],
+        )
         self.assertEqual(
             lit["evidence_rows"], self.count("SELECT COUNT(*) FROM interaction_evidence")
         )
@@ -361,7 +364,7 @@ class StatsHonestyTest(StatsTestCase):
         self.assertIn("synthetic", self.payload["note"])
 
     def test_database_metadata_is_echoed(self):
-        self.assertEqual(self.payload["database"]["medicines"], "53")
+        self.assertEqual(self.payload["database"]["medicines"], "63")
 
 
 class RecordedUsesTest(unittest.TestCase):
@@ -396,7 +399,7 @@ class RecordedUsesTest(unittest.TestCase):
             self.assertTrue(use["condition_name"])
 
     def test_a_medicine_with_no_recorded_use_gets_an_empty_list(self):
-        """Absent, not invented. Most of the 40 herbs have no use row."""
+        """Absent, not invented. Most of the 45 herbs have no use row."""
         conn = db.connect(_DB, read_only=True)
         self.addCleanup(conn.close)
         row = conn.execute(
@@ -557,7 +560,7 @@ class CorsOverHttpTest(unittest.TestCase):
         self.assertEqual(status, 200)
         self.assertEqual(headers["Access-Control-Allow-Origin"], self.ORIGIN)
         self.assertEqual(headers["Vary"], "Origin")
-        self.assertEqual(json.loads(raw)["scope"]["medicines"], 53)
+        self.assertEqual(json.loads(raw)["scope"]["medicines"], 63)
 
     def test_a_post_from_an_allowed_origin_carries_the_allow_header(self):
         status, headers, raw = self.request(
@@ -658,3 +661,18 @@ class CorsOverHttpTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class AIAgreementStatsTest(unittest.TestCase):
+    """The AI reviewer's agreement with the human curator is reported, not asserted."""
+
+    def test_agreement_is_read_from_the_study_file(self):
+        _, payload = api.handle("GET", "/stats", db_path=_DB)
+        report = payload["ai_agreement"]
+        self.assertIsNotNone(report)
+        self.assertEqual(report["rows"], 84)
+        matrix = report["confusion_matrix_human_by_ai"]
+        self.assertEqual(sum(sum(row.values()) for row in matrix.values()), report["rows"])
+        diagonal = sum(matrix[v][v] for v in matrix)
+        self.assertEqual(diagonal, report["agreements"])
+        self.assertAlmostEqual(report["agreement"], diagonal / report["rows"], places=3)

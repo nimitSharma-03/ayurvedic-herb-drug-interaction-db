@@ -8,7 +8,7 @@
   "response": {
     "query": "haldi",
     "category": "all",
-    "count": 1,
+    "count": 2,
     "results": [
       {
         "id": "herb-turmeric",
@@ -20,6 +20,17 @@
         "drug_class": null,
         "evidence_level": null,
         "matched_on": "exact_alias"
+      },
+      {
+        "id": "herb-daruharidra",
+        "name": "Daruharidra",
+        "category": "ayurvedic",
+        "medicine_type": "herb",
+        "generic_name": null,
+        "scientific_name": "Berberis aristata",
+        "drug_class": null,
+        "evidence_level": null,
+        "matched_on": "alias_substring"
       }
     ]
   }

@@ -16,14 +16,17 @@ were already true in the backend impossible to miss on screen:
 
   1. the verdict itself,
   2. how much confidence the record carries and who gave it (a human curator,
-     or nobody), and
+     a language model -- labelled AI-verified, never human-verified -- or
+     nobody), and
   3. the sources: the PMIDs behind the verdict, plus the PMIDs that were
      harvested and screened for the pair, so a "not documented" answer still
      shows where the search looked.
 
-The model never produces a verdict. hdi.extract only proposes candidate
-sentences; a verdict of "confirmed" exists only where a person recorded one in
-data/processed/curation_sheet.csv.
+hdi.extract only proposes candidate sentences. A human-verified "confirmed"
+exists only where a person recorded one in data/processed/curation_sheet.csv.
+Candidates no person reviewed (those from herbs and drugs added later) were
+judged by Google Gemini (hdi.ai_curate, data/processed/ai_curation.csv); those
+records carry the ai_* confidences and human_reviewed false.
 """
 
 import json
@@ -48,6 +51,9 @@ LABELS = {
 
 CONFIDENCE_LABELS = {
     "human_verified": "Human-verified by a curator",
+    "ai_verified": "AI-verified (Gemini), not reviewed by a human",
+    "ai_rejected": "AI reviewed (Gemini) and rejected the candidate evidence; no human review",
+    "ai_unclear": "AI reviewed (Gemini); evidence unclear; no human review",
     "curator_rejected": "Curator reviewed and rejected the candidate evidence",
     "curator_unclear": "Curator reviewed; evidence unclear",
     "searched_no_finding": "Searched; no interaction language found",
@@ -110,6 +116,13 @@ def _confidence(record):
     status = record["status"]
     basis = record.get("evidence_basis") or ""
     verdicts = {row.get("verdict") for row in record.get("evidence", [])}
+    if basis.startswith("ai_"):
+        # The record rests on AI verdicts only (hdi.ai_curate); say so.
+        if status == db.STATUS_INTERACTION_FOUND:
+            return "ai_verified"
+        if status == db.STATUS_NO_DOCUMENTED_INTERACTION:
+            return "ai_rejected"
+        return "ai_unclear"
     if status == db.STATUS_INTERACTION_FOUND:
         return "human_verified"
     if status == db.STATUS_NO_DOCUMENTED_INTERACTION:
@@ -135,12 +148,16 @@ def build(record):
         verdict = VERDICT_UNCERTAIN
 
     evidence = record.get("evidence", [])
-    confirmed = [row["pmid"] for row in evidence if row.get("verdict") == "confirmed"]
-    reviewed = [row["pmid"] for row in evidence]
+    confidence = _confidence(record)
+    by_ai = confidence.startswith("ai_")
+    # Cite only the verdicts the record rests on: the human ones, or (for a
+    # record decided by AI) the AI ones.
+    deciding = [row for row in evidence if (row.get("reviewed_by") == "ai") == by_ai] or evidence
+    confirmed = [row["pmid"] for row in deciding if row.get("verdict") == "confirmed"]
+    reviewed = [row["pmid"] for row in deciding]
     citations = _distinct(confirmed) if verdict == VERDICT_CONFIRMED else _distinct(reviewed)
 
     screened = screened_pmids(record["medicine_a"], record["medicine_b"])
-    confidence = _confidence(record)
 
     return {
         "verdict": verdict,
@@ -152,11 +169,14 @@ def build(record):
         # confirmed pair, otherwise every PMID a curator reviewed for it.
         "citations": citations,
         "citations_role": (
-            "curator_confirmed" if verdict == VERDICT_CONFIRMED else "curator_reviewed"
+            ("ai_confirmed" if by_ai else "curator_confirmed")
+            if verdict == VERDICT_CONFIRMED
+            else ("ai_reviewed" if by_ai else "curator_reviewed")
         ),
         "screened_count": len(screened),
         "screened_pmids": screened[:SCREENED_LIST_LIMIT],
         "human_reviewed": confidence.startswith("curator_") or confidence == "human_verified",
+        "ai_reviewed": by_ai,
         "not_a_safety_claim": verdict != VERDICT_CONFIRMED,
         "note": NOT_SAFETY_NOTES.get(verdict),
     }

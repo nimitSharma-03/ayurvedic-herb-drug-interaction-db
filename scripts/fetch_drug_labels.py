@@ -1,4 +1,4 @@
-"""Fetch openFDA drug-label sections for the 13 drugs in the frozen reference table.
+"""Fetch openFDA drug-label sections for the drugs in the frozen reference table.
 
     python scripts/fetch_drug_labels.py
 
@@ -18,7 +18,8 @@ backoff, since an unauthenticated caller does get transient DNS and rate-limit
 failures. Records already in the output file are kept, so a partial run can be
 finished by running the script again. If a drug still cannot be fetched the
 script reports it and exits non-zero; data/reference/drug_indications.csv then
-keeps that drug's row with source_type=general_knowledge.
+keeps that drug's row with source_type=general_knowledge. Gliclazide is one:
+it is not sold in the United States, so openFDA holds no label for it.
 """
 
 import json
@@ -152,7 +153,12 @@ def main():
             failed.append(drug)
             continue
 
-        chosen = next((r for r in results if single_ingredient(r, drug)), results[0])
+        # Prefer a single-ingredient label that actually carries an indications
+        # section; some repackager labels hold only the package text.
+        chosen = next(
+            (r for r in results if single_ingredient(r, drug) and r.get("indications_and_usage")),
+            next((r for r in results if single_ingredient(r, drug)), results[0]),
+        )
         openfda = chosen.get("openfda", {})
         record = {
             "drug": drug,

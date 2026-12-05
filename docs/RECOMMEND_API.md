@@ -1,7 +1,7 @@
 # Recommendation API — `POST /recommend`
 
 A user describes a health problem in plain text. The backend returns Ayurvedic
-options from the project's 40 herbs, conventional options from its 13 drugs, the
+options from the project's 45 herbs, conventional options from its 18 drugs, the
 pros and cons of each, and the combinations that should not be taken together —
 both among the options it just offered and against anything the user says they
 already take.
@@ -95,7 +95,7 @@ Four values of `status`, and they are deliberately distinct:
 | `emergency` | A red flag matched. | None at all |
 | `results` | One or more supported conditions were identified. | Yes |
 | `low_confidence` | Nothing could be matched confidently. | None; `supported_conditions` instead |
-| `out_of_scope` | What was described is outside the 13 drugs' indications. | None; `supported_conditions` instead |
+| `out_of_scope` | What was described is outside the 18 drugs' indications. | None; `supported_conditions` instead |
 
 All four are HTTP 200. The status is the answer, not an error.
 
@@ -238,7 +238,7 @@ the user pick one and re-send it as `condition_ids`.
 ```json
 {
   "status": "out_of_scope",
-  "note": "This database only covers the conditions its 40 Ayurvedic herbs and 13 conventional drugs are recorded for. ...",
+  "note": "This database only covers the conditions its 45 Ayurvedic herbs and 18 conventional drugs are recorded for. ...",
   "supported_conditions": [
     {"condition_id": "type_2_diabetes", "name": "Type 2 diabetes",
      "drug_classes": ["Antidiabetics"]}
@@ -496,7 +496,7 @@ Every row carries `source_type`, `source_note` and `reviewed=false`. The loader
 
 ### Supported conditions
 
-Derived from what the 13 drugs and 3 classes are recorded for. `GET /conditions`
+Derived from what the 18 drugs and 3 classes are recorded for. `GET /conditions`
 returns the live list.
 
 | `condition_id` | Name | Classes |

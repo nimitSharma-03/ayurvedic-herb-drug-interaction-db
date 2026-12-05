@@ -20,7 +20,7 @@
     "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
     "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
     "source_url": null,
-    "last_verified": "2026-11-30",
+    "last_verified": "2026-12-05",
     "medicine_a": {
       "id": "drug-metformin",
       "name": "Metformin",
@@ -49,7 +49,8 @@
         "confidence": "human_verified",
         "verdict": "confirmed",
         "evidence_sentence": "Herb-drug interaction of Nisha Amalaki and Curcuminoids with metformin in normal and diabetic condition: A disease system approach. Nisha Amalaki (NA), formulation with Curcuma longa Linn (Turmeric, Haridra, Nisha in Sanskrit; Family: Zingiberaceae) and Phyllanthus emblica Linn (Indian gooseberry, Amlaki in Sanskrit; Family: Phyllanthaceae) which is described for various diseases including diabetes in ayurvedic texts and Nighantus.",
-        "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/"
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/",
+        "reviewed_by": "human"
       },
       {
         "pmid": "29518605",
@@ -59,7 +60,8 @@
         "confidence": "human_verified",
         "verdict": "confirmed",
         "evidence_sentence": "Herb-drug interaction of Nisha Amalaki and Curcuminoids with metformin in normal and diabetic condition: A disease system approach. Nisha Amalaki (NA), formulation with Curcuma longa Linn (Turmeric, Haridra, Nisha in Sanskrit; Family: Zingiberaceae) and Phyllanthus emblica Linn (Indian gooseberry, Amlaki in Sanskrit; Family: Phyllanthaceae) which is described for various diseases including diabetes in ayurvedic texts and Nighantus.",
-        "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/"
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/",
+        "reviewed_by": "human"
       }
     ],
     "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -91,6 +93,7 @@
         "42191996"
       ],
       "human_reviewed": true,
+      "ai_reviewed": false,
       "not_a_safety_claim": false,
       "note": null
     }

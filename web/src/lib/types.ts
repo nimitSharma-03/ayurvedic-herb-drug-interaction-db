@@ -198,6 +198,8 @@ export interface EvidenceRow {
   verdict: string;
   evidence_sentence: string;
   source_url: string | null;
+  /** Who gave the verdict: a human curator, an AI model (Gemini), or nobody. */
+  reviewed_by?: "human" | "ai" | null;
 }
 
 /** The plain answer every pair check carries (hdi/verdict.py). */
@@ -205,6 +207,9 @@ export type VerdictValue = "confirmed" | "not_documented" | "uncertain";
 
 export type VerdictConfidence =
   | "human_verified"
+  | "ai_verified"
+  | "ai_rejected"
+  | "ai_unclear"
   | "curator_rejected"
   | "curator_unclear"
   | "searched_no_finding"
@@ -219,10 +224,12 @@ export interface VerdictBlock {
   evidence_level: EvidenceLevel | null;
   /** The PMIDs the verdict rests on. */
   citations: string[];
-  citations_role: "curator_confirmed" | "curator_reviewed";
+  citations_role: "curator_confirmed" | "curator_reviewed" | "ai_confirmed" | "ai_reviewed";
   screened_count: number;
   screened_pmids: string[];
   human_reviewed: boolean;
+  /** True when the verdict rests on Google Gemini's review, which no human checked. */
+  ai_reviewed?: boolean;
   not_a_safety_claim: boolean;
   note: string | null;
 }
@@ -444,7 +451,10 @@ export interface StatsLiterature {
   candidate_sentences: number | null;
   evidence_rows: number;
   verdicts: { confirmed: number; rejected: number; unclear: number };
+  /** Verdicts Google Gemini gave on candidates no human reviewed. */
+  ai_verdicts?: { confirmed: number; rejected: number; unclear: number };
   documented_pairs: number;
+  documented_pairs_ai_verified?: number;
   verified_interaction_records: number | null;
   result_states: Record<string, number>;
   no_finding_basis: {
@@ -452,6 +462,8 @@ export interface StatsLiterature {
     search_returned_no_abstracts: number;
     curator_rejected_the_candidates: number;
     curator_marked_it_unclear: number;
+    ai_rejected_the_candidates?: number;
+    ai_marked_it_unclear?: number;
   };
   distinct_pmids_cited: number;
 }
@@ -564,6 +576,21 @@ export interface BenchmarkSummary {
   source: string;
 }
 
+/** How often the AI reviewer agrees with the human curator (hdi/ai_curate.py). */
+export interface AIAgreement {
+  model: string | null;
+  models_used?: Record<string, number>;
+  rows: number;
+  agreements: number;
+  agreement: number | null;
+  cohen_kappa: number | null;
+  confusion_matrix_human_by_ai: Record<string, Record<string, number>>;
+  confirmed_precision: number | null;
+  confirmed_recall: number | null;
+  method: string;
+  source: string;
+}
+
 export interface StatsResponse {
   literature: StatsLiterature;
   scope: StatsScope;
@@ -576,6 +603,7 @@ export interface StatsResponse {
   precision_note: string | null;
   /** Null in a checkout where the benchmark has not been run. */
   benchmark: BenchmarkSummary | null;
+  ai_agreement?: AIAgreement | null;
   database: Record<string, string>;
   note: string;
 }

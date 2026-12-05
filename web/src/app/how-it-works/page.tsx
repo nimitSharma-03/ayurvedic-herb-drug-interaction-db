@@ -6,6 +6,7 @@ import { loadStats } from "@/lib/server-data";
 import { NOT_RECORDED, formatCount, humanizeToken, percent } from "@/lib/text";
 import { sourceTypeLabel } from "@/lib/options";
 import type {
+  AIAgreement,
   BenchmarkSummary,
   ClassifierMetrics,
   PrecisionEntry,
@@ -68,6 +69,18 @@ export default async function HowItWorksPage() {
             label="a curator marked unclear"
             value={literature.no_finding_basis.curator_marked_it_unclear}
           />
+          {literature.no_finding_basis.ai_rejected_the_candidates ? (
+            <BasisRow
+              label="candidates the AI reviewer rejected (no human review)"
+              value={literature.no_finding_basis.ai_rejected_the_candidates}
+            />
+          ) : null}
+          {literature.no_finding_basis.ai_marked_it_unclear ? (
+            <BasisRow
+              label="the AI reviewer marked unclear (no human review)"
+              value={literature.no_finding_basis.ai_marked_it_unclear}
+            />
+          ) : null}
         </dl>
         <p className="mt-6 max-w-[70ch] text-sm text-[var(--color-ink-2)]">
           None of those is a safety claim. "We looked and found nothing" is a different
@@ -75,6 +88,8 @@ export default async function HowItWorksPage() {
           two.
         </p>
       </section>
+
+      <AIReview agreement={stats.data.ai_agreement ?? null} literature={literature} />
 
       <Precision report={precision} fallbackNote={precision_note} />
 
@@ -182,6 +197,16 @@ function Pipeline({ stats }: { stats: StatsResponse }) {
       unit: "sentences confirmed by a curator",
       body: `${formatCount(literature.verdicts.rejected)} rejected, ${formatCount(literature.verdicts.unclear)} unclear. All kept.`,
     },
+    ...(literature.ai_verdicts
+      ? [
+          {
+            step: "AI review",
+            count: literature.ai_verdicts.confirmed,
+            unit: "sentences confirmed by the AI reviewer",
+            body: `Candidates from the herbs and drugs added after the human review, judged by Google Gemini under the same rules: ${formatCount(literature.ai_verdicts.rejected)} rejected, ${formatCount(literature.ai_verdicts.unclear)} unclear. Labelled AI-verified everywhere; no human has reviewed them.`,
+          },
+        ]
+      : []),
     {
       step: "Serve",
       count: literature.documented_pairs,
@@ -221,6 +246,101 @@ function Pipeline({ stats }: { stats: StatsResponse }) {
         ))}
       </ol>
     </section>
+  );
+}
+
+/**
+ * The AI reviewer, measured rather than trusted: Gemini was given the rows the
+ * human curator had already judged, without the human verdicts, and the two
+ * sets of verdicts are compared here (hdi/ai_curate.py agreement).
+ */
+function AIReview({
+  agreement,
+  literature,
+}: {
+  agreement: AIAgreement | null;
+  literature: StatsResponse["literature"];
+}) {
+  if (!agreement || !literature.ai_verdicts) return null;
+  const labels = ["confirmed", "rejected", "unclear"];
+  return (
+    <section className="mt-12" data-testid="ai-review">
+      <h2 className="heading-rule text-2xl sm:text-[2rem]">
+        AI review, measured against the human curator
+      </h2>
+      <p className="mt-4 max-w-[70ch] text-[var(--color-ink-2)]">
+        The {formatCount(literature.documented_pairs_ai_verified ?? 0)} documented pairs added
+        after the human review rest on verdicts from an AI model (Google Gemini), not a
+        person. They are labelled <strong className="font-medium text-[var(--color-ink)]">AI-verified, not reviewed by a human</strong>{" "}
+        wherever they appear. To see how far that label can be trusted, the same model was
+        given the {formatCount(agreement.rows)} candidate sentences the human curator had
+        already judged, without the human verdicts.
+      </p>
+      <dl className="ruled-list mt-4">
+        <PercentRow label="agreement with the human curator" value={agreement.agreement} />
+        <div className="flex items-baseline justify-between gap-4 py-3">
+          <dt className="text-sm text-[var(--color-ink-2)]">
+            Cohen&apos;s kappa (agreement beyond chance)
+          </dt>
+          <dd className="text-xl font-semibold tabular-nums">
+            {agreement.cohen_kappa === null ? NOT_RECORDED : agreement.cohen_kappa.toFixed(2)}
+          </dd>
+        </div>
+        <PercentRow
+          label="of the AI's “confirmed”, share the human also confirmed"
+          value={agreement.confirmed_precision}
+        />
+        <PercentRow
+          label="of the human's “confirmed”, share the AI also confirmed"
+          value={agreement.confirmed_recall}
+        />
+      </dl>
+      <div className="mt-6 overflow-x-auto">
+        <table className="w-full max-w-[40rem] text-sm" data-testid="ai-confusion-matrix">
+          <caption className="mb-2 text-left text-[var(--color-ink-2)]">
+            Rows: the human verdict. Columns: the AI verdict.
+          </caption>
+          <thead>
+            <tr className="border-b border-[var(--color-line)] text-left">
+              <th className="py-2 pr-4 font-medium">Human / AI</th>
+              {labels.map((label) => (
+                <th key={label} className="py-2 pr-4 font-medium">
+                  {label}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {labels.map((human) => (
+              <tr key={human} className="border-b border-[var(--color-line)]">
+                <th className="py-2 pr-4 text-left font-medium">{human}</th>
+                {labels.map((ai) => (
+                  <td key={ai} className="py-2 pr-4 tabular-nums">
+                    {formatCount(agreement.confusion_matrix_human_by_ai[human]?.[ai] ?? 0)}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p className="mt-4 max-w-[70ch] text-sm text-[var(--color-ink-2)]">
+        {agreement.method} The AI is more cautious than the curator: where they disagree it
+        mostly rejects a sentence the curator confirmed, so an AI-verified pair is a
+        reasonable lead, not a substitute for human review.
+      </p>
+    </section>
+  );
+}
+
+function PercentRow({ label, value }: { label: string; value: number | null }) {
+  return (
+    <div className="flex items-baseline justify-between gap-4 py-3">
+      <dt className="text-sm text-[var(--color-ink-2)]">{label}</dt>
+      <dd className="text-xl font-semibold tabular-nums">
+        {value === null ? NOT_RECORDED : percent(value)}
+      </dd>
+    </div>
   );
 }
 

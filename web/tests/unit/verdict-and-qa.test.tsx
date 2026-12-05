@@ -17,6 +17,7 @@ const CHECKS = [
   "check-licorice-warfarin",
   "check-giloy-insulin",
   "check-herb-herb",
+  "check-kalonji-clopidogrel",
 ];
 
 describe("every pair check carries a verdict block", () => {
@@ -49,6 +50,20 @@ describe("the verdict card", () => {
     for (const pmid of verdict.citations) {
       expect(within(citations).getByText(`PMID ${pmid}`)).toBeTruthy();
     }
+  });
+
+  it("labels an AI-decided pair as AI-verified, never as human-verified", () => {
+    const verdict = fixture<InteractionRecord>("check-kalonji-clopidogrel").response.verdict!;
+    expect(verdict.confidence).toBe("ai_verified");
+    expect(verdict.human_reviewed).toBe(false);
+    render(<VerdictCard verdict={verdict} />);
+    const card = screen.getByTestId("verdict-card");
+    expect(card.getAttribute("data-reviewer")).toBe("ai");
+    expect(within(card).getByTestId("confidence-badge").textContent).toMatch(
+      /AI-verified \(Gemini\), not reviewed by a human/,
+    );
+    expect(within(card).getByTestId("ai-review-note").textContent).toMatch(/no human/);
+    expect(card.textContent).not.toMatch(/Human-verified/);
   });
 
   it("never words a non-confirmed verdict as safe", () => {

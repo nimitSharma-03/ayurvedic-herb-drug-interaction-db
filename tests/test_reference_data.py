@@ -41,7 +41,7 @@ class ValidateReferenceTest(unittest.TestCase):
 
     def test_summary_counts_rows_by_source_type(self):
         counts = validate_reference.summary()
-        self.assertEqual(sum(counts.values()), 48)
+        self.assertEqual(sum(counts.values()), 56)
         self.assertEqual(
             set(counts), {"fetched_source", "repo_abstract", "general_knowledge"}
         )
@@ -223,7 +223,7 @@ class SeededKnowledgeTest(unittest.TestCase):
 
     def test_conditions_and_uses_are_loaded(self):
         self.assertEqual(_SUMMARY["conditions"], 6)
-        self.assertEqual(_SUMMARY["medicine_uses"], 48)
+        self.assertEqual(_SUMMARY["medicine_uses"], 56)
         self.assertEqual(_SUMMARY["combination_rules"], 36)
 
     def test_frozen_scope_is_still_exactly_the_reference_tables(self):
@@ -234,7 +234,7 @@ class SeededKnowledgeTest(unittest.TestCase):
                 "SELECT medicine_type, COUNT(*) AS n FROM medicines GROUP BY medicine_type"
             )
         }
-        self.assertEqual(counts, {"herb": 40, "drug": 13})
+        self.assertEqual(counts, {"herb": 45, "drug": 18})
 
     def test_every_use_row_points_at_a_real_medicine_and_condition(self):
         orphans = self.conn.execute(
@@ -287,7 +287,7 @@ class SeededKnowledgeTest(unittest.TestCase):
         n_brands = self.conn.execute(
             "SELECT COUNT(*) AS n FROM medicine_aliases WHERE alias_type = 'brand_name'"
         ).fetchone()["n"]
-        self.assertEqual(n_brands, 49)
+        self.assertEqual(n_brands, 55)
         for brand, expected in (
             ("Glycomet", "drug-metformin"),
             ("Ecosprin", "drug-aspirin"),

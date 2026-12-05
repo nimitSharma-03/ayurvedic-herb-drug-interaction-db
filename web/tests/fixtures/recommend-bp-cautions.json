@@ -300,6 +300,7 @@
       {
         "level": "literature_verified",
         "label": "Literature-verified",
+        "reviewed_by": "human",
         "medicine_a": "Amlodipine",
         "medicine_b": "Turmeric",
         "reason": "Curated PubMed evidence records general_interaction interaction language for Turmeric and Amlodipine in 1 abstract(s) (PMID 34958609), each confirmed by manual curator review.",
@@ -482,6 +483,7 @@
       {
         "level": "literature_verified",
         "label": "Literature-verified",
+        "reviewed_by": "human",
         "medicine_a": "Arjuna",
         "medicine_b": "Metoprolol",
         "reason": "Curated PubMed evidence records general_interaction interaction language for Arjuna and Metoprolol in 1 abstract(s) (PMID 26891872), each confirmed by manual curator review.",
@@ -1335,9 +1337,11 @@
           "drug_class": "Anticoagulants",
           "resolved_as": "drug_class",
           "members": [
+            "Apixaban",
             "Aspirin",
             "Clopidogrel",
             "Heparin",
+            "Rivaroxaban",
             "Warfarin"
           ]
         }

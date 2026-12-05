@@ -6,7 +6,7 @@
   },
   "status": 200,
   "response": {
-    "count": 40,
+    "count": 45,
     "category": "ayurvedic",
     "limit": 100,
     "offset": 0,
@@ -120,6 +120,15 @@
         "drug_class": null
       },
       {
+        "id": "herb-daruharidra",
+        "name": "Daruharidra",
+        "category": "ayurvedic",
+        "medicine_type": "herb",
+        "generic_name": null,
+        "scientific_name": "Berberis aristata",
+        "drug_class": null
+      },
+      {
         "id": "herb-fenugreek",
         "name": "Fenugreek",
         "category": "ayurvedic",
@@ -153,6 +162,15 @@
         "medicine_type": "herb",
         "generic_name": null,
         "scientific_name": "Zingiber officinale",
+        "drug_class": null
+      },
+      {
+        "id": "herb-gokshura",
+        "name": "Gokshura",
+        "category": "ayurvedic",
+        "medicine_type": "herb",
+        "generic_name": null,
+        "scientific_name": "Tribulus terrestris",
         "drug_class": null
       },
       {
@@ -201,12 +219,30 @@
         "drug_class": null
       },
       {
+        "id": "herb-kalonji",
+        "name": "Kalonji",
+        "category": "ayurvedic",
+        "medicine_type": "herb",
+        "generic_name": null,
+        "scientific_name": "Nigella sativa",
+        "drug_class": null
+      },
+      {
         "id": "herb-kantakari",
         "name": "Kantakari",
         "category": "ayurvedic",
         "medicine_type": "herb",
         "generic_name": null,
         "scientific_name": "Solanum virginianum",
+        "drug_class": null
+      },
+      {
+        "id": "herb-kapikacchu",
+        "name": "Kapikacchu",
+        "category": "ayurvedic",
+        "medicine_type": "herb",
+        "generic_name": null,
+        "scientific_name": "Mucuna pruriens",
         "drug_class": null
       },
       {
@@ -234,6 +270,15 @@
         "medicine_type": "herb",
         "generic_name": null,
         "scientific_name": "Glycyrrhiza glabra",
+        "drug_class": null
+      },
+      {
+        "id": "herb-mandukaparni",
+        "name": "Mandukaparni",
+        "category": "ayurvedic",
+        "medicine_type": "herb",
+        "generic_name": null,
+        "scientific_name": "Centella asiatica",
         "drug_class": null
       },
       {

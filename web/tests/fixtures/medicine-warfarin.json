@@ -35,7 +35,7 @@
       {
         "source": "data/reference/drug_classes.csv (project reference table, frozen scope)",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       }
     ],
     "data_completeness": {
@@ -56,8 +56,8 @@
       "note": "Undocumented fields are absent from this project's sources. An empty value means no information was available, not a negative finding."
     },
     "interaction_summary": {
-      "interaction_found": 2,
-      "no_documented_interaction": 38
+      "interaction_found": 3,
+      "no_documented_interaction": 42
     },
     "recorded_uses": [
       {

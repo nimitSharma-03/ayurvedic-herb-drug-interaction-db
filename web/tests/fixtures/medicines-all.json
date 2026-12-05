@@ -6,7 +6,7 @@
   },
   "status": 200,
   "response": {
-    "count": 53,
+    "count": 63,
     "category": "all",
     "limit": 100,
     "offset": 0,
@@ -37,6 +37,15 @@
         "generic_name": "Amlodipine",
         "scientific_name": null,
         "drug_class": "Cardiovascular"
+      },
+      {
+        "id": "drug-apixaban",
+        "name": "Apixaban",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "generic_name": "Apixaban",
+        "scientific_name": null,
+        "drug_class": "Anticoagulants"
       },
       {
         "id": "herb-arjuna",
@@ -80,6 +89,15 @@
         "category": "allopathic",
         "medicine_type": "drug",
         "generic_name": "Atenolol",
+        "scientific_name": null,
+        "drug_class": "Cardiovascular"
+      },
+      {
+        "id": "drug-atorvastatin",
+        "name": "Atorvastatin",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "generic_name": "Atorvastatin",
         "scientific_name": null,
         "drug_class": "Cardiovascular"
       },
@@ -156,6 +174,15 @@
         "drug_class": "Anticoagulants"
       },
       {
+        "id": "herb-daruharidra",
+        "name": "Daruharidra",
+        "category": "ayurvedic",
+        "medicine_type": "herb",
+        "generic_name": null,
+        "scientific_name": "Berberis aristata",
+        "drug_class": null
+      },
+      {
         "id": "drug-digoxin",
         "name": "Digoxin",
         "category": "allopathic",
@@ -201,6 +228,15 @@
         "drug_class": null
       },
       {
+        "id": "drug-gliclazide",
+        "name": "Gliclazide",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "generic_name": "Gliclazide",
+        "scientific_name": null,
+        "drug_class": "Antidiabetics"
+      },
+      {
         "id": "drug-glimepiride",
         "name": "Glimepiride",
         "category": "allopathic",
@@ -208,6 +244,15 @@
         "generic_name": "Glimepiride",
         "scientific_name": null,
         "drug_class": "Antidiabetics"
+      },
+      {
+        "id": "herb-gokshura",
+        "name": "Gokshura",
+        "category": "ayurvedic",
+        "medicine_type": "herb",
+        "generic_name": null,
+        "scientific_name": "Tribulus terrestris",
+        "drug_class": null
       },
       {
         "id": "herb-guggul",
@@ -273,12 +318,30 @@
         "drug_class": null
       },
       {
+        "id": "herb-kalonji",
+        "name": "Kalonji",
+        "category": "ayurvedic",
+        "medicine_type": "herb",
+        "generic_name": null,
+        "scientific_name": "Nigella sativa",
+        "drug_class": null
+      },
+      {
         "id": "herb-kantakari",
         "name": "Kantakari",
         "category": "ayurvedic",
         "medicine_type": "herb",
         "generic_name": null,
         "scientific_name": "Solanum virginianum",
+        "drug_class": null
+      },
+      {
+        "id": "herb-kapikacchu",
+        "name": "Kapikacchu",
+        "category": "ayurvedic",
+        "medicine_type": "herb",
+        "generic_name": null,
+        "scientific_name": "Mucuna pruriens",
         "drug_class": null
       },
       {
@@ -316,6 +379,15 @@
         "generic_name": "Losartan",
         "scientific_name": null,
         "drug_class": "Cardiovascular"
+      },
+      {
+        "id": "herb-mandukaparni",
+        "name": "Mandukaparni",
+        "category": "ayurvedic",
+        "medicine_type": "herb",
+        "generic_name": null,
+        "scientific_name": "Centella asiatica",
+        "drug_class": null
       },
       {
         "id": "herb-manjistha",
@@ -399,6 +471,15 @@
         "drug_class": null
       },
       {
+        "id": "drug-rivaroxaban",
+        "name": "Rivaroxaban",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "generic_name": "Rivaroxaban",
+        "scientific_name": null,
+        "drug_class": "Anticoagulants"
+      },
+      {
         "id": "herb-sarpagandha",
         "name": "Sarpagandha",
         "category": "ayurvedic",
@@ -433,6 +514,15 @@
         "generic_name": null,
         "scientific_name": "Asparagus racemosus",
         "drug_class": null
+      },
+      {
+        "id": "drug-sitagliptin",
+        "name": "Sitagliptin",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "generic_name": "Sitagliptin",
+        "scientific_name": null,
+        "drug_class": "Antidiabetics"
       },
       {
         "id": "herb-tulsi",

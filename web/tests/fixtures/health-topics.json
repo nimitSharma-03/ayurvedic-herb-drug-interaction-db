@@ -10,11 +10,11 @@
     "topics": [
       {
         "topic": "Atrial fibrillation (irregular heartbeat)",
-        "medicine_count": 5
+        "medicine_count": 7
       },
       {
         "topic": "Blood clot in a vein (DVT or pulmonary embolism)",
-        "medicine_count": 5
+        "medicine_count": 7
       },
       {
         "topic": "Heart failure",
@@ -26,11 +26,11 @@
       },
       {
         "topic": "Prevention of a further heart attack or stroke",
-        "medicine_count": 9
+        "medicine_count": 11
       },
       {
         "topic": "Type 2 diabetes",
-        "medicine_count": 15
+        "medicine_count": 17
       }
     ],
     "disclaimer": "Topic associations are informational records drawn from cited sources. They are not treatment recommendations, are not personalized, and include no dosage guidance. Traditional use is reported as tradition, not as clinical proof."

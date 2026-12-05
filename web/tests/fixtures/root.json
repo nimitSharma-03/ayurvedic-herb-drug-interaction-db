@@ -13,6 +13,7 @@
       "GET /medicines/search?q=",
       "GET /medicines/{id}",
       "GET /medicines/{id}/interactions",
+      "GET /medicines/{id}/research",
       "GET /interactions/check?medicine_a=&medicine_b=",
       "POST /interactions/check",
       "GET /interactions/documented",
@@ -21,6 +22,7 @@
       "GET /conditions",
       "GET /stats",
       "POST /qa",
+      "POST /qa/ai",
       "POST /recommend"
     ]
   }

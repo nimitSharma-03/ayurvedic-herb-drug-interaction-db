@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { BookOpenCheck, ChartNoAxesColumn, CircleHelp, SearchX, UserCheck } from "lucide-react";
+import { BookOpenCheck, Bot, ChartNoAxesColumn, CircleHelp, SearchX, UserCheck } from "lucide-react";
 
 import { PmidLink, SourceNotePmids } from "@/components/pmid-link";
 import { Badge } from "@/components/ui/badge";
@@ -102,7 +102,7 @@ export function InteractionRow({
               <div className="flex flex-wrap items-center gap-2">
                 <PmidLink pmid={row.pmid} />
                 <Badge tone="neutral" className="font-normal">
-                  {row.verdict}
+                  {row.reviewed_by === "ai" ? `AI (Gemini): ${row.verdict}` : row.verdict}
                 </Badge>
                 {row.negated ? (
                   <Badge tone="neutral" className="font-normal">
@@ -119,13 +119,21 @@ export function InteractionRow({
       </details>
     ) : null;
 
-  // Every documented row was confirmed by a curator (hdi.curate ingests only
-  // confirmed verdicts), so the row says who stands behind it.
+  // A documented row was confirmed either by a human curator or -- for pairs
+  // added after the human review -- by the AI reviewer, and the badge says which.
+  const byAI = (record.evidence_basis ?? "").startsWith("ai_");
   const verifiedBadge = documented ? (
-    <Badge tone="neutral" data-testid="verified-badge">
-      <UserCheck aria-hidden="true" />
-      Verified by a curator
-    </Badge>
+    byAI ? (
+      <Badge tone="neutral" data-testid="verified-badge" data-reviewer="ai">
+        <Bot aria-hidden="true" />
+        AI-verified (Gemini), not reviewed by a human
+      </Badge>
+    ) : (
+      <Badge tone="neutral" data-testid="verified-badge" data-reviewer="human">
+        <UserCheck aria-hidden="true" />
+        Verified by a curator
+      </Badge>
+    )
   ) : null;
 
   if (compact) {

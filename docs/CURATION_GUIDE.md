@@ -128,3 +128,34 @@ This step only reads the curation sheet and writes
 `data/raw/raw_abstracts.json`, per `docs/PROJECT_SCOPE.md`. `hdi.curate.ingest_verdicts()`
 also refuses outright to write to either of those paths if ever pointed at
 them.
+
+## AI review of later additions
+
+The herbs and drugs added after the human review (Kapikacchu, Daruharidra,
+Mandukaparni, Gokshura, Kalonji; Rivaroxaban, Apixaban, Sitagliptin, Gliclazide,
+Atorvastatin) produced 18 new candidate sentences. A human has not reviewed
+them. They were judged by Google Gemini under the rules above:
+
+```
+python -m hdi.ai_curate review      # writes data/processed/ai_curation.csv
+python -m hdi.ai_curate agreement   # writes data/processed/ai_agreement.json
+```
+
+Rules that keep the two kinds of verdict apart:
+
+- AI verdicts live in `data/processed/ai_curation.csv`, never in
+  `curation_sheet.csv`, with the model that gave each one and its reason.
+- Seeded evidence rows carry `reviewed_by = 'ai'` and confidence `ai_verified`
+  (never `human_verified`); the verdict block reports `ai_verified`,
+  `ai_rejected` or `ai_unclear` and `human_reviewed: false`.
+- An AI verdict decides a pair only when no human reviewed any of its rows, and
+  an AI-confirmed pair is capped at evidence level `limited`.
+- The agreement study gives the model the 84 human-reviewed rows without the
+  human verdicts. Result: 71/84 agree (84.5%), Cohen's kappa 0.67; AI
+  "confirmed" precision 91%, recall 75%. The model is more cautious than the
+  curator: most disagreements are sentences the curator confirmed and the model
+  rejected.
+
+To promote an AI verdict to a human one, copy the row into
+`curation_sheet.csv`, review it, and run `python -m hdi.curate ingest`.
+

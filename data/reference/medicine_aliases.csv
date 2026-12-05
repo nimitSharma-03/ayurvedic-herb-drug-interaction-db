@@ -73,3 +73,13 @@ Giloy,Giloe,synonym,general_knowledge,common transliteration variant
 Garlic,Lasun,synonym,general_knowledge,common transliteration variant of Lashuna
 Ginger,Saunth,synonym,general_knowledge,Hindi name for dried ginger
 Sarpagandha,Sarpgandha,synonym,general_knowledge,common transliteration variant
+Rivaroxaban,Xarelto,brand_name,general_knowledge,"widely marketed trade name; recorded for input matching only, never emitted in a response"
+Apixaban,Eliquis,brand_name,general_knowledge,"widely marketed trade name; recorded for input matching only, never emitted in a response"
+Sitagliptin,Sitagliptin phosphate,generic_name,general_knowledge,salt form named on product labels
+Sitagliptin,Januvia,brand_name,general_knowledge,"widely marketed trade name; recorded for input matching only, never emitted in a response"
+Gliclazide,Diamicron,brand_name,general_knowledge,"widely marketed trade name; recorded for input matching only, never emitted in a response"
+Atorvastatin,Atorvastatin calcium,generic_name,fetched_source,openFDA SPL label generic_name field (data/raw/openfda_labels.json)
+Atorvastatin,Lipitor,brand_name,general_knowledge,"widely marketed trade name; recorded for input matching only, never emitted in a response"
+Atorvastatin,Atorva,brand_name,general_knowledge,"widely marketed trade name; recorded for input matching only, never emitted in a response"
+Kapikacchu,Kaunch beej,synonym,general_knowledge,Hindi name for the seed
+Kalonji,Kalaunji,synonym,general_knowledge,common transliteration variant

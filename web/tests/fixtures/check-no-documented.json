@@ -20,7 +20,7 @@
     "evidence_basis": "abstracts_screened_no_interaction_language_found",
     "source": "data/raw/raw_abstracts.json via hdi.extract",
     "source_url": null,
-    "last_verified": "2026-11-30",
+    "last_verified": "2026-12-05",
     "medicine_a": {
       "id": "herb-turmeric",
       "name": "Turmeric",
@@ -61,6 +61,7 @@
         "40983598"
       ],
       "human_reviewed": false,
+      "ai_reviewed": false,
       "not_a_safety_claim": true,
       "note": "A search with no finding. This is not a safety claim."
     }

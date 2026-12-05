@@ -43,9 +43,20 @@ source literature.
 
 ## Scope
 
-The reference set is frozen at 40 Ayurvedic herbs, 3 conventional drug classes, and
-13 example drugs across those classes (see `data/reference/herbs.csv` and
+The reference set is frozen at 45 Ayurvedic herbs, 3 conventional drug classes, and
+18 example drugs across those classes (see `data/reference/herbs.csv` and
 `data/reference/drug_classes.csv`).
+
+The first 40 herbs and 13 drugs were curated by a human reviewer. Five herbs
+(Kapikacchu, Daruharidra, Mandukaparni, Gokshura, Kalonji) and five drugs
+(Rivaroxaban, Apixaban, Sitagliptin, Gliclazide, Atorvastatin) were added later.
+Their candidate interaction sentences were judged by an AI model (Google Gemini,
+`python -m hdi.ai_curate review`) instead of a person, and are labelled
+**AI-verified, not reviewed by a human** everywhere they appear. How far that
+label can be trusted is measured: run blind on the 84 human-reviewed rows, the
+model agreed with the human curator on 84.5% of them (Cohen's kappa 0.67; when it
+said "confirmed", the human agreed 91% of the time). See
+`data/processed/ai_agreement.json` and docs/CURATION_GUIDE.md.
 
 ## Project Structure
 
@@ -204,8 +215,8 @@ Full reference: [docs/BACKEND_API.md](docs/BACKEND_API.md).
 
 `POST /recommend` is a convenience layer over the same records, shown in the web
 app as **Topic lookup**, after the pair checker. It takes a health topic
-described in plain text (English or Hinglish) and lists which of the 40 herbs
-and 13 drugs the reference tables record a use for, and which pairs among them
+described in plain text (English or Hinglish) and lists which of the 45 herbs
+and 18 drugs the reference tables record a use for, and which pairs among them
 to check. It is not a recommender and the app says so on the page; the pair
 check is the primary interface.
 

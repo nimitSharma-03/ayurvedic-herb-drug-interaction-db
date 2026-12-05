@@ -287,6 +287,34 @@
     ],
     "allopathic_options": [
       {
+        "medicine_id": "drug-gliclazide",
+        "name": "Gliclazide",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "scientific_name": null,
+        "drug_class": "Antidiabetics",
+        "use_kind": "conventional_use",
+        "evidence_level": "clinical",
+        "pros": "Inexpensive and widely used in India; lowers blood sugar effectively.",
+        "cons": "Can cause low blood sugar, especially if meals are missed; may cause weight gain.",
+        "cautions": "Low-sugar risk rises with other sugar-lowering medicines, alcohol and missed meals.",
+        "source_type": "general_knowledge",
+        "source_note": "not approved in the United States, so openFDA holds no label; this row rests on established pharmacology of the sulfonylurea class and its international product information",
+        "uses": "Prompting the pancreas to release more insulin in type 2 diabetes.",
+        "common_side_effects": [
+          "low blood sugar",
+          "weight gain",
+          "stomach upset"
+        ],
+        "tags": [
+          "hypoglycemic",
+          "cyp_substrate"
+        ],
+        "reviewed": false,
+        "condition_id": "type_2_diabetes",
+        "condition_name": "Type 2 diabetes"
+      },
+      {
         "medicine_id": "drug-glimepiride",
         "name": "Glimepiride",
         "category": "allopathic",
@@ -401,12 +429,41 @@
         "reviewed": false,
         "condition_id": "type_2_diabetes",
         "condition_name": "Type 2 diabetes"
+      },
+      {
+        "medicine_id": "drug-sitagliptin",
+        "name": "Sitagliptin",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "scientific_name": null,
+        "drug_class": "Antidiabetics",
+        "use_kind": "conventional_use",
+        "evidence_level": "clinical",
+        "pros": "Rarely causes low blood sugar on its own; weight neutral; usually well tolerated.",
+        "cons": "Lowers blood sugar less than some other tablets; kidney function changes how it is used.",
+        "cautions": "Low blood sugar becomes likely when combined with insulin or sulfonylurea tablets.",
+        "source_type": "fetched_source",
+        "source_note": "openFDA SPL label, set_id 194c3718-5eb5-4cf5-85d0-2bb1ed8293b8 effective 20260708 (data/raw/openfda_labels.json)",
+        "uses": "Helping the body release insulin after meals in type 2 diabetes, alongside diet and exercise.",
+        "common_side_effects": [
+          "stuffy or runny nose",
+          "sore throat",
+          "headache",
+          "rarely pancreatitis"
+        ],
+        "tags": [
+          "hypoglycemic"
+        ],
+        "reviewed": false,
+        "condition_id": "type_2_diabetes",
+        "condition_name": "Type 2 diabetes"
       }
     ],
     "combination_warnings": [
       {
         "level": "literature_verified",
         "label": "Literature-verified",
+        "reviewed_by": "human",
         "medicine_a": "Aloe vera",
         "medicine_b": "Insulin",
         "reason": "Curated PubMed evidence records general_interaction interaction language for Aloe vera and Insulin in 1 abstract(s) (PMID 28160765), each confirmed by manual curator review.",
@@ -424,6 +481,7 @@
       {
         "level": "literature_verified",
         "label": "Literature-verified",
+        "reviewed_by": "human",
         "medicine_a": "Amla",
         "medicine_b": "Metformin",
         "reason": "Curated PubMed evidence records general_interaction interaction language for Amla and Metformin in 1 abstract(s) (PMID 29518605), each confirmed by manual curator review.",
@@ -441,6 +499,7 @@
       {
         "level": "literature_verified",
         "label": "Literature-verified",
+        "reviewed_by": "human",
         "medicine_a": "Karela",
         "medicine_b": "Insulin",
         "reason": "Curated PubMed evidence records potentiation interaction language for Karela and Insulin in 1 abstract(s) (PMID 40306528), each confirmed by manual curator review.",
@@ -458,6 +517,7 @@
       {
         "level": "literature_verified",
         "label": "Literature-verified",
+        "reviewed_by": "human",
         "medicine_a": "Turmeric",
         "medicine_b": "Metformin",
         "reason": "Curated PubMed evidence records general_interaction interaction language for Turmeric and Metformin in 1 abstract(s) (PMID 29518605), each confirmed by manual curator review.",
@@ -476,6 +536,27 @@
         "level": "mechanism_based",
         "label": "Mechanism-based caution (not literature-verified)",
         "medicine_a": "Aloe vera",
+        "medicine_b": "Gliclazide",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Aloe vera",
         "medicine_b": "Glimepiride",
         "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
         "severity": null,
@@ -538,6 +619,48 @@
       {
         "level": "mechanism_based",
         "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Aloe vera",
+        "medicine_b": "Sitagliptin",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Amla",
+        "medicine_b": "Gliclazide",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
         "medicine_a": "Amla",
         "medicine_b": "Glimepiride",
         "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
@@ -582,6 +705,48 @@
         "label": "Mechanism-based caution (not literature-verified)",
         "medicine_a": "Amla",
         "medicine_b": "Pioglitazone",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Amla",
+        "medicine_b": "Sitagliptin",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Cinnamon",
+        "medicine_b": "Gliclazide",
         "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
         "severity": null,
         "caution_level": "high",
@@ -685,6 +850,48 @@
       {
         "level": "mechanism_based",
         "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Cinnamon",
+        "medicine_b": "Sitagliptin",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Fenugreek",
+        "medicine_b": "Gliclazide",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
         "medicine_a": "Fenugreek",
         "medicine_b": "Glimepiride",
         "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
@@ -761,6 +968,56 @@
             "tags": [
               "hypoglycemic",
               "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Fenugreek",
+        "medicine_b": "Sitagliptin",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Garlic",
+        "medicine_b": "Gliclazide",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended. Speeding up the liver enzyme that clears the medicine can let its blood level fall.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          },
+          {
+            "rule_id": "rule-009",
+            "tags": [
+              "cyp_inducer",
+              "cyp_substrate"
             ],
             "level": "high"
           }
@@ -861,6 +1118,48 @@
             "tags": [
               "cyp_inducer",
               "cyp_substrate"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Garlic",
+        "medicine_b": "Sitagliptin",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Giloy",
+        "medicine_b": "Gliclazide",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
             ],
             "level": "high"
           }
@@ -961,6 +1260,48 @@
       {
         "level": "mechanism_based",
         "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Giloy",
+        "medicine_b": "Sitagliptin",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Gymnema",
+        "medicine_b": "Gliclazide",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
         "medicine_a": "Gymnema",
         "medicine_b": "Glimepiride",
         "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
@@ -1045,6 +1386,48 @@
       {
         "level": "mechanism_based",
         "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Gymnema",
+        "medicine_b": "Sitagliptin",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Karela",
+        "medicine_b": "Gliclazide",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
         "medicine_a": "Karela",
         "medicine_b": "Glimepiride",
         "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
@@ -1089,6 +1472,48 @@
         "label": "Mechanism-based caution (not literature-verified)",
         "medicine_a": "Karela",
         "medicine_b": "Pioglitazone",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Karela",
+        "medicine_b": "Sitagliptin",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Moringa",
+        "medicine_b": "Gliclazide",
         "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
         "severity": null,
         "caution_level": "high",
@@ -1192,6 +1617,48 @@
       {
         "level": "mechanism_based",
         "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Moringa",
+        "medicine_b": "Sitagliptin",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Neem",
+        "medicine_b": "Gliclazide",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
         "medicine_a": "Neem",
         "medicine_b": "Glimepiride",
         "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
@@ -1268,6 +1735,56 @@
             "tags": [
               "hypoglycemic",
               "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Neem",
+        "medicine_b": "Sitagliptin",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Turmeric",
+        "medicine_b": "Gliclazide",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended. Slowing the liver enzyme that clears the medicine can let its blood level climb.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
+            ],
+            "level": "high"
+          },
+          {
+            "rule_id": "rule-008",
+            "tags": [
+              "cyp_inhibitor",
+              "cyp_substrate"
             ],
             "level": "high"
           }
@@ -1347,6 +1864,27 @@
             "tags": [
               "cyp_inhibitor",
               "cyp_substrate"
+            ],
+            "level": "high"
+          }
+        ]
+      },
+      {
+        "level": "mechanism_based",
+        "label": "Mechanism-based caution (not literature-verified)",
+        "medicine_a": "Turmeric",
+        "medicine_b": "Sitagliptin",
+        "reason": "Both lower blood sugar, so taken together they can push it lower than intended.",
+        "severity": null,
+        "caution_level": "high",
+        "against_current_medicine": false,
+        "citations": [],
+        "rules": [
+          {
+            "rule_id": "rule-001",
+            "tags": [
+              "hypoglycemic",
+              "hypoglycemic"
             ],
             "level": "high"
           }
@@ -1354,8 +1892,8 @@
       }
     ],
     "combination_summary": {
-      "pairs_checked": 44,
-      "warnings_listed": 44,
+      "pairs_checked": 66,
+      "warnings_listed": 66,
       "pairs_with_no_finding_not_listed": 0,
       "note": "Checked: every suggested herb against every suggested drug, and every suggestion against each medicine you said you already take. Suggestion pairs with no documented interaction and no mechanism rule are counted here rather than listed. Absence of a listing is not a safety claim."
     },

@@ -77,7 +77,7 @@ DISCLAIMER = (
 )
 
 OUT_OF_SCOPE_NOTE = (
-    "This database only covers the conditions its 40 Ayurvedic herbs and 13 conventional "
+    "This database only covers the conditions its 45 Ayurvedic herbs and 18 conventional "
     "drugs are recorded for. What you described is outside that, so no options are listed "
     "rather than a guess being offered."
 )
@@ -259,9 +259,13 @@ def _literature_warning(record, name_a, name_b, against_current):
     # Deduplicated by PMID and sentence: hdi.extract legitimately emits the same
     # trigger phrase twice from one abstract, so the curated set holds repeated
     # rows for a pair. Printing a citation twice would read as two sources.
+    # A record decided by AI verdicts (hdi.ai_curate) cites its AI-verified
+    # sentences and says so in its label; any other cites human-verified ones.
+    by_ai = (record.get("evidence_basis") or "").startswith("ai_")
+    wanted = "ai_verified" if by_ai else "human_verified"
     citations, seen = [], set()
     for evidence in record.get("evidence", []):
-        if evidence["confidence"] != "human_verified":
+        if evidence["confidence"] != wanted:
             continue
         key = (evidence["pmid"], evidence["evidence_sentence"])
         if key in seen:
@@ -276,7 +280,11 @@ def _literature_warning(record, name_a, name_b, against_current):
         )
     return {
         "level": LEVEL_LITERATURE_VERIFIED,
-        "label": LEVEL_LABELS[LEVEL_LITERATURE_VERIFIED],
+        "label": (
+            "Literature-verified by AI (Gemini), not reviewed by a human"
+            if by_ai else LEVEL_LABELS[LEVEL_LITERATURE_VERIFIED]
+        ),
+        "reviewed_by": "ai" if by_ai else "human",
         "medicine_a": name_a,
         "medicine_b": name_b,
         "reason": record["description"],
@@ -670,7 +678,7 @@ def recommend(conn, text=None, current_medicines=None, cautions=None, condition_
         notes.append(
             "These were not recognised and were not checked for interactions: "
             + ", ".join(unresolved)
-            + ". Only the 40 herbs and 13 drugs in this database can be checked."
+            + ". Only the 45 herbs and 18 drugs in this database can be checked."
         )
     if ambiguous:
         notes.append(

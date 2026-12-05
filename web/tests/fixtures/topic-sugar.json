@@ -12,6 +12,20 @@
     "conventional_use": [
       {
         "medicine": {
+          "id": "drug-gliclazide",
+          "name": "Gliclazide",
+          "category": "allopathic",
+          "medicine_type": "drug"
+        },
+        "use_type": "conventional_use",
+        "description": "Prompting the pancreas to release more insulin in type 2 diabetes.",
+        "evidence_level": "limited",
+        "source": "general_knowledge: not approved in the United States, so openFDA holds no label; this row rests on established pharmacology of the sulfonylurea class and its international product information",
+        "source_url": null,
+        "last_verified": "2026-12-05"
+      },
+      {
+        "medicine": {
           "id": "drug-glimepiride",
           "name": "Glimepiride",
           "category": "allopathic",
@@ -22,7 +36,7 @@
         "evidence_level": "limited",
         "source": "fetched_source: openFDA SPL label, set_id 0003458f-352a-46fa-9d99-230daa76ae29 effective 20241113 (data/raw/openfda_labels.json)",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       },
       {
         "medicine": {
@@ -36,7 +50,7 @@
         "evidence_level": "limited",
         "source": "fetched_source: openFDA SPL label, set_id b60e8dd0-1d48-4dc9-87fd-e14675255e8c effective 20260701 (data/raw/openfda_labels.json)",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       },
       {
         "medicine": {
@@ -50,7 +64,7 @@
         "evidence_level": "limited",
         "source": "fetched_source: openFDA SPL label, set_id 011de1a5-1ac0-4831-9e8d-26ec79ba2205 effective 20240821 (data/raw/openfda_labels.json)",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       },
       {
         "medicine": {
@@ -64,7 +78,21 @@
         "evidence_level": "limited",
         "source": "fetched_source: openFDA SPL label, set_id 0331400c-b163-4856-bfb0-965470247cb3 effective 20250517 (data/raw/openfda_labels.json)",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
+      },
+      {
+        "medicine": {
+          "id": "drug-sitagliptin",
+          "name": "Sitagliptin",
+          "category": "allopathic",
+          "medicine_type": "drug"
+        },
+        "use_type": "conventional_use",
+        "description": "Helping the body release insulin after meals in type 2 diabetes, alongside diet and exercise.",
+        "evidence_level": "limited",
+        "source": "fetched_source: openFDA SPL label, set_id 194c3718-5eb5-4cf5-85d0-2bb1ed8293b8 effective 20260708 (data/raw/openfda_labels.json)",
+        "source_url": null,
+        "last_verified": "2026-12-05"
       }
     ],
     "traditional_use": [],
@@ -81,7 +109,7 @@
         "evidence_level": "limited",
         "source": "repo_abstract: PMID 22198821 (randomised double-blind placebo-controlled trial in type 2 diabetes)",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       },
       {
         "medicine": {
@@ -95,7 +123,7 @@
         "evidence_level": "insufficient",
         "source": "repo_abstract: PMID 21394805 and PMID 19761040 (glycaemic, animal); antiplatelet tag from PMID 24291054, a human study alongside clopidogrel and aspirin",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       },
       {
         "medicine": {
@@ -109,7 +137,7 @@
         "evidence_level": "limited",
         "source": "repo_abstract: PMID 19930003 (review of randomised controlled trials)",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       },
       {
         "medicine": {
@@ -123,7 +151,7 @@
         "evidence_level": "insufficient",
         "source": "repo_abstract: PMID 17392143; PMID 20448850",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       },
       {
         "medicine": {
@@ -137,7 +165,7 @@
         "evidence_level": "insufficient",
         "source": "repo_abstract: PMID 16801983 (glycaemic); warfarin interaction curator-confirmed in this project (PMID 10675182, 19719333, 21919844)",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       },
       {
         "medicine": {
@@ -151,7 +179,7 @@
         "evidence_level": "insufficient",
         "source": "repo_abstract: PMID 1529024 and PMID 19520137 (glycaemic, animal); the hepatotoxic_risk tag rests on published Indian case series and is general knowledge, not on an abstract in this corpus",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       },
       {
         "medicine": {
@@ -165,7 +193,7 @@
         "evidence_level": "insufficient",
         "source": "repo_abstract: PMID 23852298; PMID 23569923",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       },
       {
         "medicine": {
@@ -179,7 +207,7 @@
         "evidence_level": "limited",
         "source": "repo_abstract: PMID 15521566 (human NIDDM study of hypoglycemic effect alongside oral antidiabetic drugs); PMID 19904502",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       },
       {
         "medicine": {
@@ -193,7 +221,7 @@
         "evidence_level": "insufficient",
         "source": "repo_abstract: PMID 26124050 and PMID 29175792 (glycaemic); blood-pressure tag from PMID 32412306",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       },
       {
         "medicine": {
@@ -207,7 +235,7 @@
         "evidence_level": "insufficient",
         "source": "repo_abstract: PMID 10617075; PMID 19389871",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       },
       {
         "medicine": {
@@ -221,7 +249,7 @@
         "evidence_level": "insufficient",
         "source": "repo_abstract: PMID 29518605 (curator-confirmed metformin interaction in this project); antiplatelet tag from PMID 16112857 and PMID 20158382",
         "source_url": null,
-        "last_verified": "2026-11-30"
+        "last_verified": "2026-12-05"
       }
     ]
   }

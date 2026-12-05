@@ -1,0 +1,33 @@
+{
+  "generated_at": "2026-12-05T18:50:34Z",
+  "model": "gemini-3.5-flash-lite",
+  "models_used": {
+    "gemini-3.5-flash-lite": 79,
+    "gemini-flash-latest": 4,
+    "gemini-flash-lite-latest": 1
+  },
+  "rows": 84,
+  "agreements": 71,
+  "agreement": 0.8452,
+  "cohen_kappa": 0.6679,
+  "confusion_matrix_human_by_ai": {
+    "confirmed": {
+      "confirmed": 21,
+      "rejected": 6,
+      "unclear": 1
+    },
+    "rejected": {
+      "confirmed": 2,
+      "rejected": 50,
+      "unclear": 0
+    },
+    "unclear": {
+      "confirmed": 0,
+      "rejected": 4,
+      "unclear": 0
+    }
+  },
+  "confirmed_precision": 0.913,
+  "confirmed_recall": 0.75,
+  "method": "The model was given each human-reviewed candidate row from data/processed/curation_sheet.csv (pair, trigger, negation flag, evidence sentence, paper title) without the human verdict, under the same rules as docs/CURATION_GUIDE.md. Its verdicts are compared with the human ones; the per-row comparison is data/processed/ai_agreement_rows.csv."
+}

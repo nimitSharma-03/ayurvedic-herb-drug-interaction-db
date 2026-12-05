@@ -18,10 +18,10 @@
     "category": "all",
     "status_filter": null,
     "counts": {
-      "interaction_found": 2,
-      "no_documented_interaction": 38
+      "interaction_found": 3,
+      "no_documented_interaction": 42
     },
-    "count": 40,
+    "count": 45,
     "results": [
       {
         "id": "int-garlic-warfarin",
@@ -38,7 +38,7 @@
         "evidence_basis": "10 curator-confirmed sentence(s) across 4 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -67,7 +67,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "10675182",
@@ -77,7 +78,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "10675182",
@@ -87,7 +89,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "10675182",
@@ -97,7 +100,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "15916450",
@@ -107,7 +111,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Cases have been published reporting enhanced anticoagulation and bleeding when patients on long-term warfarin therapy also took Salvia miltiorrhiza (danshen). Allium sativum (garlic) decreased the area under the plasma concentration-time curve (AUC) and maximum plasma concentration of saquinavir, but not ritonavir and paracetamol (acetaminophen), in volunteers. A. sativum increased the clotting time and international normalised ratio of warfarin and caused hypoglycaemia when taken with chlorpropamide.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/15916450/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/15916450/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "19719333",
@@ -117,7 +122,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Kava (Piper methysticum) increases the clearance of chlorzoxazone (a CYP2E1 substrate) and may interact with alprazolam, levodopa and paroxetine. Garlic (Allium sativum) interacts with chlorpropamide, fluindione, ritonavir and warfarin; it also reduces plasma concentrations of chlorzoxazone (a CYP2E1 probe). Echinacea might affect the clearance of caffeine (a CYP1A2 probe) and midazolam (a CYP3A4 probe).",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "19719333",
@@ -127,7 +133,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Garlic (Allium sativum) interacts with chlorpropamide, fluindione, ritonavir and warfarin; it also reduces plasma concentrations of chlorzoxazone (a CYP2E1 probe). Echinacea might affect the clearance of caffeine (a CYP1A2 probe) and midazolam (a CYP3A4 probe). No interactions have been reported for saw palmetto (Serenoa repens).",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "19719333",
@@ -137,7 +144,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Ginseng (Panax ginseng) may interact with phenelzine and warfarin. Kava (Piper methysticum) increases the clearance of chlorzoxazone (a CYP2E1 substrate) and may interact with alprazolam, levodopa and paroxetine. Garlic (Allium sativum) interacts with chlorpropamide, fluindione, ritonavir and warfarin; it also reduces plasma concentrations of chlorzoxazone (a CYP2E1 probe).",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "19719333",
@@ -147,7 +155,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Kava (Piper methysticum) increases the clearance of chlorzoxazone (a CYP2E1 substrate) and may interact with alprazolam, levodopa and paroxetine. Garlic (Allium sativum) interacts with chlorpropamide, fluindione, ritonavir and warfarin; it also reduces plasma concentrations of chlorzoxazone (a CYP2E1 probe). Echinacea might affect the clearance of caffeine (a CYP1A2 probe) and midazolam (a CYP3A4 probe).",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "21919844",
@@ -157,7 +166,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Herbal medicines that are reported to interact with drugs include garlic (Allium sativum), ginger (Zingiber officinale), ginkgo (Ginkgo biloba), ginseng (Panax ginseng), and St. John's wort (Hypericum perforatum). For example, garlic has been shown to increase the clotting time and international normalized ratio (INR) of warfarin, cause hypoglycaemia when taken with chlorpropamide, and reduce the area under the plasma concentration-time curve (AUC) and maximum concentration of saquinavir in humans. Similarly, case reports have demonstrated that ginkgo may potentiate bleeding when combined with warfarin or aspirin, increases blood pressure when combined with thiazide diuretics, and has even led to a coma when combined with trazodone, a serotonin antagonist and reuptake inhibitor used to treat depression.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/21919844/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/21919844/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "21919844",
@@ -167,7 +177,8 @@
             "confidence": "auto_extracted",
             "verdict": "unclear",
             "evidence_sentence": "Drugs that have a high potential to interact with herbal medicines usually have a narrow therapeutic index, including warfarin, digoxin, cyclosporine, tacrolimus, amitriptyline, midazolam, indinavir, and irinotecan. Many of them are substrates of cytochrome P450s (CYPs) and/or P-glycoprotein (P-gp). Herbal medicines that are reported to interact with drugs include garlic (Allium sativum), ginger (Zingiber officinale), ginkgo (Ginkgo biloba), ginseng (Panax ginseng), and St. John's wort (Hypericum perforatum).",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/21919844/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/21919844/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "22292789",
@@ -177,7 +188,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Common herbal medicines that interact with drugs include St John's wort (Hypericum perforatum), ginkgo (Ginkgo biloba), ginger (Zingiber officinale), ginseng (Panax ginseng), and garlic (Allium sativum). For example, St John's wort significantly reduced the area under the plasma concentration-time curve (AUC) and blood concentrations of cyclosporine, midazolam, tacrolimus, amitriptyline, digoxin, indinavir, warfarin, phenprocoumon and theophylline. The common drugs that interact with herbal medicines include warfarin, midazolam, digoxin, amitriptyline, indinavir, cyclosporine, tacrolimus and irinotecan.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/22292789/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/22292789/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -207,6 +219,7 @@
             "25233607"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
           "not_a_safety_claim": false,
           "note": null
         }
@@ -226,7 +239,7 @@
         "evidence_basis": "4 curator-confirmed sentence(s) across 2 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -255,7 +268,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Warfarin, a widely prescribed anticoagulant, is highly effective for various coagulation disorders. However, its efficacy is limited by a narrow therapeutic index and frequent drug interactions, especially those involving metabolism by Cytochrome P450 (CYP450) enzymes. Piperine, found in black and long pepper, possesses blood-thinning properties and has been observed to inhibit CYP3A and CYP2C enzymes linked to warfarin metabolism.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/38807873/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/38807873/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "38807873",
@@ -265,7 +279,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Warfarin, a widely prescribed anticoagulant, is highly effective for various coagulation disorders. However, its efficacy is limited by a narrow therapeutic index and frequent drug interactions, especially those involving metabolism by Cytochrome P450 (CYP450) enzymes. Piperine, found in black and long pepper, possesses blood-thinning properties and has been observed to inhibit CYP3A and CYP2C enzymes linked to warfarin metabolism.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/38807873/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/38807873/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "42066825",
@@ -275,7 +290,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Probable interaction between warfarin and a toothache solution containing Piper longum L. leading to ischemic stroke: a case report. Both warfarin and Chinese patent medicine (CPM) are frequently prescribed medications that may have a potential interaction that can go unnoticed. To report a clinical case of a probable interaction between warfarin and a toothache solution containing Piper longum L., which led to ischemic stroke.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/42066825/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/42066825/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "42066825",
@@ -285,7 +301,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Causal assessment showed a probable interaction between the interaction of warfarin and a toothache solution containing Piper longum and the ischemic stroke. The potential interaction between warfarin and Piper longum should be recognized to prevent adverse outcomes in patients receiving warfarin therapy.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/42066825/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/42066825/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -306,6 +323,99 @@
             "42066825"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
+          "not_a_safety_claim": false,
+          "note": null
+        }
+      },
+      {
+        "id": "int-kalonji-warfarin",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "interaction_found",
+        "interaction_type": "general_interaction",
+        "severity": "minor",
+        "severity_basis": "derived_from_curated_trigger_group",
+        "description": "PubMed evidence records general_interaction interaction language for Kalonji and Warfarin in 1 abstract(s) (PMID 35921950). AI-verified: a language model (Google Gemini) judged these sentences under the project's curation rules; no human has reviewed them.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "limited",
+        "evidence_basis": "ai_confirmed_from_pubmed_abstracts_not_human_reviewed: 1 AI-confirmed sentence(s) across 1 distinct PMID(s); capped at 'limited' because no human reviewed them",
+        "source": "data/processed/ai_curation.csv (hdi.ai_curate, Google Gemini)",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "drug-warfarin",
+          "name": "Warfarin",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Warfarin",
+          "scientific_name": null,
+          "drug_class": "Anticoagulants"
+        },
+        "medicine_b": {
+          "id": "herb-kalonji",
+          "name": "Kalonji",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Nigella sativa",
+          "drug_class": null
+        },
+        "interaction_found": true,
+        "evidence": [
+          {
+            "pmid": "35921950",
+            "trigger_matched": "drug interaction",
+            "trigger_group": "general_interaction",
+            "negated": false,
+            "confidence": "ai_verified",
+            "verdict": "confirmed",
+            "evidence_sentence": "Potential food-drug interaction risk of thymoquinone with warfarin. Thymoquinone, predominant bioactive compound in Nigella sativa L. (N.sativa) oil, may inhibit the activity of cytochrome P450 2C9 (CYP2C9).",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/35921950/",
+            "reviewed_by": "ai"
+          },
+          {
+            "pmid": "35921950",
+            "trigger_matched": "cyp2c9",
+            "trigger_group": "pharmacokinetic",
+            "negated": false,
+            "confidence": "auto_extracted",
+            "verdict": "unclear",
+            "evidence_sentence": "Potential food-drug interaction risk of thymoquinone with warfarin. Thymoquinone, predominant bioactive compound in Nigella sativa L. (N.sativa) oil, may inhibit the activity of cytochrome P450 2C9 (CYP2C9). However, it is not clear whether thymoquinone can affect the pharmacokinetic behavior of warfarin.",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/35921950/",
+            "reviewed_by": "ai"
+          },
+          {
+            "pmid": "35921950",
+            "trigger_matched": "cytochrome p450",
+            "trigger_group": "pharmacokinetic",
+            "negated": false,
+            "confidence": "auto_extracted",
+            "verdict": "unclear",
+            "evidence_sentence": "Potential food-drug interaction risk of thymoquinone with warfarin. Thymoquinone, predominant bioactive compound in Nigella sativa L. (N.sativa) oil, may inhibit the activity of cytochrome P450 2C9 (CYP2C9). However, it is not clear whether thymoquinone can affect the pharmacokinetic behavior of warfarin.",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/35921950/",
+            "reviewed_by": "ai"
+          }
+        ],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "ai_verified",
+          "confidence_label": "AI-verified (Gemini), not reviewed by a human",
+          "evidence_level": "limited",
+          "citations": [
+            "35921950"
+          ],
+          "citations_role": "ai_confirmed",
+          "screened_count": 2,
+          "screened_pmids": [
+            "20171066",
+            "35921950"
+          ],
+          "human_reviewed": false,
+          "ai_reviewed": true,
           "not_a_safety_claim": false,
           "note": null
         }
@@ -325,7 +435,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -358,6 +468,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -377,7 +488,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -412,6 +523,7 @@
             "37576860"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -431,7 +543,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -464,6 +576,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -483,7 +596,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -516,6 +629,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -535,7 +649,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -568,6 +682,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -587,7 +702,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -620,6 +735,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -639,7 +755,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -672,6 +788,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -691,7 +808,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -724,6 +841,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -743,7 +861,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -778,6 +896,7 @@
             "15916450"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -797,7 +916,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -832,6 +951,7 @@
             "25233607"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -851,7 +971,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -884,6 +1004,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -903,7 +1024,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -936,6 +1057,60 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
+      },
+      {
+        "id": "int-daruharidra-warfarin",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "no_documented_interaction",
+        "interaction_type": null,
+        "severity": "none_documented",
+        "severity_basis": null,
+        "description": "A PubMed search for Daruharidra and Warfarin returned no abstracts. No documented interaction was found in the available sources.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "insufficient",
+        "evidence_basis": "pubmed_search_returned_no_abstracts",
+        "source": "data/raw/raw_abstracts.progress.json",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "drug-warfarin",
+          "name": "Warfarin",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Warfarin",
+          "scientific_name": null,
+          "drug_class": "Anticoagulants"
+        },
+        "medicine_b": {
+          "id": "herb-daruharidra",
+          "name": "Daruharidra",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Berberis aristata",
+          "drug_class": null
+        },
+        "interaction_found": false,
+        "evidence": [],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -955,7 +1130,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -990,6 +1165,7 @@
             "6578721"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1009,7 +1185,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1042,6 +1218,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1061,7 +1238,7 @@
         "evidence_basis": "curator_reviewed_and_rejected_candidate_evidence",
         "source": "data/processed/curation_sheet.csv",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1090,7 +1267,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Drugs that have a high potential to interact with herbal medicines usually have a narrow therapeutic index, including warfarin, digoxin, cyclosporine, tacrolimus, amitriptyline, midazolam, indinavir, and irinotecan. Many of them are substrates of cytochrome P450s (CYPs) and/or P-glycoprotein (P-gp). Herbal medicines that are reported to interact with drugs include garlic (Allium sativum), ginger (Zingiber officinale), ginkgo (Ginkgo biloba), ginseng (Panax ginseng), and St. John's wort (Hypericum perforatum).",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/21919844/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/21919844/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "21919844",
@@ -1100,7 +1278,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Herbal medicines that are reported to interact with drugs include garlic (Allium sativum), ginger (Zingiber officinale), ginkgo (Ginkgo biloba), ginseng (Panax ginseng), and St. John's wort (Hypericum perforatum). For example, garlic has been shown to increase the clotting time and international normalized ratio (INR) of warfarin, cause hypoglycaemia when taken with chlorpropamide, and reduce the area under the plasma concentration-time curve (AUC) and maximum concentration of saquinavir in humans. Similarly, case reports have demonstrated that ginkgo may potentiate bleeding when combined with warfarin or aspirin, increases blood pressure when combined with thiazide diuretics, and has even led to a coma when combined with trazodone, a serotonin antagonist and reuptake inhibitor used to treat depression.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/21919844/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/21919844/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "22292789",
@@ -1110,7 +1289,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Common herbal medicines that interact with drugs include St John's wort (Hypericum perforatum), ginkgo (Ginkgo biloba), ginger (Zingiber officinale), ginseng (Panax ginseng), and garlic (Allium sativum). For example, St John's wort significantly reduced the area under the plasma concentration-time curve (AUC) and blood concentrations of cyclosporine, midazolam, tacrolimus, amitriptyline, digoxin, indinavir, warfarin, phenprocoumon and theophylline. The common drugs that interact with herbal medicines include warfarin, midazolam, digoxin, amitriptyline, indinavir, cyclosporine, tacrolimus and irinotecan.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/22292789/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/22292789/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -1133,6 +1313,62 @@
             "38465436"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
+      },
+      {
+        "id": "int-gokshura-warfarin",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "no_documented_interaction",
+        "interaction_type": null,
+        "severity": "none_documented",
+        "severity_basis": null,
+        "description": "1 PubMed abstract(s) for Gokshura and Warfarin were screened and none contained interaction-trigger language. No documented interaction was found in the available sources.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "limited",
+        "evidence_basis": "abstracts_screened_no_interaction_language_found",
+        "source": "data/raw/raw_abstracts.json via hdi.extract",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "drug-warfarin",
+          "name": "Warfarin",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Warfarin",
+          "scientific_name": null,
+          "drug_class": "Anticoagulants"
+        },
+        "medicine_b": {
+          "id": "herb-gokshura",
+          "name": "Gokshura",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Tribulus terrestris",
+          "drug_class": null
+        },
+        "interaction_found": false,
+        "evidence": [],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "searched_no_finding",
+          "confidence_label": "Searched; no interaction language found",
+          "evidence_level": "limited",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "22864323"
+          ],
+          "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1152,7 +1388,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1185,6 +1421,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1204,7 +1441,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1237,6 +1474,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1256,7 +1494,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1289,6 +1527,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1308,7 +1547,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1341,6 +1580,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1360,7 +1600,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1395,6 +1635,7 @@
             "16635739"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1414,7 +1655,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1447,6 +1688,60 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
+      },
+      {
+        "id": "int-kapikacchu-warfarin",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "no_documented_interaction",
+        "interaction_type": null,
+        "severity": "none_documented",
+        "severity_basis": null,
+        "description": "A PubMed search for Kapikacchu and Warfarin returned no abstracts. No documented interaction was found in the available sources.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "insufficient",
+        "evidence_basis": "pubmed_search_returned_no_abstracts",
+        "source": "data/raw/raw_abstracts.progress.json",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "drug-warfarin",
+          "name": "Warfarin",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Warfarin",
+          "scientific_name": null,
+          "drug_class": "Anticoagulants"
+        },
+        "medicine_b": {
+          "id": "herb-kapikacchu",
+          "name": "Kapikacchu",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Mucuna pruriens",
+          "drug_class": null
+        },
+        "interaction_found": false,
+        "evidence": [],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1466,7 +1761,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1501,6 +1796,7 @@
             "32833304"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1520,7 +1816,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1553,6 +1849,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1572,7 +1869,7 @@
         "evidence_basis": "curator_reviewed_and_rejected_candidate_evidence",
         "source": "data/processed/curation_sheet.csv",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1601,7 +1898,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "10675182",
@@ -1611,7 +1909,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "10675182",
@@ -1621,7 +1920,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "10675182",
@@ -1631,7 +1931,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -1655,6 +1956,60 @@
             "32933552"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
+          "not_a_safety_claim": true,
+          "note": "A search with no finding. This is not a safety claim."
+        }
+      },
+      {
+        "id": "int-mandukaparni-warfarin",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "no_documented_interaction",
+        "interaction_type": null,
+        "severity": "none_documented",
+        "severity_basis": null,
+        "description": "A PubMed search for Mandukaparni and Warfarin returned no abstracts. No documented interaction was found in the available sources.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "insufficient",
+        "evidence_basis": "pubmed_search_returned_no_abstracts",
+        "source": "data/raw/raw_abstracts.progress.json",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "drug-warfarin",
+          "name": "Warfarin",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Warfarin",
+          "scientific_name": null,
+          "drug_class": "Anticoagulants"
+        },
+        "medicine_b": {
+          "id": "herb-mandukaparni",
+          "name": "Mandukaparni",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Centella asiatica",
+          "drug_class": null
+        },
+        "interaction_found": false,
+        "evidence": [],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "not_documented",
+          "label": "No documented interaction",
+          "confidence": "no_abstracts",
+          "confidence_label": "Searched; PubMed returned no abstracts",
+          "evidence_level": "insufficient",
+          "citations": [],
+          "citations_role": "curator_reviewed",
+          "screened_count": 0,
+          "screened_pmids": [],
+          "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1674,7 +2029,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1707,6 +2062,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1726,7 +2082,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1759,6 +2115,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1778,7 +2135,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1811,6 +2168,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1830,7 +2188,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1863,6 +2221,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1882,7 +2241,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1915,6 +2274,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1934,7 +2294,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -1967,6 +2327,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -1986,7 +2347,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -2019,6 +2380,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -2038,7 +2400,7 @@
         "evidence_basis": "curator_reviewed_and_rejected_candidate_evidence",
         "source": "data/processed/curation_sheet.csv",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -2067,7 +2429,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "10675182",
@@ -2077,7 +2440,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "10675182",
@@ -2087,7 +2451,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "10675182",
@@ -2097,7 +2462,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -2116,6 +2482,7 @@
             "10675182"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -2135,7 +2502,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -2168,6 +2535,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -2187,7 +2555,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -2220,6 +2588,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -2239,7 +2608,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -2274,6 +2643,7 @@
             "33378958"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -2293,7 +2663,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -2326,6 +2696,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -2345,7 +2716,7 @@
         "evidence_basis": "abstracts_screened_no_interaction_language_found",
         "source": "data/raw/raw_abstracts.json via hdi.extract",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -2380,6 +2751,7 @@
             "33774945"
           ],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }
@@ -2399,7 +2771,7 @@
         "evidence_basis": "pubmed_search_returned_no_abstracts",
         "source": "data/raw/raw_abstracts.progress.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -2432,6 +2804,7 @@
           "screened_count": 0,
           "screened_pmids": [],
           "human_reviewed": false,
+          "ai_reviewed": false,
           "not_a_safety_claim": true,
           "note": "A search with no finding. This is not a safety claim."
         }

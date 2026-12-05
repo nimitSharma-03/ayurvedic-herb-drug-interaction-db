@@ -6,7 +6,7 @@
   },
   "status": 200,
   "response": {
-    "count": 13,
+    "count": 18,
     "category": "allopathic",
     "limit": 100,
     "offset": 0,
@@ -19,6 +19,15 @@
         "generic_name": "Amlodipine",
         "scientific_name": null,
         "drug_class": "Cardiovascular"
+      },
+      {
+        "id": "drug-apixaban",
+        "name": "Apixaban",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "generic_name": "Apixaban",
+        "scientific_name": null,
+        "drug_class": "Anticoagulants"
       },
       {
         "id": "drug-aspirin",
@@ -39,6 +48,15 @@
         "drug_class": "Cardiovascular"
       },
       {
+        "id": "drug-atorvastatin",
+        "name": "Atorvastatin",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "generic_name": "Atorvastatin",
+        "scientific_name": null,
+        "drug_class": "Cardiovascular"
+      },
+      {
         "id": "drug-clopidogrel",
         "name": "Clopidogrel",
         "category": "allopathic",
@@ -55,6 +73,15 @@
         "generic_name": "Digoxin",
         "scientific_name": null,
         "drug_class": "Cardiovascular"
+      },
+      {
+        "id": "drug-gliclazide",
+        "name": "Gliclazide",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "generic_name": "Gliclazide",
+        "scientific_name": null,
+        "drug_class": "Antidiabetics"
       },
       {
         "id": "drug-glimepiride",
@@ -116,6 +143,24 @@
         "category": "allopathic",
         "medicine_type": "drug",
         "generic_name": "Pioglitazone",
+        "scientific_name": null,
+        "drug_class": "Antidiabetics"
+      },
+      {
+        "id": "drug-rivaroxaban",
+        "name": "Rivaroxaban",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "generic_name": "Rivaroxaban",
+        "scientific_name": null,
+        "drug_class": "Anticoagulants"
+      },
+      {
+        "id": "drug-sitagliptin",
+        "name": "Sitagliptin",
+        "category": "allopathic",
+        "medicine_type": "drug",
+        "generic_name": "Sitagliptin",
         "scientific_name": null,
         "drug_class": "Antidiabetics"
       },

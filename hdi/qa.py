@@ -139,9 +139,16 @@ def _citations(pmids):
 
 
 def _quotes(record):
-    """Up to two curator-confirmed sentences, quoted as stored, with their PMID."""
+    """Up to two confirmed sentences the verdict rests on, quoted as stored, with their PMID.
+
+    For a pair decided by the AI reviewer those are its AI-confirmed sentences,
+    and the verdict block (ai_reviewed) says so.
+    """
+    by_ai = bool(record.get("verdict", {}).get("ai_reviewed"))
     quotes, seen = [], set()
     for row in record.get("evidence", []):
+        if (row.get("reviewed_by") == "ai") != by_ai:
+            continue
         if row.get("verdict") != "confirmed" or row["pmid"] in seen:
             continue
         seen.add(row["pmid"])
@@ -200,10 +207,17 @@ def _medicine_answer(conn, medicine):
     none_found = counts.get(db.STATUS_NO_DOCUMENTED_INTERACTION, 0)
     unclear = counts.get(db.STATUS_INSUFFICIENT_EVIDENCE, 0)
     if found:
-        names = ", ".join(entry["other"]["name"] for entry in listed)
+        names = ", ".join(
+            entry["other"]["name"] + (" (AI-verified, not human-reviewed)"
+                                      if entry["verdict"].get("ai_reviewed") else "")
+            for entry in listed
+        )
+        by_ai = sum(1 for record in documented if record["verdict"].get("ai_reviewed"))
         statement = (
-            f"{medicine['name']} has {found} curator-confirmed documented interaction(s) "
-            f"in this database: {names}."
+            f"{medicine['name']} has {found} documented interaction(s) in this database"
+            + (f" ({found - by_ai} curator-confirmed, {by_ai} AI-verified)" if by_ai else
+               ", each curator-confirmed")
+            + f": {names}."
         )
     else:
         statement = (

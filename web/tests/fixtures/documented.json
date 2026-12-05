@@ -7,7 +7,7 @@
   "status": 200,
   "response": {
     "pair_kind": null,
-    "count": 10,
+    "count": 16,
     "results": [
       {
         "id": "int-garlic-warfarin",
@@ -24,7 +24,7 @@
         "evidence_basis": "10 curator-confirmed sentence(s) across 4 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -53,7 +53,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "10675182",
@@ -63,7 +64,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "10675182",
@@ -73,7 +75,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "10675182",
@@ -83,7 +86,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Concurrent use of herbs may mimic, magnify, or oppose the effect of drugs. Plausible cases of herb-drug interactions include: bleeding when warfarin is combined with ginkgo (Ginkgo biloba), garlic (Allium sativum), dong quai (Angelica sinensis), or danshen (Salvia miltiorrhiza); mild serotonin syndrome in patients who mix St John's wort (Hypericum perforatum) with serotonin-reuptake inhibitors; decreased bioavailability of digoxin, theophylline, cyclosporin, and phenprocoumon when these drugs are combined with St John's wort; induction of mania in depressed patients who mix antidepressants and Panax ginseng; exacerbation of extrapyramidal effects with neuroleptic drugs and betel nut (Areca catechu); increased risk of hypertension when tricyclic antidepressants are combined with yohimbine (Pausinystalia yohimbe); potentiation of oral and topical corticosteroids by liquorice (Glycyrrhiza glabra); decreased blood concentrations of prednisolone when taken with the Chinese herbal product xaio chai hu tang (sho-salko-to); and decreased concentrations of phenytoin when combined with the Ayurvedic syrup shankhapushpi. Anthranoid-containing plants (including senna [Cassia senna] and cascara [Rhamnus purshiana]) and soluble fibres (including guar gum and psyllium) can decrease the absorption of drugs.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/10675182/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "15916450",
@@ -93,7 +97,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Cases have been published reporting enhanced anticoagulation and bleeding when patients on long-term warfarin therapy also took Salvia miltiorrhiza (danshen). Allium sativum (garlic) decreased the area under the plasma concentration-time curve (AUC) and maximum plasma concentration of saquinavir, but not ritonavir and paracetamol (acetaminophen), in volunteers. A. sativum increased the clotting time and international normalised ratio of warfarin and caused hypoglycaemia when taken with chlorpropamide.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/15916450/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/15916450/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "19719333",
@@ -103,7 +108,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Kava (Piper methysticum) increases the clearance of chlorzoxazone (a CYP2E1 substrate) and may interact with alprazolam, levodopa and paroxetine. Garlic (Allium sativum) interacts with chlorpropamide, fluindione, ritonavir and warfarin; it also reduces plasma concentrations of chlorzoxazone (a CYP2E1 probe). Echinacea might affect the clearance of caffeine (a CYP1A2 probe) and midazolam (a CYP3A4 probe).",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "19719333",
@@ -113,7 +119,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Garlic (Allium sativum) interacts with chlorpropamide, fluindione, ritonavir and warfarin; it also reduces plasma concentrations of chlorzoxazone (a CYP2E1 probe). Echinacea might affect the clearance of caffeine (a CYP1A2 probe) and midazolam (a CYP3A4 probe). No interactions have been reported for saw palmetto (Serenoa repens).",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "19719333",
@@ -123,7 +130,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Ginseng (Panax ginseng) may interact with phenelzine and warfarin. Kava (Piper methysticum) increases the clearance of chlorzoxazone (a CYP2E1 substrate) and may interact with alprazolam, levodopa and paroxetine. Garlic (Allium sativum) interacts with chlorpropamide, fluindione, ritonavir and warfarin; it also reduces plasma concentrations of chlorzoxazone (a CYP2E1 probe).",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "19719333",
@@ -133,7 +141,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Kava (Piper methysticum) increases the clearance of chlorzoxazone (a CYP2E1 substrate) and may interact with alprazolam, levodopa and paroxetine. Garlic (Allium sativum) interacts with chlorpropamide, fluindione, ritonavir and warfarin; it also reduces plasma concentrations of chlorzoxazone (a CYP2E1 probe). Echinacea might affect the clearance of caffeine (a CYP1A2 probe) and midazolam (a CYP3A4 probe).",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/19719333/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "21919844",
@@ -143,7 +152,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Herbal medicines that are reported to interact with drugs include garlic (Allium sativum), ginger (Zingiber officinale), ginkgo (Ginkgo biloba), ginseng (Panax ginseng), and St. John's wort (Hypericum perforatum). For example, garlic has been shown to increase the clotting time and international normalized ratio (INR) of warfarin, cause hypoglycaemia when taken with chlorpropamide, and reduce the area under the plasma concentration-time curve (AUC) and maximum concentration of saquinavir in humans. Similarly, case reports have demonstrated that ginkgo may potentiate bleeding when combined with warfarin or aspirin, increases blood pressure when combined with thiazide diuretics, and has even led to a coma when combined with trazodone, a serotonin antagonist and reuptake inhibitor used to treat depression.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/21919844/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/21919844/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "21919844",
@@ -153,7 +163,8 @@
             "confidence": "auto_extracted",
             "verdict": "unclear",
             "evidence_sentence": "Drugs that have a high potential to interact with herbal medicines usually have a narrow therapeutic index, including warfarin, digoxin, cyclosporine, tacrolimus, amitriptyline, midazolam, indinavir, and irinotecan. Many of them are substrates of cytochrome P450s (CYPs) and/or P-glycoprotein (P-gp). Herbal medicines that are reported to interact with drugs include garlic (Allium sativum), ginger (Zingiber officinale), ginkgo (Ginkgo biloba), ginseng (Panax ginseng), and St. John's wort (Hypericum perforatum).",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/21919844/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/21919844/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "22292789",
@@ -163,7 +174,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Common herbal medicines that interact with drugs include St John's wort (Hypericum perforatum), ginkgo (Ginkgo biloba), ginger (Zingiber officinale), ginseng (Panax ginseng), and garlic (Allium sativum). For example, St John's wort significantly reduced the area under the plasma concentration-time curve (AUC) and blood concentrations of cyclosporine, midazolam, tacrolimus, amitriptyline, digoxin, indinavir, warfarin, phenprocoumon and theophylline. The common drugs that interact with herbal medicines include warfarin, midazolam, digoxin, amitriptyline, indinavir, cyclosporine, tacrolimus and irinotecan.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/22292789/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/22292789/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -193,6 +205,7 @@
             "25233607"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
           "not_a_safety_claim": false,
           "note": null
         }
@@ -212,7 +225,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-amlodipine",
           "name": "Amlodipine",
@@ -241,7 +254,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "In vivo pharmacokinetic interaction by ethanolic extract of Gymnema sylvestre with CYP2C9 (Tolbutamide), CYP3A4 (Amlodipine) and CYP1A2 (Phenacetin) in rats. Gymnema sylvestre (GS) is a medicinal herb used for diabetes mellitus (DM).",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29042257/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29042257/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "29042257",
@@ -251,7 +265,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "In vivo pharmacokinetic interaction by ethanolic extract of Gymnema sylvestre with CYP2C9 (Tolbutamide), CYP3A4 (Amlodipine) and CYP1A2 (Phenacetin) in rats. Gymnema sylvestre (GS) is a medicinal herb used for diabetes mellitus (DM).",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29042257/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29042257/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -270,6 +285,76 @@
             "29042257"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
+          "not_a_safety_claim": false,
+          "note": null
+        }
+      },
+      {
+        "id": "int-kalonji-clopidogrel",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "interaction_found",
+        "interaction_type": "pharmacokinetic",
+        "severity": "moderate",
+        "severity_basis": "derived_from_curated_trigger_group",
+        "description": "PubMed evidence records pharmacokinetic interaction language for Kalonji and Clopidogrel in 1 abstract(s) (PMID 34719359). AI-verified: a language model (Google Gemini) judged these sentences under the project's curation rules; no human has reviewed them.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "limited",
+        "evidence_basis": "ai_confirmed_from_pubmed_abstracts_not_human_reviewed: 1 AI-confirmed sentence(s) across 1 distinct PMID(s); capped at 'limited' because no human reviewed them",
+        "source": "data/processed/ai_curation.csv (hdi.ai_curate, Google Gemini)",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "drug-clopidogrel",
+          "name": "Clopidogrel",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Clopidogrel",
+          "scientific_name": null,
+          "drug_class": "Anticoagulants"
+        },
+        "medicine_b": {
+          "id": "herb-kalonji",
+          "name": "Kalonji",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Nigella sativa",
+          "drug_class": null
+        },
+        "interaction_found": true,
+        "evidence": [
+          {
+            "pmid": "34719359",
+            "trigger_matched": "plasma concentration",
+            "trigger_group": "pharmacokinetic",
+            "negated": false,
+            "confidence": "ai_verified",
+            "verdict": "confirmed",
+            "evidence_sentence": "Bleeding time was measured in various groups as a measure of the antiplatelet effect of clopidogrel. Area under the plasma concentration-time curves (AUC0-∞) of clopidogrel were 35.53 ±0.89 μg/ml*h (p<0.05), 26.01 ±0.90 μg/ml*h (p>0.05) and 32.80 ±2.51 μg/ml*h (p<0.05) in the black seed, garden cress and fenugreek group, respectively, compared with that of the control group (27.02 ±0.42 μg/ml*h). Treatment with black seed also caused an increase in clopidogrel Cmax by 31.52% (p<0.05) and with fenugreek by 21.42% (p<0.05); Cmax, did not changed with garden cress treatment (6.48 ±0.15 μg/ml versus 6.12 ±0.21 μg/ml, p>0.05).",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/34719359/",
+            "reviewed_by": "ai"
+          }
+        ],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "ai_verified",
+          "confidence_label": "AI-verified (Gemini), not reviewed by a human",
+          "evidence_level": "limited",
+          "citations": [
+            "34719359"
+          ],
+          "citations_role": "ai_confirmed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "34719359"
+          ],
+          "human_reviewed": false,
+          "ai_reviewed": true,
           "not_a_safety_claim": false,
           "note": null
         }
@@ -289,7 +374,7 @@
         "evidence_basis": "4 curator-confirmed sentence(s) across 2 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-warfarin",
           "name": "Warfarin",
@@ -318,7 +403,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Warfarin, a widely prescribed anticoagulant, is highly effective for various coagulation disorders. However, its efficacy is limited by a narrow therapeutic index and frequent drug interactions, especially those involving metabolism by Cytochrome P450 (CYP450) enzymes. Piperine, found in black and long pepper, possesses blood-thinning properties and has been observed to inhibit CYP3A and CYP2C enzymes linked to warfarin metabolism.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/38807873/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/38807873/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "38807873",
@@ -328,7 +414,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Warfarin, a widely prescribed anticoagulant, is highly effective for various coagulation disorders. However, its efficacy is limited by a narrow therapeutic index and frequent drug interactions, especially those involving metabolism by Cytochrome P450 (CYP450) enzymes. Piperine, found in black and long pepper, possesses blood-thinning properties and has been observed to inhibit CYP3A and CYP2C enzymes linked to warfarin metabolism.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/38807873/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/38807873/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "42066825",
@@ -338,7 +425,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Probable interaction between warfarin and a toothache solution containing Piper longum L. leading to ischemic stroke: a case report. Both warfarin and Chinese patent medicine (CPM) are frequently prescribed medications that may have a potential interaction that can go unnoticed. To report a clinical case of a probable interaction between warfarin and a toothache solution containing Piper longum L., which led to ischemic stroke.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/42066825/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/42066825/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "42066825",
@@ -348,7 +436,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Causal assessment showed a probable interaction between the interaction of warfarin and a toothache solution containing Piper longum and the ischemic stroke. The potential interaction between warfarin and Piper longum should be recognized to prevent adverse outcomes in patients receiving warfarin therapy.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/42066825/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/42066825/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -369,6 +458,7 @@
             "42066825"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
           "not_a_safety_claim": false,
           "note": null
         }
@@ -388,7 +478,7 @@
         "evidence_basis": "1 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-insulin",
           "name": "Insulin",
@@ -417,7 +507,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "The study found potential drug-herb interactions in 4 (50%) of the CAM consumers. Moderate potential interactions were found between Aloe vera and diuretics; Aloe vera and insulin; pyridoxine and calcium-channel blockers and diuretics; and niacin and statins. Those interactions had the potential to result in hypoglycemia, hyperglycemia, hypokalemia, and lower blood pressure.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/28160765/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/28160765/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -460,6 +551,7 @@
             "33884948"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
           "not_a_safety_claim": false,
           "note": null
         }
@@ -479,7 +571,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-metformin",
           "name": "Metformin",
@@ -508,7 +600,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Herb-drug interaction of Nisha Amalaki and Curcuminoids with metformin in normal and diabetic condition: A disease system approach. Nisha Amalaki (NA), formulation with Curcuma longa Linn (Turmeric, Haridra, Nisha in Sanskrit; Family: Zingiberaceae) and Phyllanthus emblica Linn (Indian gooseberry, Amlaki in Sanskrit; Family: Phyllanthaceae) which is described for various diseases including diabetes in ayurvedic texts and Nighantus.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "29518605",
@@ -518,7 +611,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Herb-drug interaction of Nisha Amalaki and Curcuminoids with metformin in normal and diabetic condition: A disease system approach. Nisha Amalaki (NA), formulation with Curcuma longa Linn (Turmeric, Haridra, Nisha in Sanskrit; Family: Zingiberaceae) and Phyllanthus emblica Linn (Indian gooseberry, Amlaki in Sanskrit; Family: Phyllanthaceae) which is described for various diseases including diabetes in ayurvedic texts and Nighantus.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -545,6 +639,7 @@
             "39822457"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
           "not_a_safety_claim": false,
           "note": null
         }
@@ -564,7 +659,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-metoprolol",
           "name": "Metoprolol",
@@ -593,7 +688,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "T. arjuna bark extract has been reported to play a significant role as a cardiac stimulant for its beneficial effects in angina. Herb - drug interactions (HDI) are one of the most important clinical concerns in the concomitant consumption of herbs and prescription drugs. Our study was to investigate the in vitro CYP2D inhibition potential of Terminalia arjuna (T. arjuna) extracts in rat liver microsomes and to study the influence of aqueous bark extract of T. arjuna on the oral pharmacokinetics and pharmacodynamics of metoprolol succinate in rats.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/26891872/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/26891872/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "26891872",
@@ -603,7 +699,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Pharmacodynamic studies reveal a significant reduction in therapeutic activity of metoprolol succinate on co-administration with aqueous bark extract of T. arjuna. Based on our in vitro and in vivo findings and until further clinical drug interaction experiments are conducted, the co-administration of drugs, especially those primarily cleared via CYP2D catalyzed metabolism, with T. arjuna extracts should be done with caution.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/26891872/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/26891872/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -622,6 +719,337 @@
             "26891872"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
+          "not_a_safety_claim": false,
+          "note": null
+        }
+      },
+      {
+        "id": "int-daruharidra-insulin",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "interaction_found",
+        "interaction_type": "potentiation",
+        "severity": "minor",
+        "severity_basis": "derived_from_curated_trigger_group",
+        "description": "PubMed evidence records potentiation interaction language for Daruharidra and Insulin in 1 abstract(s) (PMID 22924000). AI-verified: a language model (Google Gemini) judged these sentences under the project's curation rules; no human has reviewed them.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "limited",
+        "evidence_basis": "ai_confirmed_from_pubmed_abstracts_not_human_reviewed: 1 AI-confirmed sentence(s) across 1 distinct PMID(s); capped at 'limited' because no human reviewed them",
+        "source": "data/processed/ai_curation.csv (hdi.ai_curate, Google Gemini)",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "drug-insulin",
+          "name": "Insulin",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Insulin",
+          "scientific_name": null,
+          "drug_class": "Antidiabetics"
+        },
+        "medicine_b": {
+          "id": "herb-daruharidra",
+          "name": "Daruharidra",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Berberis aristata",
+          "drug_class": null
+        },
+        "interaction_found": true,
+        "evidence": [
+          {
+            "pmid": "22924000",
+            "trigger_matched": "additive effect",
+            "trigger_group": "potentiation",
+            "negated": false,
+            "confidence": "ai_verified",
+            "verdict": "confirmed",
+            "evidence_sentence": "Commonly available as a nutraceutical, berberine is a potential candidate. Because its low oral bioavailability can be overcome by P-glycoprotein inhibitors like herbal polyphenols, we have tested the nutraceutical combination of Berberis aristata extract and Silybum marianum extract (Berberol(®)) in type 2 diabetes in terms of its additive effect when combined with a conventional oral regimen for patients with suboptimal glycemic control. After 90 days of treatment, the nutraceutical association had a positive effect on glycemic and lipid parameters, significantly reducing glycosylated hemoglobin, basal insulin, homeostatic model assessment of insulin resistance, total and low-density lipoprotein cholesterol, and triglycerides.",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/22924000/",
+            "reviewed_by": "ai"
+          }
+        ],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "ai_verified",
+          "confidence_label": "AI-verified (Gemini), not reviewed by a human",
+          "evidence_level": "limited",
+          "citations": [
+            "22924000"
+          ],
+          "citations_role": "ai_confirmed",
+          "screened_count": 16,
+          "screened_pmids": [
+            "22924000",
+            "23971720",
+            "24152839",
+            "25577665",
+            "25765827",
+            "26384091",
+            "27671811",
+            "28178209",
+            "28537012",
+            "28685558",
+            "29677540",
+            "30616613",
+            "31888241",
+            "33924725",
+            "35579124",
+            "42467504"
+          ],
+          "human_reviewed": false,
+          "ai_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
+      },
+      {
+        "id": "int-ginger-atorvastatin",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "interaction_found",
+        "interaction_type": "potentiation",
+        "severity": "minor",
+        "severity_basis": "derived_from_curated_trigger_group",
+        "description": "PubMed evidence records potentiation interaction language for Ginger and Atorvastatin in 1 abstract(s) (PMID 42299006). AI-verified: a language model (Google Gemini) judged these sentences under the project's curation rules; no human has reviewed them.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "limited",
+        "evidence_basis": "ai_confirmed_from_pubmed_abstracts_not_human_reviewed: 1 AI-confirmed sentence(s) across 1 distinct PMID(s); capped at 'limited' because no human reviewed them",
+        "source": "data/processed/ai_curation.csv (hdi.ai_curate, Google Gemini)",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "drug-atorvastatin",
+          "name": "Atorvastatin",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Atorvastatin",
+          "scientific_name": null,
+          "drug_class": "Cardiovascular"
+        },
+        "medicine_b": {
+          "id": "herb-ginger",
+          "name": "Ginger",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Zingiber officinale",
+          "drug_class": null
+        },
+        "interaction_found": true,
+        "evidence": [
+          {
+            "pmid": "42299006",
+            "trigger_matched": "synergistic",
+            "trigger_group": "potentiation",
+            "negated": false,
+            "confidence": "ai_verified",
+            "verdict": "confirmed",
+            "evidence_sentence": "This has encouraged interest in adjunctive therapies using natural dietary components that may enhance lipid-lowering efficacy and mitigate side effects. This narrative review explores the emerging evidence on plant-based dietary supplements-such as green tea polyphenols, grape seed extract, Fructus schisandrae, isabgol, Phoenix dactylifera, plant sterols, polyphenol extracts, Salvia officinalis, Zingiber officinale (ginger), and legumes like horse gram and groundnut-and their synergistic potential when co-administered with atorvastatin. These natural agents exhibit a range of beneficial properties, including hypolipidemic, antioxidant, antiinflammatory, hepatoprotective, and cardioprotective effects.",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/42299006/",
+            "reviewed_by": "ai"
+          }
+        ],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "ai_verified",
+          "confidence_label": "AI-verified (Gemini), not reviewed by a human",
+          "evidence_level": "limited",
+          "citations": [
+            "42299006"
+          ],
+          "citations_role": "ai_confirmed",
+          "screened_count": 6,
+          "screened_pmids": [
+            "20576411",
+            "20730603",
+            "23901210",
+            "24267247",
+            "37149070",
+            "42299006"
+          ],
+          "human_reviewed": false,
+          "ai_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
+      },
+      {
+        "id": "int-kalonji-amlodipine",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "interaction_found",
+        "interaction_type": "general_interaction",
+        "severity": "minor",
+        "severity_basis": "derived_from_curated_trigger_group",
+        "description": "PubMed evidence records general_interaction interaction language for Kalonji and Amlodipine in 1 abstract(s) (PMID 32407268). AI-verified: a language model (Google Gemini) judged these sentences under the project's curation rules; no human has reviewed them.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "limited",
+        "evidence_basis": "ai_confirmed_from_pubmed_abstracts_not_human_reviewed: 1 AI-confirmed sentence(s) across 1 distinct PMID(s); capped at 'limited' because no human reviewed them",
+        "source": "data/processed/ai_curation.csv (hdi.ai_curate, Google Gemini)",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "drug-amlodipine",
+          "name": "Amlodipine",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Amlodipine",
+          "scientific_name": null,
+          "drug_class": "Cardiovascular"
+        },
+        "medicine_b": {
+          "id": "herb-kalonji",
+          "name": "Kalonji",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Nigella sativa",
+          "drug_class": null
+        },
+        "interaction_found": true,
+        "evidence": [
+          {
+            "pmid": "32407268",
+            "trigger_matched": "herb-drug interaction",
+            "trigger_group": "general_interaction",
+            "negated": false,
+            "confidence": "ai_verified",
+            "verdict": "confirmed",
+            "evidence_sentence": "Effect of Nigella sativa and Fenugreek on the Pharmacokinetics and Pharmacodynamics of Amlodipine in Hypertensive Rats. The present article is related to in-vitro and in-vivo herb-drug interaction studies. This study aimed to investigate the effect of Nigella sativa and fenugreek on the pharmacodynamics and pharmacokinetics of amlodipine.",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/32407268/",
+            "reviewed_by": "ai"
+          },
+          {
+            "pmid": "32407268",
+            "trigger_matched": "drug interaction",
+            "trigger_group": "general_interaction",
+            "negated": false,
+            "confidence": "auto_extracted",
+            "verdict": "unclear",
+            "evidence_sentence": "Effect of Nigella sativa and Fenugreek on the Pharmacokinetics and Pharmacodynamics of Amlodipine in Hypertensive Rats. The present article is related to in-vitro and in-vivo herb-drug interaction studies. This study aimed to investigate the effect of Nigella sativa and fenugreek on the pharmacodynamics and pharmacokinetics of amlodipine.",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/32407268/",
+            "reviewed_by": "ai"
+          }
+        ],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "ai_verified",
+          "confidence_label": "AI-verified (Gemini), not reviewed by a human",
+          "evidence_level": "limited",
+          "citations": [
+            "32407268"
+          ],
+          "citations_role": "ai_confirmed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "32407268"
+          ],
+          "human_reviewed": false,
+          "ai_reviewed": true,
+          "not_a_safety_claim": false,
+          "note": null
+        }
+      },
+      {
+        "id": "int-kalonji-warfarin",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "interaction_found",
+        "interaction_type": "general_interaction",
+        "severity": "minor",
+        "severity_basis": "derived_from_curated_trigger_group",
+        "description": "PubMed evidence records general_interaction interaction language for Kalonji and Warfarin in 1 abstract(s) (PMID 35921950). AI-verified: a language model (Google Gemini) judged these sentences under the project's curation rules; no human has reviewed them.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "limited",
+        "evidence_basis": "ai_confirmed_from_pubmed_abstracts_not_human_reviewed: 1 AI-confirmed sentence(s) across 1 distinct PMID(s); capped at 'limited' because no human reviewed them",
+        "source": "data/processed/ai_curation.csv (hdi.ai_curate, Google Gemini)",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "drug-warfarin",
+          "name": "Warfarin",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Warfarin",
+          "scientific_name": null,
+          "drug_class": "Anticoagulants"
+        },
+        "medicine_b": {
+          "id": "herb-kalonji",
+          "name": "Kalonji",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Nigella sativa",
+          "drug_class": null
+        },
+        "interaction_found": true,
+        "evidence": [
+          {
+            "pmid": "35921950",
+            "trigger_matched": "drug interaction",
+            "trigger_group": "general_interaction",
+            "negated": false,
+            "confidence": "ai_verified",
+            "verdict": "confirmed",
+            "evidence_sentence": "Potential food-drug interaction risk of thymoquinone with warfarin. Thymoquinone, predominant bioactive compound in Nigella sativa L. (N.sativa) oil, may inhibit the activity of cytochrome P450 2C9 (CYP2C9).",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/35921950/",
+            "reviewed_by": "ai"
+          },
+          {
+            "pmid": "35921950",
+            "trigger_matched": "cyp2c9",
+            "trigger_group": "pharmacokinetic",
+            "negated": false,
+            "confidence": "auto_extracted",
+            "verdict": "unclear",
+            "evidence_sentence": "Potential food-drug interaction risk of thymoquinone with warfarin. Thymoquinone, predominant bioactive compound in Nigella sativa L. (N.sativa) oil, may inhibit the activity of cytochrome P450 2C9 (CYP2C9). However, it is not clear whether thymoquinone can affect the pharmacokinetic behavior of warfarin.",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/35921950/",
+            "reviewed_by": "ai"
+          },
+          {
+            "pmid": "35921950",
+            "trigger_matched": "cytochrome p450",
+            "trigger_group": "pharmacokinetic",
+            "negated": false,
+            "confidence": "auto_extracted",
+            "verdict": "unclear",
+            "evidence_sentence": "Potential food-drug interaction risk of thymoquinone with warfarin. Thymoquinone, predominant bioactive compound in Nigella sativa L. (N.sativa) oil, may inhibit the activity of cytochrome P450 2C9 (CYP2C9). However, it is not clear whether thymoquinone can affect the pharmacokinetic behavior of warfarin.",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/35921950/",
+            "reviewed_by": "ai"
+          }
+        ],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "ai_verified",
+          "confidence_label": "AI-verified (Gemini), not reviewed by a human",
+          "evidence_level": "limited",
+          "citations": [
+            "35921950"
+          ],
+          "citations_role": "ai_confirmed",
+          "screened_count": 2,
+          "screened_pmids": [
+            "20171066",
+            "35921950"
+          ],
+          "human_reviewed": false,
+          "ai_reviewed": true,
           "not_a_safety_claim": false,
           "note": null
         }
@@ -641,7 +1069,7 @@
         "evidence_basis": "1 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-insulin",
           "name": "Insulin",
@@ -670,7 +1098,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Synergistic action of a Momordica charantia-abundant peptide with insulin regulates blood glucose metabolism in db/db mice via a novel second-hit mechanism on insulin receptor activation. Diabetes is a global health challenge, often managed with insulin therapy.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/40306528/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/40306528/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "36641593",
@@ -680,7 +1109,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "Modulation of Insulin Resistance by Silybum marianum Leaves, and its Synergistic Efficacy with Gymnema sylvestre, Momordica charantia, Trigonella-foenum graecum Against Protein Tyrosine Phosphatase 1B. Prolonged insulin resistance is considered one of the reasons for Type 2 Diabetes Mellitus.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/36641593/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/36641593/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "38500279",
@@ -690,7 +1120,8 @@
             "confidence": "auto_extracted",
             "verdict": "rejected",
             "evidence_sentence": "A systematic literature search was conducted to identify relevant studies exploring the mechanisms of action, various formulations, and clinical outcomes of herbal nanoformulations in diabetes management. Herbal nanoformulations exert their anti-diabetic effects through multiple mechanisms, including enhanced bioavailability, improved tissue targeting, and potentiation of insulin signaling pathways. Various herbal ingredients, such as bitter melon, fenugreek, and Gymnema sylvestre, have been encapsulated into nanocarriers, like liposomes, polymeric nanoparticles, and solid lipid nanoparticles, to enhance their therapeutic potential.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/38500279/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/38500279/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -733,6 +1164,76 @@
             "39408847"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
+          "not_a_safety_claim": false,
+          "note": null
+        }
+      },
+      {
+        "id": "int-psyllium-atorvastatin",
+        "pair_kind": "ayurvedic_allopathic",
+        "status": "interaction_found",
+        "interaction_type": "potentiation",
+        "severity": "minor",
+        "severity_basis": "derived_from_curated_trigger_group",
+        "description": "PubMed evidence records potentiation interaction language for Psyllium and Atorvastatin in 1 abstract(s) (PMID 42299006). AI-verified: a language model (Google Gemini) judged these sentences under the project's curation rules; no human has reviewed them.",
+        "mechanism": null,
+        "clinical_significance": null,
+        "recommended_action": null,
+        "evidence_level": "limited",
+        "evidence_basis": "ai_confirmed_from_pubmed_abstracts_not_human_reviewed: 1 AI-confirmed sentence(s) across 1 distinct PMID(s); capped at 'limited' because no human reviewed them",
+        "source": "data/processed/ai_curation.csv (hdi.ai_curate, Google Gemini)",
+        "source_url": null,
+        "last_verified": "2026-12-05",
+        "medicine_a": {
+          "id": "drug-atorvastatin",
+          "name": "Atorvastatin",
+          "category": "allopathic",
+          "medicine_type": "drug",
+          "generic_name": "Atorvastatin",
+          "scientific_name": null,
+          "drug_class": "Cardiovascular"
+        },
+        "medicine_b": {
+          "id": "herb-psyllium",
+          "name": "Psyllium",
+          "category": "ayurvedic",
+          "medicine_type": "herb",
+          "generic_name": null,
+          "scientific_name": "Plantago ovata",
+          "drug_class": null
+        },
+        "interaction_found": true,
+        "evidence": [
+          {
+            "pmid": "42299006",
+            "trigger_matched": "synergistic",
+            "trigger_group": "potentiation",
+            "negated": false,
+            "confidence": "ai_verified",
+            "verdict": "confirmed",
+            "evidence_sentence": "This has encouraged interest in adjunctive therapies using natural dietary components that may enhance lipid-lowering efficacy and mitigate side effects. This narrative review explores the emerging evidence on plant-based dietary supplements-such as green tea polyphenols, grape seed extract, Fructus schisandrae, isabgol, Phoenix dactylifera, plant sterols, polyphenol extracts, Salvia officinalis, Zingiber officinale (ginger), and legumes like horse gram and groundnut-and their synergistic potential when co-administered with atorvastatin. These natural agents exhibit a range of beneficial properties, including hypolipidemic, antioxidant, antiinflammatory, hepatoprotective, and cardioprotective effects.",
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/42299006/",
+            "reviewed_by": "ai"
+          }
+        ],
+        "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+        "verdict": {
+          "verdict": "confirmed",
+          "label": "Confirmed interaction",
+          "confidence": "ai_verified",
+          "confidence_label": "AI-verified (Gemini), not reviewed by a human",
+          "evidence_level": "limited",
+          "citations": [
+            "42299006"
+          ],
+          "citations_role": "ai_confirmed",
+          "screened_count": 1,
+          "screened_pmids": [
+            "42299006"
+          ],
+          "human_reviewed": false,
+          "ai_reviewed": true,
           "not_a_safety_claim": false,
           "note": null
         }
@@ -752,7 +1253,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-amlodipine",
           "name": "Amlodipine",
@@ -781,7 +1282,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Herb-drug interaction: pharmacokinetics and pharmacodynamics of anti-hypertensive drug amlodipine besylate in presence of Lepidium sativum and Curcuma longa. Effects of Lepidium sativum and Curcuma longa were investigated on pharmacokinetics and pharmacodynamics of antihypertensive drug (amlodipine).Hypertensive rats were treated with amlodipine, Lepidium sativum, Lepidium sativum + amlodipine, Curcuma longa and Curcuma longa + amlodipine, and their blood pressures were measured.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/34958609/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/34958609/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "34958609",
@@ -791,7 +1293,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Herb-drug interaction: pharmacokinetics and pharmacodynamics of anti-hypertensive drug amlodipine besylate in presence of Lepidium sativum and Curcuma longa. Effects of Lepidium sativum and Curcuma longa were investigated on pharmacokinetics and pharmacodynamics of antihypertensive drug (amlodipine).Hypertensive rats were treated with amlodipine, Lepidium sativum, Lepidium sativum + amlodipine, Curcuma longa and Curcuma longa + amlodipine, and their blood pressures were measured.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/34958609/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/34958609/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -811,6 +1314,7 @@
             "34958609"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
           "not_a_safety_claim": false,
           "note": null
         }
@@ -830,7 +1334,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-digoxin",
           "name": "Digoxin",
@@ -859,7 +1363,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "P-glycoprotein mediated efflux in Caco-2 cell monolayers: the influence of herbals on digoxin transport. Several herbal medicines are concomitantly used with conventional medicines with a resultant increase in the recognition of herb-drug interactions. The phytomedicines Vernonia amygdalina Delile (VA), family Asteraceae; Azadiractha indica A. Juss (NL), family Meliaceae; Morinda lucida Benth (MLB), family Rubiaceae; Cymbopogon citratus Stapf (LG), family Poaceae; Curcuma longa L. (CUR), family Zingiberaceae; Carica papaya L. (CP), family Caricaceae and Tapinanthus sessilifolius Blume (ML), family Loranthaceae are used in African traditional medicine for the treatment of malaria.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/23064285/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/23064285/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "23064285",
@@ -869,7 +1374,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "P-glycoprotein mediated efflux in Caco-2 cell monolayers: the influence of herbals on digoxin transport. Several herbal medicines are concomitantly used with conventional medicines with a resultant increase in the recognition of herb-drug interactions. The phytomedicines Vernonia amygdalina Delile (VA), family Asteraceae; Azadiractha indica A. Juss (NL), family Meliaceae; Morinda lucida Benth (MLB), family Rubiaceae; Cymbopogon citratus Stapf (LG), family Poaceae; Curcuma longa L. (CUR), family Zingiberaceae; Carica papaya L. (CP), family Caricaceae and Tapinanthus sessilifolius Blume (ML), family Loranthaceae are used in African traditional medicine for the treatment of malaria.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/23064285/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/23064285/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -889,6 +1395,7 @@
             "23064285"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
           "not_a_safety_claim": false,
           "note": null
         }
@@ -908,7 +1415,7 @@
         "evidence_basis": "2 curator-confirmed sentence(s) across 1 distinct PMID(s); 'moderate' requires at least 3 distinct PMIDs, otherwise 'limited'",
         "source": "curator_confirmed_from_pubmed_abstracts; data/processed/verified_interactions.json",
         "source_url": null,
-        "last_verified": "2026-11-30",
+        "last_verified": "2026-12-05",
         "medicine_a": {
           "id": "drug-metformin",
           "name": "Metformin",
@@ -937,7 +1444,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Herb-drug interaction of Nisha Amalaki and Curcuminoids with metformin in normal and diabetic condition: A disease system approach. Nisha Amalaki (NA), formulation with Curcuma longa Linn (Turmeric, Haridra, Nisha in Sanskrit; Family: Zingiberaceae) and Phyllanthus emblica Linn (Indian gooseberry, Amlaki in Sanskrit; Family: Phyllanthaceae) which is described for various diseases including diabetes in ayurvedic texts and Nighantus.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/",
+            "reviewed_by": "human"
           },
           {
             "pmid": "29518605",
@@ -947,7 +1455,8 @@
             "confidence": "human_verified",
             "verdict": "confirmed",
             "evidence_sentence": "Herb-drug interaction of Nisha Amalaki and Curcuminoids with metformin in normal and diabetic condition: A disease system approach. Nisha Amalaki (NA), formulation with Curcuma longa Linn (Turmeric, Haridra, Nisha in Sanskrit; Family: Zingiberaceae) and Phyllanthus emblica Linn (Indian gooseberry, Amlaki in Sanskrit; Family: Phyllanthaceae) which is described for various diseases including diabetes in ayurvedic texts and Nighantus.",
-            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/"
+            "source_url": "https://pubmed.ncbi.nlm.nih.gov/29518605/",
+            "reviewed_by": "human"
           }
         ],
         "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
@@ -979,6 +1488,7 @@
             "42191996"
           ],
           "human_reviewed": true,
+          "ai_reviewed": false,
           "not_a_safety_claim": false,
           "note": null
         }

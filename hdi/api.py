@@ -286,7 +286,7 @@ def _route(method, path, params, body, conn):
             "count": len(knowledge.list_conditions(conn)),
             "results": knowledge.list_conditions(conn),
             "note": (
-                "The conditions this database covers, derived from what its 13 conventional "
+                "The conditions this database covers, derived from what its 18 conventional "
                 "drugs and 3 drug classes are recorded for. Anything else is out of scope."
             ),
         }

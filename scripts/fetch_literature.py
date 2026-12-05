@@ -1,6 +1,6 @@
 """Harvest real research papers, and the conditions they study, for every medicine.
 
-    python scripts/fetch_literature.py            # all 53 medicines
+    python scripts/fetch_literature.py            # all 63 medicines
     python scripts/fetch_literature.py --only herb-aloe-vera drug-amlodipine
 
 Everything written here comes straight from the National Library of Medicine:
@@ -85,6 +85,11 @@ HERB_TERMS = {
     "Bhringraj": ["Eclipta prostrata", "Eclipta alba"],
     "Vacha": ["Acorus calamus"],
     "Kantakari": ["Solanum virginianum", "Solanum xanthocarpum", "Solanum surattense"],
+    "Kapikacchu": ["Mucuna pruriens", "velvet bean"],
+    "Daruharidra": ["Berberis aristata", "daruharidra"],
+    "Mandukaparni": ["Centella asiatica", "gotu kola"],
+    "Gokshura": ["Tribulus terrestris", "gokshura"],
+    "Kalonji": ["Nigella sativa", "black seed oil", "black cumin seed"],
 }
 
 # Drugs are searched by their MeSH heading restricted to therapeutic use, so the
@@ -103,6 +108,11 @@ DRUG_MESH = {
     "Metoprolol": "Metoprolol",
     "Amlodipine": "Amlodipine",
     "Losartan": "Losartan",
+    "Rivaroxaban": "Rivaroxaban",
+    "Apixaban": None,  # a MeSH supplementary concept, not a descriptor: searched by name
+    "Sitagliptin": "Sitagliptin Phosphate",
+    "Gliclazide": "Gliclazide",
+    "Atorvastatin": "Atorvastatin",
 }
 
 FILTER_META = '(systematic review[pt] OR meta-analysis[pt])'

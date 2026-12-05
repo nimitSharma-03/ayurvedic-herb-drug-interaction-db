@@ -50,11 +50,11 @@ def evidence_for(conn, interaction_id):
     """
     rows = conn.execute(
         "SELECT pmid, trigger_matched, trigger_group, negated, confidence, verdict, "
-        "       evidence_sentence, source_url "
+        "       evidence_sentence, source_url, reviewed_by "
         "FROM interaction_evidence WHERE interaction_id = ? "
-        # 'human_verified' > 'auto_extracted' lexically, so DESC puts curated
-        # evidence first.
-        "ORDER BY confidence DESC, pmid, evidence_index",
+        # Human-verified first, then AI-verified, then everything else.
+        "ORDER BY CASE confidence WHEN 'human_verified' THEN 0 WHEN 'ai_verified' THEN 1 "
+        "ELSE 2 END, pmid, evidence_index",
         (interaction_id,),
     )
     return [
@@ -67,6 +67,9 @@ def evidence_for(conn, interaction_id):
             "verdict": r["verdict"],
             "evidence_sentence": r["evidence_sentence"],
             "source_url": r["source_url"],
+            # Who gave the verdict: "human", "ai" (Google Gemini, not reviewed
+            # by a human), or None when nobody reviewed the row.
+            "reviewed_by": r["reviewed_by"],
         }
         for r in rows
     ]

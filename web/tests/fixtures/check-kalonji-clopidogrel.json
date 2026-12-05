@@ -1,0 +1,77 @@
+{
+  "request": {
+    "method": "GET",
+    "path": "/interactions/check?medicine_a=Kalonji&medicine_b=Clopidogrel",
+    "body": null
+  },
+  "status": 200,
+  "response": {
+    "id": "int-kalonji-clopidogrel",
+    "pair_kind": "ayurvedic_allopathic",
+    "status": "interaction_found",
+    "interaction_type": "pharmacokinetic",
+    "severity": "moderate",
+    "severity_basis": "derived_from_curated_trigger_group",
+    "description": "PubMed evidence records pharmacokinetic interaction language for Kalonji and Clopidogrel in 1 abstract(s) (PMID 34719359). AI-verified: a language model (Google Gemini) judged these sentences under the project's curation rules; no human has reviewed them.",
+    "mechanism": null,
+    "clinical_significance": null,
+    "recommended_action": null,
+    "evidence_level": "limited",
+    "evidence_basis": "ai_confirmed_from_pubmed_abstracts_not_human_reviewed: 1 AI-confirmed sentence(s) across 1 distinct PMID(s); capped at 'limited' because no human reviewed them",
+    "source": "data/processed/ai_curation.csv (hdi.ai_curate, Google Gemini)",
+    "source_url": null,
+    "last_verified": "2026-12-05",
+    "medicine_a": {
+      "id": "herb-kalonji",
+      "name": "Kalonji",
+      "category": "ayurvedic",
+      "medicine_type": "herb",
+      "generic_name": null,
+      "scientific_name": "Nigella sativa",
+      "drug_class": null
+    },
+    "medicine_b": {
+      "id": "drug-clopidogrel",
+      "name": "Clopidogrel",
+      "category": "allopathic",
+      "medicine_type": "drug",
+      "generic_name": "Clopidogrel",
+      "scientific_name": null,
+      "drug_class": "Anticoagulants"
+    },
+    "interaction_found": true,
+    "evidence": [
+      {
+        "pmid": "34719359",
+        "trigger_matched": "plasma concentration",
+        "trigger_group": "pharmacokinetic",
+        "negated": false,
+        "confidence": "ai_verified",
+        "verdict": "confirmed",
+        "evidence_sentence": "Bleeding time was measured in various groups as a measure of the antiplatelet effect of clopidogrel. Area under the plasma concentration-time curves (AUC0-∞) of clopidogrel were 35.53 ±0.89 μg/ml*h (p<0.05), 26.01 ±0.90 μg/ml*h (p>0.05) and 32.80 ±2.51 μg/ml*h (p<0.05) in the black seed, garden cress and fenugreek group, respectively, compared with that of the control group (27.02 ±0.42 μg/ml*h). Treatment with black seed also caused an increase in clopidogrel Cmax by 31.52% (p<0.05) and with fenugreek by 21.42% (p<0.05); Cmax, did not changed with garden cress treatment (6.48 ±0.15 μg/ml versus 6.12 ±0.21 μg/ml, p>0.05).",
+        "source_url": "https://pubmed.ncbi.nlm.nih.gov/34719359/",
+        "reviewed_by": "ai"
+      }
+    ],
+    "disclaimer": "This database reports interactions documented in curated PubMed literature. It is informational only, is not a substitute for professional medical advice, and does not provide diagnoses, dosages or treatment recommendations. Absence of a documented interaction is not evidence of safety.",
+    "verdict": {
+      "verdict": "confirmed",
+      "label": "Confirmed interaction",
+      "confidence": "ai_verified",
+      "confidence_label": "AI-verified (Gemini), not reviewed by a human",
+      "evidence_level": "limited",
+      "citations": [
+        "34719359"
+      ],
+      "citations_role": "ai_confirmed",
+      "screened_count": 1,
+      "screened_pmids": [
+        "34719359"
+      ],
+      "human_reviewed": false,
+      "ai_reviewed": true,
+      "not_a_safety_claim": false,
+      "note": null
+    }
+  }
+}
