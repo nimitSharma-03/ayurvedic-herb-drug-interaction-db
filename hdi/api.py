@@ -9,7 +9,9 @@ exercise handle() directly, and one end-to-end test drives a real socket.
 
 Routes only validate input, call a service in hdi.catalog / hdi.interactions /
 hdi.topics, and shape the response; no medical logic lives here. Every lookup
-is a database read: no model, network call or LLM is on the request path.
+is a database read, with one exception: POST /qa/ai (hdi.ai_qa) searches
+PubMed live and asks Google Gemini to write an answer from the papers found,
+checking every citation. It needs GEMINI_API_KEY; nothing else does.
 
 Three things here are deployment concerns rather than API surface:
 
@@ -32,7 +34,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from hdi import catalog, db, interactions, knowledge, qa, recommend, stats, topics
+from hdi import ai_qa, catalog, db, interactions, knowledge, literature, qa, recommend, stats, topics
 
 DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8000
@@ -244,6 +246,7 @@ def _route(method, path, params, body, conn):
                 "GET /medicines/search?q=",
                 "GET /medicines/{id}",
                 "GET /medicines/{id}/interactions",
+                "GET /medicines/{id}/research",
                 "GET /interactions/check?medicine_a=&medicine_b=",
                 "POST /interactions/check",
                 "GET /interactions/documented",
@@ -252,6 +255,7 @@ def _route(method, path, params, body, conn):
                 "GET /conditions",
                 "GET /stats",
                 "POST /qa",
+                "POST /qa/ai",
                 "POST /recommend",
             ],
         }
@@ -290,6 +294,9 @@ def _route(method, path, params, body, conn):
     if head == "qa" and len(segments) == 1:
         return _route_qa(method, body, conn)
 
+    if head == "qa" and len(segments) == 2 and segments[1] == "ai":
+        return _route_ai_qa(method, body, conn)
+
     if head == "recommend" and len(segments) == 1:
         return _route_recommend(method, body, conn)
 
@@ -311,6 +318,24 @@ def _route_qa(method, body, conn):
         return 200, qa.answer(conn, body.get("question"))
     except qa.QARequestError as exc:
         raise _HttpError(400, exc.code, exc.message)
+
+
+def _route_ai_qa(method, body, conn):
+    """POST /qa/ai. A Gemini answer grounded in PubMed papers (hdi.ai_qa)."""
+    _allow(method, "POST")
+    if not isinstance(body, dict):
+        raise _HttpError(400, "invalid_body", "Request body must be a JSON object.")
+    unknown = sorted(set(body) - {"question"})
+    if unknown:
+        raise _HttpError(
+            400, "invalid_body",
+            f"Unknown field(s) in request body: {unknown}. Allowed: ['question'].",
+        )
+    try:
+        return 200, ai_qa.answer(conn, body.get("question"))
+    except ai_qa.AIRequestError as exc:
+        status = 503 if exc.code == "ai_unavailable" else 400
+        raise _HttpError(status, exc.code, exc.message)
 
 
 def _route_recommend(method, body, conn):
@@ -402,6 +427,21 @@ def _route_medicines(method, segments, params, conn):
         # row here as it is everywhere else.
         detail["recorded_uses"] = knowledge.uses_for_medicine(conn, medicine_id)
         return 200, detail
+
+    if len(segments) == 3 and segments[2] == "research":
+        _allow(method, "GET")
+        if catalog.medicine_summary(conn, medicine_id) is None:
+            raise _HttpError(
+                404, db.STATUS_MEDICINE_NOT_FOUND, f"No medicine with id {medicine_id!r}."
+            )
+        research = literature.research_for_medicine(medicine_id)
+        if research is None:
+            raise _HttpError(
+                404, "research_not_found",
+                f"No research list is stored for {medicine_id!r}. "
+                "Run `python scripts/fetch_literature.py`.",
+            )
+        return 200, research
 
     if len(segments) == 3 and segments[2] == "interactions":
         _allow(method, "GET")

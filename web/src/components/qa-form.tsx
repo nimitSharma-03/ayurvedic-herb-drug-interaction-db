@@ -128,7 +128,7 @@ export function QAForm({ examples }: { examples: string[] }) {
   );
 }
 
-function QAResult({ response }: { response: QAResponse }) {
+export function QAResult({ response }: { response: QAResponse }) {
   if (response.status === "emergency") {
     return <Emergency response={response} />;
   }

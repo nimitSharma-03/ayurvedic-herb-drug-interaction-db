@@ -41,6 +41,14 @@ services:
       # response.
       - key: ALLOWED_ORIGINS
         sync: false
+      # Google Gemini key for POST /qa/ai (AI answers grounded in PubMed papers).
+      # Set it in the dashboard; it is never committed. Without it every other
+      # route works and /qa/ai answers 503 ai_unavailable.
+      - key: GEMINI_API_KEY
+        sync: false
+      # Optional: which Gemini model to try first (others are tried if it is busy).
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
 
   - type: web
     name: hdi-web

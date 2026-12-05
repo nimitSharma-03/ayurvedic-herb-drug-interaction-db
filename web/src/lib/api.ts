@@ -5,9 +5,9 @@
  * it works in a server component and in the browser, because the base URL comes
  * from NEXT_PUBLIC_API_URL either way and no request carries a credential.
  *
- * There are no API keys anywhere in this app. The backend needs none
- * (docs/BACKEND_API.md, "Environment variables"), so nothing here reads a
- * secret or sends an Authorization header.
+ * There are no API keys anywhere in this app. The one key the project uses
+ * (GEMINI_API_KEY, for AI answers) lives on the backend only, so nothing here
+ * reads a secret or sends an Authorization header.
  *
  * Errors are modelled rather than thrown as strings, because the pages have to
  * tell three failures apart and say different things about each:
@@ -32,6 +32,7 @@
  */
 
 import type {
+  AIAnswerResponse,
   ConditionsResponse,
   DocumentedInteractionsResponse,
   HealthResponse,
@@ -40,6 +41,7 @@ import type {
   MedicineInteractionsResponse,
   MedicineListResponse,
   MedicineNotFoundResponse,
+  MedicineResearch,
   QAResponse,
   RecommendRequest,
   RecommendResponse,
@@ -358,6 +360,15 @@ export const api = {
     });
   },
 
+  /** Real PubMed papers and the conditions they study, for one medicine. */
+  medicineResearch(id: string, options?: RequestOptions) {
+    return request<MedicineResearch>({
+      method: "GET",
+      path: `/medicines/${encodeURIComponent(id)}/research`,
+      ...options,
+    });
+  },
+
   /**
    * The pair check. A 404 is expected rather than thrown, because its body is
    * the medicine_not_found state the page renders; a 400 or 409 is still a
@@ -389,6 +400,21 @@ export const api = {
   /** POST /qa. Every status is HTTP 200 data; a 400 is a thrown ApiError. */
   qa(body: { question: string }, options?: RequestOptions) {
     return request<QAResponse>({ method: "POST", path: "/qa", body, ...options });
+  },
+
+  /**
+   * POST /qa/ai. A Gemini answer written only from PubMed papers, every
+   * citation checked server-side. Searching PubMed and two model calls take a
+   * while, so this one gets a long timeout.
+   */
+  qaAi(body: { question: string }, options?: RequestOptions) {
+    return request<AIAnswerResponse>({
+      method: "POST",
+      path: "/qa/ai",
+      body,
+      timeoutMs: 90_000,
+      ...options,
+    });
   },
 
   /**

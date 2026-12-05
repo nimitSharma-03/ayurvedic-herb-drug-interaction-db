@@ -95,8 +95,10 @@ scene(
 
 scene("qa-answer", async (page) => {
   await page.goto("/qa");
-  await page.getByTestId("qa-examples").getByRole("button").first().click();
-  await expect(page.getByTestId("qa-result")).toBeVisible();
+  await page.getByTestId("ai-examples").getByRole("button").first().click();
+  await expect(page.getByTestId("ai-result").or(page.getByTestId("ai-error"))).toBeVisible({
+    timeout: 120_000,
+  });
 });
 
 scene("medicines-search", async (page) => {

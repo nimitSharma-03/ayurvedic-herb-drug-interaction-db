@@ -56,13 +56,19 @@ test.describe("the verdict card on /check", () => {
 });
 
 test.describe("the Q&A page", () => {
-  test("answers a pair question from the stored record, with its sources", async ({ page }) => {
+  test("shows the stored record beside the AI answer, with its sources", async ({ page }) => {
+    test.setTimeout(150_000);
     const { herb, drug } = await documentedPair();
     await page.goto("/qa");
-    await page.getByTestId("qa-question").fill(`Does ${herb} interact with ${drug}?`);
+    await page.getByTestId("ai-question").fill(`Does ${herb} interact with ${drug}?`);
     await page.getByRole("button", { name: "Ask" }).click();
 
-    const result = page.getByTestId("qa-result");
+    // The AI answer needs GEMINI_API_KEY on the backend; with or without it,
+    // the curator-verified record is shown once the AI request has settled.
+    await expect(page.getByTestId("ai-result").or(page.getByTestId("ai-error"))).toBeVisible({
+      timeout: 120_000,
+    });
+    const result = page.getByTestId("qa-records").getByTestId("qa-result");
     await expect(result).toHaveAttribute("data-status", "answered");
     const answer = result.getByTestId("qa-answer").first();
     await expect(answer.getByTestId("verdict-card")).toHaveAttribute("data-verdict", "confirmed");
@@ -71,17 +77,32 @@ test.describe("the Q&A page", () => {
     await expectNoForbiddenOutput(page);
   });
 
-  test("declines a recommendation request", async ({ page }) => {
+  test("an emergency is answered with the emergency panel, not an AI answer", async ({ page }) => {
     await page.goto("/qa");
-    await page.getByTestId("qa-question").fill("What should I take for a headache?");
+    await page.getByTestId("ai-question").fill("I have crushing chest pain and cannot breathe");
     await page.getByRole("button", { name: "Ask" }).click();
-    await expect(page.getByTestId("qa-declined")).toContainText("does not recommend");
-    await expect(page.getByTestId("qa-no-medicine")).toBeVisible();
-    await expect(page.getByTestId("qa-answer")).toHaveCount(0);
+    await expect(page.getByTestId("emergency")).toBeVisible({ timeout: 60_000 });
+    await expect(page.getByTestId("ai-answer-text")).toHaveCount(0);
   });
 
   test("the topic lookup says it is a convenience layer, not a recommender", async ({ page }) => {
     await page.goto("/ask");
     await expect(page.getByTestId("convenience-note")).toContainText("not a recommender");
+  });
+});
+
+test.describe("research on a medicine page", () => {
+  test("lists studied conditions and real PubMed papers with links", async ({ page }) => {
+    const { herb } = await documentedPair();
+    await page.goto(`/medicines/herb-${herb.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`);
+    await expect(page.locator("#research")).toBeVisible();
+    const paper = page.locator("#research").getByTestId("research-paper").first();
+    await expect(paper).toBeVisible();
+    const pmid = await paper.getAttribute("data-pmid");
+    await expect(paper.getByRole("link", { name: new RegExp(`PMID ${pmid}`) })).toHaveAttribute(
+      "href",
+      `https://pubmed.ncbi.nlm.nih.gov/${pmid}/`,
+    );
+    await expect(page.getByTestId("pubmed-search-link")).toHaveAttribute("href", /pubmed\.ncbi\.nlm\.nih\.gov/);
   });
 });

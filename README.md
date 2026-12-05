@@ -105,6 +105,7 @@ Provenance for everything else, including the rows deliberately left out, is in
 | Build curation sheet | `python -m hdi.curate` | `data/processed/curation_sheet.csv` |
 | Ingest verdicts | `python -m hdi.curate ingest` | `data/processed/verified_interactions.json` |
 | Fetch drug labels | `python scripts/fetch_drug_labels.py` | `data/raw/openfda_labels.json` |
+| Harvest research papers | `python scripts/fetch_literature.py` | `data/literature/literature.json` |
 | Validate reference files | `python -m hdi.validate_reference` | exits non-zero on a problem |
 | Precision by trigger group | `python -m hdi.precision` | `data/processed/precision_by_trigger_group.json` |
 | Transformer benchmark (optional) | `python benchmark/run_benchmark.py` | `benchmark/results/` |
@@ -137,11 +138,13 @@ python -m hdi.api           # serve on http://127.0.0.1:8000
 GET  /medicines/search?q=ashwagandha
 GET  /medicines/{id}
 GET  /medicines/{id}/interactions?category=allopathic
+GET  /medicines/{id}/research                                    # PubMed papers + studied conditions
 GET  /interactions/check?medicine_a=Garlic&medicine_b=Warfarin   # includes a `verdict` block
 GET  /health-topics/lookup?topic=sugar
 GET  /conditions
 GET  /stats
 POST /qa
+POST /qa/ai                                                      # Gemini answer from PubMed papers
 POST /recommend
 ```
 
@@ -150,7 +153,31 @@ Every pair check carries a `verdict` block: the verdict (`confirmed`,
 `curator_rejected`, `searched_no_finding`, ...), the PMIDs it rests on and the
 PMIDs that were searched for the pair.
 
-## Q&A layer
+## Research papers and AI answers
+
+Every medicine page lists **real research papers from PubMed** -- systematic
+reviews and meta-analyses, clinical trials and the newest papers -- with title,
+authors, journal, year, volume/pages, DOI, a free-full-text link where PubMed
+has one, and the abstract's own conclusion, quoted. It also lists the
+**conditions each medicine has been studied for**: MeSH disease headings that
+the National Library of Medicine's indexers attached to human clinical papers
+about it (and, for herbs, to animal studies, shown separately). Each condition
+opens to the papers behind it. Being studied for a condition is not proof that
+a medicine works for it, and the page says so.
+
+The lists are harvested by `python scripts/fetch_literature.py` into
+`data/literature/literature.json` (no key needed) and served by
+`GET /medicines/{id}/research`.
+
+**Ask a question** (`POST /qa/ai`) takes a question in English or Hindi and
+answers in the same language. The server searches PubMed live, adds the stored
+papers and any curator-verified record for the medicines named, and Google
+Gemini writes the answer from those papers only, citing each claim by PMID.
+Every citation is checked against the papers actually supplied; any other is
+removed. Set `GEMINI_API_KEY` on the API service (never commit it). Details:
+[docs/BACKEND_API.md](docs/BACKEND_API.md).
+
+## Q&A layer (stored records only)
 
 `POST /qa` answers a plain-words question ("does garlic interact with
 warfarin?", "what interacts with metformin?") **only from stored records**.

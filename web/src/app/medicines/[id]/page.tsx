@@ -9,12 +9,13 @@ import { Disclaimer } from "@/components/disclaimer";
 import { EmptySection, Field } from "@/components/empty-field";
 import { InteractionRow } from "@/components/interaction-row";
 import { SourceNotePmids } from "@/components/pmid-link";
+import { ResearchSection } from "@/components/research-section";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { api, asApiError } from "@/lib/api";
 import { sourceTypeLabel } from "@/lib/options";
 import { NOT_RECORDED } from "@/lib/text";
-import type { MedicineDetail, MedicineInteractionsResponse } from "@/lib/types";
+import type { MedicineDetail, MedicineInteractionsResponse, MedicineResearch } from "@/lib/types";
 
 interface PageProps {
   params: Promise<{ id: string }>;
@@ -26,7 +27,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     const medicine = await api.medicine(id);
     return {
       title: medicine.name,
-      description: `What this database records about ${medicine.name}, including its documented interactions.`,
+      description: `Research papers on ${medicine.name} from PubMed, the conditions it has been studied for, and its documented interactions.`,
     };
   } catch {
     // The page itself reports the failure; a title is not worth a second try.
@@ -54,6 +55,15 @@ export default async function MedicinePage({ params }: PageProps) {
         <ApiUnreachable error={failure} what="this medicine" />
       </div>
     );
+  }
+
+  // The research list is a separate read: a page that cannot load it still
+  // shows everything else, and says so where the research would be.
+  let research: MedicineResearch | null = null;
+  try {
+    research = await api.medicineResearch(id);
+  } catch {
+    research = null;
   }
 
   const isHerb = medicine.medicine_type === "herb";
@@ -86,10 +96,25 @@ export default async function MedicinePage({ params }: PageProps) {
         </div>
       </div>
 
-      <div className="mt-6">
+      <div className="mt-6 flex flex-wrap gap-3">
         <Button asChild variant="secondary">
           <Link href={`/check?a=${encodeURIComponent(medicine.name)}`}>
             Check this against another medicine
+          </Link>
+        </Button>
+        {research ? (
+          <>
+            <Button asChild variant="secondary">
+              <a href="#conditions">Conditions studied ({research.conditions_studied.length})</a>
+            </Button>
+            <Button asChild variant="secondary">
+              <a href="#research">Research papers</a>
+            </Button>
+          </>
+        ) : null}
+        <Button asChild variant="secondary">
+          <Link href={`/qa?q=${encodeURIComponent(`What does research say about ${medicine.name}?`)}`}>
+            Ask the AI about it
           </Link>
         </Button>
       </div>
@@ -118,8 +143,24 @@ export default async function MedicinePage({ params }: PageProps) {
         </dl>
       </section>
 
+      {research ? (
+        <ResearchSection research={research} />
+      ) : (
+        <section className="mt-12">
+          <h2 className="heading-rule text-2xl sm:text-[2rem]">Research papers</h2>
+          <div className="mt-4">
+            <EmptySection>
+              The research list for this medicine could not be loaded just now. Reload the
+              page in a minute.
+            </EmptySection>
+          </div>
+        </section>
+      )}
+
       <section className="mt-12">
-        <h2 className="heading-rule text-2xl sm:text-[2rem]">What it is recorded for</h2>
+        <h2 className="heading-rule text-2xl sm:text-[2rem]">
+          Uses recorded in this database
+        </h2>
 
         {medicine.recorded_uses.length === 0 ? (
           <div className="mt-4">

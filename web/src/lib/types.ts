@@ -631,3 +631,106 @@ export interface QAResponse {
   actions?: string[];
   red_flags?: { category: string; label: string; message: string }[];
 }
+
+/* ------------------------------------------------------------------------- */
+/* Research papers (GET /medicines/{id}/research)                            */
+/* ------------------------------------------------------------------------- */
+
+/** A PubMed record, every field copied from PubMed. */
+export interface ResearchPaper {
+  pmid: string;
+  title: string;
+  authors: string[];
+  journal: string;
+  journal_abbrev: string | null;
+  year: number | null;
+  volume: string | null;
+  issue: string | null;
+  pages: string | null;
+  doi: string | null;
+  pmcid: string | null;
+  publication_types: string[];
+  /** The abstract's own conclusion, verbatim, or its last two sentences. */
+  conclusion: string | null;
+  conclusion_kind: "conclusion" | "last_sentences" | null;
+  pubmed_url: string;
+  doi_url: string | null;
+  pmc_url: string | null;
+  /** On AI answers only: where the source came from. */
+  origin?: "pubmed_search" | "stored_research" | "verified_interaction";
+}
+
+export interface StudiedCondition {
+  name: string;
+  mesh_ui: string;
+  mesh_url: string;
+  paper_count: number;
+  by_design: { meta_analysis: number; rct: number; clinical_trial: number; other: number };
+  papers: ResearchPaper[];
+}
+
+export interface MedicineResearch {
+  medicine_id: string;
+  name: string;
+  generated_at: string;
+  source: string;
+  pubmed_query: string;
+  pubmed_url: string;
+  pubmed_url_all: string | null;
+  counts: {
+    all: number;
+    focused: number;
+    systematic_reviews_and_meta_analyses: number;
+    clinical_trials: number;
+    human_clinical_pool: number;
+    clinical_pool_examined: number;
+    preclinical_pool?: number;
+    preclinical_pool_examined?: number;
+  };
+  meta_analyses: ResearchPaper[];
+  clinical_trials: ResearchPaper[];
+  recent: ResearchPaper[];
+  conditions_studied: StudiedCondition[];
+  /** Herbs only: the same rule applied to animal studies. */
+  conditions_preclinical: StudiedCondition[];
+  method: string;
+  method_preclinical: string | null;
+  note: string;
+}
+
+/* ------------------------------------------------------------------------- */
+/* AI answers (POST /qa/ai)                                                  */
+/* ------------------------------------------------------------------------- */
+
+export interface AIVerifiedRecord {
+  medicine_a: string;
+  medicine_b: string;
+  record_id: string | null;
+  verdict: string | null;
+  label: string | null;
+  confidence_label: string | null;
+  evidence_level: string | null;
+  pmids: string[];
+}
+
+export interface AIAnswerResponse {
+  status: "answered" | "answered_without_citation" | "no_sources" | "out_of_scope" | "emergency";
+  question: string;
+  language: string | null;
+  english_question?: string | null;
+  answer: string | null;
+  message?: string;
+  sources: ResearchPaper[];
+  other_sources?: ResearchPaper[];
+  cited_pmids?: string[];
+  removed_citations?: string[];
+  recognised?: { id: string; name: string; matched_text: string }[];
+  verified_records?: AIVerifiedRecord[];
+  pubmed_query?: string | null;
+  pubmed_search_url?: string;
+  model?: string;
+  notes?: string[];
+  red_flags?: { category: string; label: string; message: string }[];
+  actions?: string[];
+  disclaimer: string;
+}

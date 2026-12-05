@@ -123,9 +123,24 @@ export function forbiddenInText(text: string): string[] {
   return problems;
 }
 
-/** Assert the page a browser just rendered breaks none of the honesty rules. */
+/**
+ * Assert the page a browser just rendered breaks none of the honesty rules.
+ *
+ * Text quoted verbatim from a published paper (titles and abstract
+ * conclusions, marked `data-verbatim-source`) is left out: it is the paper's
+ * own wording, attributed and linked, not a claim this app makes.
+ */
 export async function expectNoForbiddenOutput(page: Page) {
-  const text = (await page.locator("body").innerText()) ?? "";
+  const text =
+    (await page.evaluate(() => {
+      const clone = document.body.cloneNode(true) as HTMLElement;
+      clone.querySelectorAll("[data-verbatim-source]").forEach((node) => node.remove());
+      document.body.appendChild(clone);
+      clone.style.position = "absolute";
+      const value = clone.innerText;
+      clone.remove();
+      return value;
+    })) ?? "";
   expect(forbiddenInText(text).join("\n")).toBe("");
 }
 

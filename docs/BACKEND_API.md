@@ -541,6 +541,60 @@ POST /qa  {"question": "haldi aur glycomet saath le sakte hain?"}   # aliases an
 Errors: 400 `invalid_body`, 400 `invalid_question` (missing, empty, not a
 string, or over 300 characters); 405 for anything but POST.
 
+### `GET /medicines/{id}/research`
+
+Real research for one medicine, read from `data/literature/literature.json`
+(harvested from PubMed and MeSH by `scripts/fetch_literature.py`; no request
+goes to PubMed at serve time).
+
+* `meta_analyses`, `clinical_trials`, `recent`: PubMed records about the
+  medicine (named in the title for a herb; `<drug>/therapeutic use` as a major
+  MeSH topic for a drug). Each paper has `pmid`, `title`, `authors`, `journal`,
+  `journal_abbrev`, `year`, `volume`, `issue`, `pages`, `doi`, `pmcid`,
+  `publication_types`, `conclusion` (the abstract's own conclusion, verbatim),
+  and `pubmed_url`, `doi_url`, `pmc_url`.
+* `conditions_studied`: MeSH disease headings (tree C or F03) that NLM's
+  indexers put on human clinical papers about the medicine with a treatment
+  qualifier (drug therapy, therapy, prevention & control, diet therapy), with
+  the number of papers, a breakdown by study design and up to six papers each.
+* `conditions_preclinical` (herbs): the same rule over animal studies.
+* `counts`, `pubmed_query`, `pubmed_url`: how many papers PubMed holds and the
+  exact search, so the reader can repeat it.
+
+Being studied for a condition is not proof that the medicine works for it; the
+`note` field says so and the web page shows it. 404 `medicine_not_found` for an
+unknown id, 404 `research_not_found` if the literature file is missing.
+
+### `POST /qa/ai`
+
+```
+POST /qa/ai  {"question": "Does ashwagandha help with sleep?"}
+POST /qa/ai  {"question": "क्या हल्दी वारफारिन के साथ ली जा सकती है?"}
+```
+
+An AI answer (Google Gemini) in the question's language -- English, Hindi or
+Hinglish -- written only from PubMed papers (`hdi/ai_qa.py`):
+
+1. Red-flag screening first, on the question and its English translation;
+   a match returns `status: "emergency"` and no model writes anything.
+2. Gemini translates the question and writes a PubMed query (no answer text).
+3. Sources: a live PubMed search, the stored research list of any herb or drug
+   from this database the question names, and this database's curator-verified
+   interaction record for a named pair with its papers.
+4. Gemini answers from those sources only, citing each claim `[PMID:n]`.
+5. Every cited PMID is checked against the sources supplied; anything else is
+   removed and listed in `removed_citations`.
+
+Response: `status` (`answered`, `answered_without_citation`, `no_sources`,
+`out_of_scope`, `emergency`), `answer`, `language`, `sources` (the cited
+papers, numbered in order of first citation, full bibliographic fields and
+links), `other_sources` (shown but not cited), `verified_records`,
+`pubmed_query`, `pubmed_search_url`, `model`, `disclaimer`.
+
+Needs `GEMINI_API_KEY`; without it, 503 `ai_unavailable`. 400 `invalid_body` /
+`invalid_question` (empty, not a string, over 500 characters); 405 for
+anything but POST. Answers are cached in memory per question.
+
 ### `POST /recommend`
 
 Shown in the web app as **Topic lookup**, a convenience layer after the pair
@@ -642,13 +696,17 @@ Re-seed after changing any reference or curated file.
 
 ## Environment variables
 
-The backend requires none; all three below have working defaults.
+The backend requires none; the first three have working defaults, and
+`GEMINI_API_KEY` is needed only for `POST /qa/ai`.
 
 | Variable | Default | What it does |
 |---|---|---|
 | `HOST` | `127.0.0.1` | Listen address. A host that expects `0.0.0.0` sets this. |
 | `PORT` | `8000` | Listen port. A host that assigns a port sets this; a value that is not a number falls back and says so on stderr. |
 | `ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated browser origins allowed to call this API. |
+| `GEMINI_API_KEY` | unset | Google Gemini key for `POST /qa/ai`. Never committed; set it on the host. |
+| `GEMINI_MODEL` | `gemini-3.5-flash` | Model tried first; busy or retired models fall through to the next. |
+| `NCBI_API_KEY` | unset | Optional; raises the PubMed rate limit for `/qa/ai` and the literature harvest. |
 
 `--host` and `--port` still win over the environment.
 
@@ -688,6 +746,11 @@ message the API actually sent.
 | `hdi/classify.py` | condition classifier inference, standard library only |
 | `hdi/recommend.py` | the recommendation service |
 | `hdi/stats.py` | counted facts about the pipeline, the scope and the classifier |
+| `hdi/literature.py` | serves the harvested research papers and studied conditions |
+| `hdi/pubmed.py` | PubMed E-utilities client and record parser, standard library only |
+| `hdi/gemini.py` | Google Gemini client, standard library only, key from the environment |
+| `hdi/ai_qa.py` | `/qa/ai`: PubMed-grounded AI answers with checked citations |
+| `scripts/fetch_literature.py` | harvests `data/literature/literature.json` from PubMed and MeSH |
 | `hdi/api.py` | routing, validation, CORS, JSON responses, HTTP server |
 | `ml/make_dataset.py` | builds the synthetic classifier dataset |
 | `ml/train.py` | trains and exports the classifier |
@@ -698,4 +761,5 @@ message the API actually sent.
 | `tests/test_reference_data.py` | reference validation, seeded knowledge, topics |
 | `tests/test_recommend.py` | `/recommend` scenarios, output rules, service isolation |
 | `tests/test_classifier.py` | dataset hygiene, artifact shape, scikit-learn parity |
+| `tests/test_research_and_ai.py` | research lists, `/qa/ai` citation checking (model and PubMed faked) |
 | `tests/test_stats_and_cors.py` | `/stats`, CORS, `HOST`/`PORT`, `recorded_uses` |
