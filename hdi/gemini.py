@@ -9,6 +9,7 @@ of the next one, so a single overloaded model does not take the feature down.
 
 import json
 import os
+import sys
 import time
 import urllib.error
 import urllib.request
@@ -97,7 +98,8 @@ def generate(prompt, system=None, schema=None, temperature=0.2, max_output_token
                     detail = json.loads(exc.read().decode("utf-8")).get("error", {}).get("message", "")
                 except Exception:  # noqa: BLE001 -- the status is enough
                     pass
-                errors.append(f"{model}: HTTP {exc.code} {detail[:120]}")
+                errors.append(f"{model}: HTTP {exc.code} {detail[:200]}")
+                print(f"gemini {model}: HTTP {exc.code} {detail[:300]}", file=sys.stderr, flush=True)
                 if exc.code == 400 and "thinkingConfig" in config:
                     # An older model that does not take a thinking level.
                     config.pop("thinkingConfig")
@@ -107,7 +109,9 @@ def generate(prompt, system=None, schema=None, temperature=0.2, max_output_token
                         time.sleep(1.5)
                         continue
                     break
-                raise GeminiUnavailable(f"Gemini rejected the request ({exc.code}).") from exc
+                raise GeminiUnavailable(
+                    f"Gemini rejected the request ({exc.code}): {detail[:200]}"
+                ) from exc
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
                 errors.append(f"{model}: {exc}")
                 break
