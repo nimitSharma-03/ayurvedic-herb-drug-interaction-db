@@ -111,6 +111,16 @@ export function apiBaseUrl(): string {
   return (raw || DEFAULT_API_URL).replace(/\/+$/, "");
 }
 
+/**
+ * Where AI answers (POST /qa/ai) are asked. Gemini refuses requests from some
+ * hosting regions, so the AI route can be served by a copy of the same API
+ * deployed elsewhere; NEXT_PUBLIC_AI_API_URL names it. Unset, it is the API.
+ */
+export function aiApiBaseUrl(): string {
+  const raw = process.env.NEXT_PUBLIC_AI_API_URL?.trim();
+  return raw ? raw.replace(/\/+$/, "") : apiBaseUrl();
+}
+
 function isErrorBody(value: unknown): value is ApiErrorBody {
   return (
     typeof value === "object" &&
@@ -151,6 +161,8 @@ export interface RequestOptions {
 interface RawRequest extends RequestOptions {
   method: "GET" | "POST";
   path: string;
+  /** Another base URL than the API's (the AI route only). */
+  baseUrl?: string;
   body?: unknown;
 }
 
@@ -227,8 +239,9 @@ async function request<T>({
   timeoutMs = DEFAULT_TIMEOUT_MS,
   signal,
   expectStatuses = [],
+  baseUrl,
 }: RawRequest): Promise<T> {
-  const url = `${apiBaseUrl()}${path}`;
+  const url = `${baseUrl ?? apiBaseUrl()}${path}`;
   const init: RequestInit = {
     method,
     headers: body === undefined ? undefined : { "Content-Type": "application/json" },
@@ -411,6 +424,7 @@ export const api = {
     return request<AIAnswerResponse>({
       method: "POST",
       path: "/qa/ai",
+      baseUrl: aiApiBaseUrl(),
       body,
       timeoutMs: 90_000,
       ...options,

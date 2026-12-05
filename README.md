@@ -26,7 +26,9 @@ Measured, not asserted:
   PubMedBERT fine-tuned for interaction extraction) on a fixed 100-abstract
   sample. See [benchmark/BENCHMARK.md](benchmark/BENCHMARK.md).
 
-**Live app:** https://hdi-lookup-web.onrender.com (API: https://hdi-lookup-api.onrender.com).
+**Live app:** https://hdi-lookup-web.onrender.com (API: https://hdi-lookup-api.onrender.com;
+AI answers: https://hdi-lookup-ai.onrender.com, the same API in a US region, because
+Gemini does not accept requests from the Singapore region).
 Free-plan services sleep after ~15 minutes idle; the first visit can take up to a minute.
 
 Final-presentation material: [docs/presentation/](docs/presentation/).
@@ -174,7 +176,10 @@ answers in the same language. The server searches PubMed live, adds the stored
 papers and any curator-verified record for the medicines named, and Google
 Gemini writes the answer from those papers only, citing each claim by PMID.
 Every citation is checked against the papers actually supplied; any other is
-removed. Set `GEMINI_API_KEY` on the API service (never commit it). Details:
+removed. Set `GEMINI_API_KEY` on the API service (never commit it). Gemini
+refuses requests from some hosting regions (Render's Singapore among them),
+so the AI route can be served by a copy of the API elsewhere: set
+`NEXT_PUBLIC_AI_API_URL` on the web service to its URL. Details:
 [docs/BACKEND_API.md](docs/BACKEND_API.md).
 
 ## Q&A layer (stored records only)

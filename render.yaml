@@ -50,6 +50,32 @@ services:
       - key: GEMINI_MODEL
         value: gemini-3.5-flash
 
+  # The same API, deployed in a US region to serve POST /qa/ai. Google's Gemini
+  # API answers "User location is not supported" to requests from the
+  # Singapore region, so the web app sends AI questions here
+  # (NEXT_PUBLIC_AI_API_URL) and everything else to hdi-api.
+  - type: web
+    name: hdi-ai
+    runtime: python
+    plan: free
+    region: oregon
+    branch: main
+    buildCommand: pip install -r requirements.txt && python -m hdi.seed
+    startCommand: python -m hdi.api
+    healthCheckPath: /health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.9"
+      - key: HOST
+        value: 0.0.0.0
+      - key: ALLOWED_ORIGINS
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash
+
   - type: web
     name: hdi-web
     runtime: node
@@ -66,4 +92,7 @@ services:
       # Read in the browser as well as on the server, so it has to be the API's
       # public URL, not an internal hostname. Set it to the API service's URL.
       - key: NEXT_PUBLIC_API_URL
+        sync: false
+      # Where AI answers are asked: the hdi-ai service's URL. Unset, the API's.
+      - key: NEXT_PUBLIC_AI_API_URL
         sync: false
